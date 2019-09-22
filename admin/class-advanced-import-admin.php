@@ -224,10 +224,10 @@ class Advanced_Import_Admin {
 					'failed'    => esc_html__('Failed','advanced-import'),
 					'error'     => esc_html__('Error','advanced-import'),
 					'verify'    => esc_html__( 'Verifying &hellip;','advanced-import' ),
-					'upload'    => esc_html__( 'Upload Demo Zip','advanced-import' ),
+					'upload'    => esc_html__( 'Upload Zip','advanced-import' ),
 					'skip'      => esc_html__( 'Skipping','advanced-import' ),
 					'confirmImport' => array(
-					        'title' => esc_html__( 'Demo Import! Just a step away','advanced-import' ),
+					        'title' => esc_html__( 'Advanced Import! Just a step away','advanced-import' ),
 					        'html' => sprintf(
 
 						        __( 'Importing demo data is the easiest way to setup your theme. It will allow you to quickly edit everything instead of creating content from scratch. Also, read following points before importing the demo: %1$s %2$s %3$s %4$s', 'advanced-import' ),
@@ -280,7 +280,7 @@ class Advanced_Import_Admin {
 	 * @access public
 	 */
 	public function import_menu() {
-		$this->hook_suffix = add_theme_page( esc_html__( 'Demo Import ','advanced-import' ), esc_html__( 'Demo Import' ), 'manage_options', $this->page_slug, array( $this, 'demo_import_screen' ) );
+		$this->hook_suffix = add_theme_page( esc_html__( 'Advanced Import ','advanced-import' ), esc_html__( 'Advanced Import' ), 'manage_options', $this->page_slug, array( $this, 'demo_import_screen' ) );
 	}
 
 	/**
@@ -317,7 +317,7 @@ class Advanced_Import_Admin {
 	 */
 	public function get_header(){
 		$welcome_msg  = "<div class='advanced-import-header'>";
-		$welcome_msg .= "<h1>".sprintf( esc_html__( 'Welcome to the Demo Import for %s.','advanced-import' ), wp_get_theme() )."</h1>";
+		$welcome_msg .= "<h1>".sprintf( esc_html__( 'Welcome to the Advanced Import for %s.','advanced-import' ), wp_get_theme() )."</h1>";
 		$welcome_msg .= " <p>".sprintf( esc_html__( 'Thank you for choosing the %s theme. This quick demo import setup will help you configure your new website like theme demo. It will install the required WordPress plugins, default content and tell you a little about Help &amp; Support options. It should only take less than 5 minutes.','advanced-import' ), wp_get_theme() )."</p>";
 		$welcome_msg  .= "</div>";
 		echo advanced_import_allowed_html( apply_filters('advanced_import_welcome_message', $welcome_msg ) );
@@ -764,7 +764,7 @@ class Advanced_Import_Admin {
 	 */
 	public function init_demo_import(){
 
-		$this->demo_lists = apply_filters( 'advanced_import_demo_import_lists',array() );
+		$this->demo_lists = apply_filters( 'advanced_import_demo_lists',array() );
 		$demo_lists = $this->demo_lists;
 
 		$total_demo = count( $demo_lists );
@@ -1695,7 +1695,7 @@ class Advanced_Import_Admin {
 
 					/*already processed*/
 					if ( $this->imported_post_id( $delayed_post_data['post_id'] ) ) {
-						$this->log( $x . esc_html__('- Successfully processed ','wp-demo-export') . $delayed_post_type . esc_html__(' ID ','advanced-import') . $delayed_post_data['post_id'] . esc_html__(' previously.','advanced-import') );
+						$this->log( $x . esc_html__('- Successfully processed ','advanced-import') . $delayed_post_type . esc_html__(' ID ','advanced-import') . $delayed_post_data['post_id'] . esc_html__(' previously.','advanced-import') );
 
 						/*already processed, remove it from delay_posts*/
 						unset( $this->delay_posts[ $delayed_post_type ][ $delayed_post_id ] );
@@ -2045,7 +2045,7 @@ class Advanced_Import_Admin {
 		$message = '<div class="ai-notification-title">';
 		$message .= '<p>'.esc_html__( "Your Website is Ready!" ,'advanced-import').'</p>';
 		$message .= '<p>'.sprintf( esc_html__( ' %sVisit your Site%s ','advanced-import' ),'<a target="_blank" href="'.esc_url(home_url('/')).'">','</a>').'</p>';
-		$message .= '<p>'.sprintf( esc_html__( 'Congratulations! Demo data is imported successfully. From %s WordPress dashboard%s you can make changes and modify any of the default content to suit your needs.','advanced-import' ),'<a href="'.esc_url(admin_url()).'">','</a>').'</p>';
+		$message .= '<p>'.sprintf( esc_html__( 'Congratulations! All Data is imported successfully. From %s WordPress dashboard%s you can make changes and modify any of the default content to suit your needs.','advanced-import' ),'<a href="'.esc_url(admin_url()).'">','</a>').'</p>';
 		$message .= '</div>';
 
 		apply_filters('advanced_import_complete_message', $message);

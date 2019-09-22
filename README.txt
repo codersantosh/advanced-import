@@ -8,13 +8,14 @@ Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Import demo content
+Import Content Data or Demo
 
 == Description ==
-Import demo content which is exported by WP Demo Export
+
+Import Data or Demo Content which is exported by Advanced Export
 
 == Dashboard Location ==
-Dashboard->Appearance->Demo Import
+Dashboard->Appearance->Advanced Import
 
 == Installation ==
 There are two ways to install any Advanced Import Plugin:-

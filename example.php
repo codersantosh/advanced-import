@@ -68,7 +68,7 @@ function prefix_demo_import_lists(){
 	);
 	return $demo_lists;
 }
-add_filter('advanced_import_demo_import_lists','prefix_demo_import_lists');
+add_filter('advanced_import_demo_lists','prefix_demo_import_lists');
 
 /*force show form
 It is here for testing only*/
