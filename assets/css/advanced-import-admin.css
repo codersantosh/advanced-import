@@ -1,0 +1,300 @@
+.advanced-import-body {
+  margin: 5px 15px 2px;
+}
+.advanced-import-body .notice-error,
+.advanced-import-body div.error {
+  margin-left: 0;
+  margin-right: 0;
+}
+.advanced-import-body .advanced-import-header {
+  border-bottom: 1px solid #e6e6e6;
+  padding-bottom: 10px;
+  margin-top: 30px;
+}
+.advanced-import-body .spinner, .advanced-import-body .advanced-import-actions.step .spinner {
+  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+  -webkit-animation: spin 2s linear infinite;
+  /* Safari */
+  animation: spin 2s linear infinite;
+  background: none;
+  opacity: 1;
+  -webkit-background-clip: padding-box;
+  -moz-background-clip: padding;
+  background-clip: padding-box;
+  font-size: 0;
+  float: none;
+}
+.advanced-import-body .advanced-import-actions.step .advanced-import-process {
+  padding: 30px 0;
+  margin: 30px 0;
+  list-style: none;
+  counter-reset: steps;
+  text-align: center;
+}
+.advanced-import-body .advanced-import-actions.step .advanced-import-process li {
+  display: inline-block;
+  width: 20%;
+  position: relative;
+}
+.advanced-import-body .advanced-import-actions.step .advanced-import-process li:before {
+  content: "";
+  background: #e3e3e3;
+  width: 100%;
+  height: 4px;
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateY(-50%);
+  border: 1px solid #dbdbdb;
+}
+.advanced-import-body .advanced-import-actions.step .advanced-import-process li span {
+  position: relative;
+  font-weight: bold;
+  bottom: -30px;
+}
+.advanced-import-body .advanced-import-actions.step .advanced-import-process li span:after {
+  counter-increment: steps;
+  content: counter(steps);
+  background: #e1e1e1;
+  color: #acacac;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -53px;
+  width: 40px;
+  height: 40px;
+  text-align: center;
+  line-height: 40px;
+  border-radius: 50%;
+  margin: 0 auto;
+}
+.advanced-import-body .advanced-import-actions.step .advanced-import-process li:last-child:before {
+  display: none;
+}
+.advanced-import-body .advanced-import-actions.step .advanced-import-process li.active {
+  color: #5cb85c;
+}
+.advanced-import-body .advanced-import-actions.step .advanced-import-process li.active:before {
+  background: #5cb85c;
+  border: 1px solid #5cb85c;
+}
+.advanced-import-body .advanced-import-actions.step .advanced-import-process li.active span:after {
+  background: #5cb85c;
+  color: #fff;
+  content: "";
+}
+.advanced-import-body .advanced-import-actions.step .advanced-import-process li.active span:before {
+  content: "";
+  width: 6px;
+  height: 12px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translateX(-50%);
+  position: absolute;
+  left: 50%;
+  top: -40px;
+  z-index: 1;
+}
+.advanced-import-body .advanced-import-actions.step .advanced-import-process li.done:before {
+  background: #5cb85c;
+  border: 1px solid #5cb85c;
+}
+.advanced-import-body .advanced-import-actions.step .advanced-import-process li.done a {
+  text-decoration: none;
+  color: #5cb85c;
+}
+.advanced-import-body .advanced-import-actions.step .advanced-import-process li.done a:before {
+  background: #5cb85c;
+  border: 1px solid #5cb85c;
+}
+.advanced-import-body .advanced-import-actions.step .advanced-import-process li.done a span:after {
+  background: #5cb85c;
+  color: #fff;
+  content: "";
+}
+.advanced-import-body .advanced-import-actions.step .advanced-import-process li.done a span:before {
+  content: "";
+  width: 6px;
+  height: 12px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translateX(-50%);
+  position: absolute;
+  left: 50%;
+  top: -40px;
+  z-index: 1;
+}
+.advanced-import-body .advanced-import-actions.step .spinner {
+  border: 3px solid #fff;
+  border-top: 3px solid #ffb900;
+  margin: -3px 0 0 10px;
+}
+.advanced-import-body .input-file {
+  padding: 100px;
+  border: 1px dashed #cdcdcd;
+  margin: 20px 0;
+  background: #f8f8f8;
+  text-align: center;
+}
+.advanced-import-body .advanced-import-content {
+  background: #fff;
+  padding: 20px 30px;
+  position: relative;
+}
+.advanced-import-body .advanced-import-content h1 {
+  margin-top: 0;
+}
+.advanced-import-body .advanced-import-content .theme-browser .ai-demo-list-error {
+  margin-bottom: 40px;
+}
+.advanced-import-body .advanced-import-content .theme-browser .theme-actions .button .spinner {
+  border: 3px solid #cccccc;
+  border-top: 3px solid #ffb900;
+  margin: 0;
+}
+.advanced-import-body .advanced-import-content .advanced-import-content-blocker {
+  position: fixed;
+  width: 330px;
+  height: 150px;
+  background: #fff;
+  z-index: 99999;
+  right: 0;
+  bottom: 0;
+  text-align: center;
+}
+.advanced-import-body .advanced-import-content .advanced-import-content-blocker .ai-close-notification {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.ai-advanced-import-item {
+  width: 30%;
+  overflow: hidden;
+  margin: 20px;
+  background: red;
+}
+.ai-advanced-import-item img {
+  max-width: 100%;
+}
+
+.dialog-ovelay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999999;
+}
+
+.dialog-ovelay .dialog {
+  width: 400px;
+  margin: 100px auto 0;
+  background-color: #fff;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.dialog-ovelay .dialog header {
+  padding: 10px 8px;
+  background-color: #f6f7f9;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.dialog-ovelay .dialog header h3 {
+  font-size: 14px;
+  margin: 0;
+  color: #555;
+  display: inline-block;
+}
+
+.dialog-ovelay .dialog header .fa-close {
+  float: right;
+  color: #c4c5c7;
+  cursor: pointer;
+  transition: all 0.5s ease;
+  padding: 0 2px;
+  border-radius: 1px;
+}
+
+.dialog-ovelay .dialog header .fa-close:hover {
+  color: #b9b9b9;
+}
+
+.dialog-ovelay .dialog header .fa-close:active {
+  box-shadow: 0 0 5px #673AB7;
+  color: #a2a2a2;
+}
+
+.dialog-ovelay .dialog .dialog-msg {
+  padding: 12px 10px;
+}
+
+.dialog-ovelay .dialog .dialog-msg p {
+  margin: 0;
+  font-size: 15px;
+  color: #333;
+}
+
+.dialog-ovelay .dialog footer {
+  border-top: 1px solid #e5e5e5;
+  padding: 8px 10px;
+}
+
+.dialog-ovelay .dialog footer .controls {
+  direction: rtl;
+}
+
+.dialog-ovelay .dialog footer .controls .button {
+  padding: 5px 15px;
+  border-radius: 3px;
+}
+
+.button {
+  cursor: pointer;
+}
+
+.button-default {
+  background-color: #f8f8f8;
+  border: 1px solid rgba(204, 204, 204, 0.5);
+  color: #5D5D5D;
+}
+
+.button-danger {
+  background-color: #f44336;
+  border: 1px solid #d32f2f;
+  color: #f5f5f5;
+}
+
+.link {
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.ai-confirm-import-content #swal2-content {
+  text-align: left;
+}
+
+/* Safari */
+@-webkit-keyframes spin {
+  0% {
+    -webkit-transform: rotate(0deg);
+  }
+  100% {
+    -webkit-transform: rotate(360deg);
+  }
+}
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/*# sourceMappingURL=assets/css/advanced-import-admin.css.map */

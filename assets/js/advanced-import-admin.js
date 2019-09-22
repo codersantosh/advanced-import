@@ -1,0 +1,559 @@
+(function($){
+    /*.done(), .fail() and .always() instead of success(), error() and complete()*/
+    let ai_document = $(document),
+        _wpnonce,
+        _wp_http_referer,
+        ai_error_msg,
+        ai_import_start = false,
+        ai_loading_button = false,
+        template_type,
+        template_url;
+
+    function aiLetsStart( thisImportButton = false ){
+        $('.advanced-import-content-blocker').removeClass('hidden');
+        ai_error_msg = $('.ai-demo-list-error');
+        ai_import_start = true;
+        aiButtonStart(thisImportButton);
+    }
+    function aiProcessEnd() {
+        $('.advanced-import-content-blocker').append("<span class='dashicons dashicons-no ai-close-notification'></span>");
+        ai_import_start = false;
+        aiButtonEnd();
+    }
+
+    /*loading button*/
+    function aiButtonStart(button){
+        if( !button ){
+            return false;
+        }
+        if( ai_loading_button ){
+            return false;
+        }
+        ai_loading_button = button;
+
+        ai_loading_button.append('<span class="spinner is-active"></span>');
+        ai_loading_button.attr('disabled',true);
+    }
+    function aiButtonEnd(){
+        if( !ai_loading_button ){
+            return false;
+        }
+        ai_loading_button.children('.spinner').remove();
+        ai_loading_button.attr('disabled',false);
+        ai_loading_button = false;
+    }
+    
+    /*import zip*/
+    function template_url_import( this_form ) {
+        if( window.FormData === undefined ){
+            return true;
+        }
+
+        let fd = new FormData(),
+            file = this_form.find('#upload-zip-archive'),
+            ai_empty_file = $('#advanced-import-empty-file');
+
+        if( !file.val() ){
+            ai_empty_file.show();
+            return false;
+        }
+        else{
+            ai_empty_file.hide();
+        }
+
+        /*Now you are here, lets start*/
+        aiLetsStart();
+        /*Now you are here, lets start end*/
+
+        let individual_file = file[0].files[0],
+            button = this_form.find('.button-upload-demo'),
+            button_text = advanced_import_object.text.upload;
+
+        _wpnonce = this_form.find('input[name=_wpnonce]');
+        _wp_http_referer = this_form.find('input[name=_wp_http_referer]');
+
+        fd.append("upload-zip-archive", individual_file);
+        fd.append('action', 'advanced_import_ajax_setup');
+        fd.append('_wpnonce', _wpnonce.val());
+        fd.append('_wp_http_referer', _wp_http_referer.val());
+
+        file.val('');
+        $.ajax({
+            type: 'POST',
+            url: advanced_import_object.ajaxurl,
+            data: fd,
+            dataType: 'text',  // what to expect back from the PHP script, if anything
+            cache: false,
+            contentType: false,
+            processData: false,
+        }).done (function ( data ) {
+            if( typeof data !== 'object'){
+               data = JSON.parse(data);
+            }
+            if(!data.success ){
+                ai_error_msg.find('p').text( data.data.message );
+                ai_error_msg.show();
+                return false
+            }
+            contentScreen();
+            return false;
+
+        }).fail(function (jqXHR, textStatus, errorThrown) {
+            button.text(button_text);
+            ai_error_msg.show();
+            // file.val('');
+            console.log(jqXHR + " :: " + textStatus + " :: " + errorThrown);
+        });
+        return false;
+    }
+
+    /*Content Screen*/
+    function contentScreen() {
+        $.ajax({
+            type: 'POST',
+            url: advanced_import_object.ajaxurl,
+            data: {
+                action: 'content_screen',
+                _wpnonce: _wpnonce.val(),
+                _wp_http_referer: _wp_http_referer.val(),
+                template_url: template_url,
+                template_type: template_type,
+            },
+        }).done (function ( data ) {
+            $('#ai-demo-popup').html(data);
+            let content_process = new Advanced_Import_Content_Process();
+            content_process.init();
+        }).fail(function (jqXHR, textStatus, errorThrown) {
+            ai_error_msg.text( data.message );
+            ai_error_msg.show();
+            return false
+        });
+        return false;
+    }
+
+    /*Install and activate single plugin*/
+    function installActivateSinglePlugin( thisPlugin ) {
+        if( 'ai-no-recommended-plugins' === thisPlugin.attr('id') ){
+            contentScreen();
+            return false;
+        }
+        $.ajax({
+            type: 'POST',
+            url: advanced_import_object.ajaxurl,
+            data: {
+                action: 'install_plugin',
+                _wpnonce: _wpnonce.val(),
+                _wp_http_referer: _wp_http_referer.val(),
+                slug: thisPlugin.data('slug'),
+                plugin: thisPlugin.data('slug')+'/'+thisPlugin.data('main_file'),
+            },
+        }).done (function ( data ) {
+            if( typeof data === 'object' && typeof data.success !== 'undefined'){
+                thisPlugin.attr('data-completed',1);
+                if( thisPlugin.next('li').length ){
+                    setTimeout( installActivateSinglePlugin(thisPlugin.next('li')), 1000 );
+                }
+                else{
+                    contentScreen();
+                    return false;
+                }
+            }
+            else{
+                setTimeout( installActivateSinglePlugin(thisPlugin), 1000 );
+            }
+
+        }).fail(function (jqXHR, textStatus, errorThrown) {
+            ai_error_msg.text( data.message );
+            ai_error_msg.show();
+            return false
+        });
+    }
+
+    /*Plugin Screen*/
+    function pluginScreen( recommendedPlugins ) {
+        /*Load Plugin Screen on Success*/
+        $.ajax({
+            type: 'POST',
+            url: advanced_import_object.ajaxurl,
+            data: {
+                action: 'plugin_screen',
+                _wpnonce: _wpnonce.val(),
+                _wp_http_referer: _wp_http_referer.val(),
+                recommendedPlugins: recommendedPlugins,
+            },
+        }).done (function ( data ) {
+            $('#ai-demo-popup').html(data);
+
+            let recommendedPluginslist = $('#ai-demo-popup .advanced-import-plugins-wrap');
+            recommendedPluginslist.find('li').each( function(){
+                let thisPlugin = $(this);
+                installActivateSinglePlugin( thisPlugin );
+                return false;
+            });
+        }).fail(function (jqXHR, textStatus, errorThrown) {
+            aiProcessEnd();
+            ai_error_msg.find('p').text( jqXHR + " :: " + textStatus + " :: " + errorThrown);
+            ai_error_msg.show();
+        });
+        return false;
+    }
+
+    /*import demo from Demo List*/
+    function demoImportFromList( thisImportButton, recommendedPlugins ){
+        let this_list = thisImportButton.closest('.ai-advanced-import-item');
+
+        template_type = this_list.data('template_type');
+        template_url = this_list.data('template_url');
+
+        _wpnonce = this_list.find('input[name=_wpnonce]');
+        _wp_http_referer = this_list.find('input[name=_wp_http_referer]');
+
+        if( template_type === 'array'){
+            pluginScreen(recommendedPlugins);
+            return false;
+        }
+
+        /*No error at first*/
+        ai_error_msg.hide();
+
+        $.ajax({
+            type: 'POST',
+            url: advanced_import_object.ajaxurl,
+            data: {
+                action: 'demo_download_and_unzip',
+                _wpnonce: _wpnonce.val(),
+                _wp_http_referer: _wp_http_referer.val(),
+                demo_file: template_url,
+                demo_file_type: template_type,
+            },
+        }).done (function ( data ) {
+            if(!data.success ){
+                ai_error_msg.find('p').text( data.data.message );
+                ai_error_msg.show();
+                aiProcessEnd();
+                return false
+            }
+            pluginScreen(recommendedPlugins);
+            return false;
+        }).fail(function (jqXHR, textStatus, errorThrown) {
+            aiProcessEnd();
+            ai_error_msg.find('p').text( jqXHR + " :: " + textStatus + " :: " + errorThrown);
+            ai_error_msg.show();
+        });
+        return false;
+    }
+
+    /*content import*/
+    function Advanced_Import_Content_Process(){
+
+        let completed_content = 0,/*holder number of content process completed*/
+            current_content_slug = '',/*holder current processing content slug*/
+            current_content_li,/*holder js object current content list*/
+            current_content_hash = '';/*holder current content hash*/
+
+        function ajax_callback( response ) {
+
+            if( typeof response === 'object' && typeof response.message !== 'undefined'){
+
+                /*response message for current list*/
+                current_content_li.find('span').text(response.message);
+                if( typeof response.url !== 'undefined' ){
+                    // we have an ajax url action to perform.
+                    if( response.hash === current_content_hash){
+                        current_content_li.find('span').text(advanced_import_object.text.failed );
+                        find_next();
+                    }
+                    else {
+                        current_content_hash = response.hash;
+                        $.ajax({
+                            type: 'POST',
+                            url: response.url,
+                            data: response,
+                        }).done(
+                            ajax_callback
+                        ).fail(
+                            ajax_callback
+                        );
+                    }
+                }
+                else if(typeof response.done !== 'undefined'){
+                    /*finished processing this CONTENT, move onto next*/
+                    find_next();
+                }
+                else{
+                    /*error processing this content*/
+                    find_next();
+                }
+            }
+            else{
+                /*error - try again with next content*/
+                current_content_li.find('span').text( advanced_import_object.text.error );
+                find_next();
+            }
+        }
+
+        function process_current_content(){
+            /*if current_content_slug is set process it */
+            if( current_content_slug ){
+                let checkbox = current_content_li.find('input:checkbox');
+                /*Process this if checked*/
+                if( checkbox.is(':checked') ) {
+                    /*query our ajax handler import_content and callback ajax_content
+                    on response proceed the next one.*/
+                    $.ajax({
+                        type: 'POST',
+                        url: advanced_import_object.ajaxurl,
+                        data: {
+                            action: 'import_content',
+                            wpnonce: advanced_import_object.wpnonce,
+                            content: current_content_slug,
+                            template_url: template_url,
+                            template_type: template_type,
+                        }
+                    }).done(
+                        ajax_callback
+                    ).fail(
+                        ajax_callback
+                    );
+                }
+                else{
+                    current_content_li.find('span').text(advanced_import_object.text.skip);
+                    setTimeout( find_next, 300 );
+                }
+            }
+        }
+        function find_next(){
+            /*if current_content_li is set
+            * if not has data done item increase completed_plugin and add done item
+            * remove spinner to this list*/
+            if( current_content_li ){
+                if( !current_content_li.data('done-item') ){
+                    completed_content++;
+                    current_content_li.attr('data-done-item',1);
+                }
+                current_content_li.find('.spinner').remove();
+            }
+            let do_next = false,
+                content_list = $('tr.advanced-import-available-content');
+
+            content_list.each(function(){
+                let this_content = $(this);
+
+                /*if current_content_slug is empty or has do_next then process_current_content */
+                if ( current_content_slug === '' || do_next ) {
+                    current_content_slug = this_content.data('content');
+                    current_content_li = this_content;
+                    process_current_content();
+                    do_next = false;
+                }
+                else if ( this_content.data('content') === current_content_slug ) {
+                    do_next = true;
+                }
+            });
+            if(completed_content >= content_list.length){
+                /*finished all*/
+                complete();
+            }
+        }
+
+        return {
+            init: function(){
+                let advanced_import_pages = $('.advanced-import-pages');
+                advanced_import_pages.addClass('installing');
+                advanced_import_pages.find('input').prop("disabled", true);
+                complete = function(){
+                    $.ajax({
+                        type: 'POST',
+                        url: advanced_import_object.ajaxurl,
+                        data: {
+                            action: 'complete_screen'
+                        },
+                    }).done (function ( data ) {
+                        $('#ai-demo-popup').html(data);
+                        aiProcessEnd();
+                    }).fail(function (jqXHR, textStatus, errorThrown) {
+                        console.log(jqXHR + " :: " + textStatus + " :: " + errorThrown);
+                    });
+                    return false;
+                };
+                find_next();
+            }
+        }
+    }
+
+    /*loading button*/
+    function loading_current(button){
+        button.append('<span class="spinner is-active"></span>');
+
+        if( button.data('loading' ) === '1'){
+            return false;
+        }
+        button.attr('disabled',true);
+        button.data('loading','1');
+
+        return {
+            done: function(){
+                button.children('.spinner').remove();
+                button.attr('disabled',false);
+                button.attr('data-loading',false);
+            }
+        }
+    }
+
+    function init(){
+
+        /*upload demo*/
+        ai_document.on('submit', '#advanced-import-upload-zip-form', function(e) {
+            e.preventDefault();
+            if( ai_import_start ){
+                return false;
+            }
+            let this_form = $(this);
+            template_url_import(this_form);
+        });
+
+        /*demo list import upload demo*/
+        ai_document.on('click', '.ai-advanced-import-item .ai-demo-import', function(e) {
+
+            e.preventDefault();
+            if( ai_import_start ){
+                return false;
+            }
+            let thisImportButton = $(this),
+                recommendedPlugins = $(this).data('plugins');
+
+            Swal.fire({
+                title: advanced_import_object.text.confirmImport.title,
+                html: advanced_import_object.text.confirmImport.html,
+                width: '64rem',
+                customClass: {
+                    content: 'ai-confirm-import-content',
+                },
+                allowOutsideClick: false,
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: advanced_import_object.text.confirmImport.confirmButtonText,
+                cancelButtonText: advanced_import_object.text.confirmImport.cancelButtonText
+            }).then((result) => {
+                if (result.value) {
+                    aiLetsStart(thisImportButton);
+                    demoImportFromList( thisImportButton, recommendedPlugins );
+                }
+            })
+        });
+
+        /*Notification Close*/
+        ai_document.on('click', '.ai-close-notification', function(e) {
+            e.preventDefault();
+            $('.advanced-import-content-blocker').addClass('hidden');
+            $(this).siblings('#ai-demo-popup').html('');
+            $(this).remove();
+
+        });
+        /*Confirm WordPress reset*/
+        ai_document.on('click', '.ai-wp-reset', function(e) {
+            e.preventDefault();
+
+            Swal.fire({
+                title: advanced_import_object.text.confirmReset.title,
+                text: advanced_import_object.text.confirmReset.text,
+                type: 'warning',
+                allowOutsideClick: false,
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: advanced_import_object.text.confirmReset.confirmButtonText,
+                cancelButtonText: advanced_import_object.text.confirmReset.cancelButtonText
+            }).then((result) => {
+                if (result.value) {
+                    window.location.href = $('.ai-wp-reset').attr('href');
+                }
+            })
+        });
+
+        /*Form Show*/
+        ai_document.on('click', '.ai-advanced-import-modal-tabs li', function(e) {
+            e.preventDefault();
+            if( ai_import_start ){
+                return false;
+            }
+            if( $(this).hasClass('ai-form-file-import')){
+                $('.ai-advanced-import-content').addClass('hidden');
+                $('.ai-advanced-import-form').removeClass('hidden');
+            }
+            else{
+                $('.ai-advanced-import-form').addClass('hidden');
+                $('.ai-advanced-import-content').removeClass('hidden');
+            }
+        });
+
+        /*Filter*/
+        /*https://codepen.io/desandro/pen/WyOZjx*/
+
+        // store filter for each group
+        let buttonFilters = {},
+            buttonFilter,
+            qsRegex;// quick search regex
+
+        // init Isotope
+        let $grid = $('.ai-advanced-import-content-wrapper').isotope({
+            itemSelector: '.ai-advanced-import-item',
+            filter: function() {
+                let $this = $(this),
+                    searchResult = qsRegex ? $this.text().match( qsRegex ) : true,
+                    buttonResult = buttonFilter ? $this.is( buttonFilter ) : true;
+
+                return searchResult && buttonResult;
+            },
+        });
+
+        $('.ai-filter-group').on( 'click', '.ai-filter-btn', function() {
+            $(this).siblings().removeClass('ai-filter-btn-active');
+            $( this ).addClass('ai-filter-btn-active');
+
+            let $this = $(this),
+                $buttonGroup = $this.parents('.ai-filter-group'),
+                filterGroup = $buttonGroup.attr('data-filter-group');
+
+            // set filter for group
+            buttonFilters[ filterGroup ] = $this.attr('data-filter');
+            // combine filters
+            buttonFilter = concatValues( buttonFilters );
+            // Isotope arrange
+            setTimeout(function(){ $grid.isotope()}, 1);
+
+        });
+
+        // use value of search field to filter
+        let $quicksearch = $('.ai-search-filter').keyup( debounce( function() {
+            qsRegex = new RegExp( $quicksearch.val(), 'gi' );
+            $grid.isotope();
+        }) );
+
+        // flatten object by concatting values
+        function concatValues( obj ) {
+            let value = '';
+            for ( let prop in obj ) {
+                value += obj[ prop ];
+            }
+            return value;
+        }
+
+        // debounce so filtering doesn't happen every millisecond
+        function debounce( fn, threshold ) {
+            let timeout;
+            threshold = threshold || 100;
+            return function debounced() {
+                clearTimeout( timeout );
+                let args = arguments,
+                    _this = this;
+                function delayed() {
+                    fn.apply( _this, args );
+                }
+                timeout = setTimeout( delayed, threshold );
+            };
+        }
+    }
+    ai_document.ready( init );
+})(jQuery);
