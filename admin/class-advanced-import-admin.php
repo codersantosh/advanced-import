@@ -302,7 +302,8 @@ class Advanced_Import_Admin {
 
 		echo '<div class="ai-content">';
 		echo '<div class="ai-content-blocker hidden">';
-		echo '<div id="ai-demo-popup">'.esc_html__( 'Processing... Please do not refresh this page or do not go to other url!' ,'advanced-import').'</div>';
+		echo '<div class="ai-notification-title"><p>'.esc_html__( 'Processing... Please do not refresh this page or do not go to other url!' ,'advanced-import').'</p></div>';
+		echo '<div id="ai-demo-popup"></div>';
 		echo '<div class="ai-demo-list-error error hidden"><p>'.esc_html__('File is empty, contact your theme developer','advanced-import').'</p></div>';
 		echo '</div>';
 		$this->init_demo_import();
@@ -603,7 +604,6 @@ class Advanced_Import_Admin {
 		                ?>
                         <li class="ai-filter-btn" data-filter=".<?php echo strtolower( esc_attr($single_type) );?>">
 			                <?php echo ucfirst( esc_html($single_type) );?>
-                            <span class="ai-count"></span>
                         </li>
 		                <?php
 	                }
@@ -626,7 +626,6 @@ class Advanced_Import_Admin {
                     <ul class="ai-import-available-categories-lists ai-filter-group" data-filter-group="primary">
                         <li class="ai-filter-btn-active ai-filter-btn" data-filter="*">
 			                <?php esc_html_e( 'All Categories', 'advanced-import' ); ?>
-                            <span class="ai-count"><?php echo absint( $total_demo );?></span>
                         </li>
 		                <?php
 		                $categories = array_column($demo_lists, 'categories');
@@ -641,7 +640,6 @@ class Advanced_Import_Admin {
 					                ?>
                                     <li class="ai-filter-btn" data-filter=".<?php echo strtolower( esc_attr($single_cat) );?>">
 						                <?php echo ucfirst( esc_html($single_cat) );?>
-                                        <span class="ai-count"></span>
                                     </li>
 					                <?php
 				                }

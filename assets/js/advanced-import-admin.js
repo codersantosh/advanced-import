@@ -19,9 +19,10 @@
 
     function aiLetsStart( thisImportButton = false ){
         Toast.fire({
-            type: 'info',
-            html: $('#ai-demo-popup').html()
+            html: $('.ai-notification-title').html()
         });
+        Toast.showLoading();
+
         ai_error_msg = $('.ai-demo-list-error');
         ai_import_start = true;
         aiButtonStart(thisImportButton);
@@ -135,8 +136,9 @@
             $('#ai-demo-popup').html(data);
             Toast.fire({
                 type: 'info',
-                html: $('#ai-demo-popup').html()
+                html: $('#ai-demo-popup .ai-notification-title').html()
             });
+            Toast.showLoading();
             let content_process = new Advanced_Import_Content_Process();
             content_process.init();
         }).fail(function (jqXHR, textStatus, errorThrown) {
@@ -201,8 +203,9 @@
             $('#ai-demo-popup').html(data);
             Toast.fire({
                 type: 'info',
-                html: $('#ai-demo-popup').html()
+                html: $('#ai-demo-popup .ai-notification-title').html()
             });
+            Toast.showLoading();
 
             let recommendedPluginslist = $('#ai-demo-popup .ai-plugins-wrap');
             recommendedPluginslist.find('li').each( function(){
@@ -392,7 +395,7 @@
                         $('#ai-demo-popup').html(data);
                         Toast.fire({
                             type: 'success',
-                            html: $('#ai-demo-popup').html()
+                            html: $('#ai-demo-popup .ai-notification-title').html()
                         });
                         aiProcessEnd();
                     }).fail(function (jqXHR, textStatus, errorThrown) {
