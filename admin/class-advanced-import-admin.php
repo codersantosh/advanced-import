@@ -223,8 +223,6 @@ class Advanced_Import_Admin {
 				'text' => array(
 					'failed'    => esc_html__('Failed','advanced-import'),
 					'error'     => esc_html__('Error','advanced-import'),
-					'verify'    => esc_html__( 'Verifying &hellip;','advanced-import' ),
-					'upload'    => esc_html__( 'Upload Zip','advanced-import' ),
 					'skip'      => esc_html__( 'Skipping','advanced-import' ),
 					'confirmImport' => array(
 					        'title' => esc_html__( 'Advanced Import! Just a step away','advanced-import' ),
@@ -249,6 +247,10 @@ class Advanced_Import_Admin {
 						'text' => __( "You won't be able to revert this!",'advanced-import' ),
 						'confirmButtonText' => esc_html__( 'Yes, Reset','advanced-import' ),
 						'cancelButtonText' => esc_html__( 'Cancel','advanced-import' ),
+					),
+					'failedImport' => array(
+						'code' => __( "Error Code:",'advanced-import' ),
+						'text' => __( "Contact theme author or try again",'advanced-import' ),
 					)
 				),
 			) );
@@ -304,7 +306,6 @@ class Advanced_Import_Admin {
 		echo '<div class="ai-content-blocker hidden">';
 		echo '<div class="ai-notification-title"><p>'.esc_html__( 'Processing... Please do not refresh this page or do not go to other url!' ,'advanced-import').'</p></div>';
 		echo '<div id="ai-demo-popup"></div>';
-		echo '<div class="ai-demo-list-error error hidden"><p>'.esc_html__('File is empty, contact your theme developer','advanced-import').'</p></div>';
 		echo '</div>';
 		$this->init_demo_import();
 		echo '</div>';

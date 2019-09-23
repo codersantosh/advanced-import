@@ -3,7 +3,6 @@
     let ai_document = $(document),
         _wpnonce,
         _wp_http_referer,
-        ai_error_msg,
         ai_import_start = false,
         ai_loading_button = false,
         template_type,
@@ -17,23 +16,46 @@
         toast: true,
     });
 
-    function aiLetsStart( thisImportButton = false ){
+    const aiDone = function (data) {
+        $('#ai-demo-popup').html(data);
         Toast.fire({
+            type: 'info',
+            html: $('#ai-demo-popup .ai-notification-title').html()
+        });
+        Toast.showLoading();
+    };
+    const aiFail = function (msg = null, jqXHR = null, textStatus = null, errorThrown = null) {
+        let message = advanced_import_object.text.failedImport.text;
+        message += msg||jqXHR||textStatus||errorThrown?"<br/>"+advanced_import_object.text.failedImport.code:'';
+        message += msg?msg:'';
+        message += jqXHR?jqXHR:'';
+        message += textStatus?textStatus:'';
+        message += errorThrown?errorThrown:'';
+
+        Toast.fire({
+            type: 'error',
+            html: message
+        });
+        aiProcessEnd();
+    };
+    const aiLetsStart = function (thisImportButton = false) {
+        Toast.fire({
+            type: 'info',
             html: $('.ai-notification-title').html()
         });
         Toast.showLoading();
 
-        ai_error_msg = $('.ai-demo-list-error');
         ai_import_start = true;
         aiButtonStart(thisImportButton);
-    }
-    function aiProcessEnd() {
+    };
+
+    const aiProcessEnd = function () {
         ai_import_start = false;
         aiButtonEnd();
-    }
+    };
 
     /*loading button*/
-    function aiButtonStart(button){
+    const aiButtonStart = function (button) {
         if( !button ){
             return false;
         }
@@ -45,8 +67,8 @@
         ai_loading_button.append('<span class="ai-update dashicons dashicons-update"></span>');
         ai_loading_button.attr('disabled',true);
         ai_loading_button.closest('.ai-item').addClass('ai-action-importing');
-    }
-    function aiButtonEnd(){
+    };
+    const aiButtonEnd = function () {
         if( !ai_loading_button ){
             return false;
         }
@@ -54,7 +76,7 @@
         ai_loading_button.attr('disabled',false);
         ai_loading_button.closest('.ai-item').removeClass('ai-action-importing');
         ai_loading_button = false;
-    }
+    };
     
     /*import zip*/
     function template_url_import( this_form ) {
@@ -68,6 +90,7 @@
 
         if( !file.val() ){
             ai_empty_file.show();
+            aiFail(ai_empty_file.html());
             return false;
         }
         else{
@@ -76,11 +99,9 @@
 
         /*Now you are here, lets start*/
         aiLetsStart();
-        /*Now you are here, lets start end*/
 
-        let individual_file = file[0].files[0],
-            button = this_form.find('.button-upload-demo'),
-            button_text = advanced_import_object.text.upload;
+        /*Actual Start*/
+        let individual_file = file[0].files[0];
 
         _wpnonce = this_form.find('input[name=_wpnonce]');
         _wp_http_referer = this_form.find('input[name=_wp_http_referer]');
@@ -95,7 +116,6 @@
             type: 'POST',
             url: advanced_import_object.ajaxurl,
             data: fd,
-            dataType: 'text',  // what to expect back from the PHP script, if anything
             cache: false,
             contentType: false,
             processData: false,
@@ -104,18 +124,15 @@
                data = JSON.parse(data);
             }
             if(!data.success ){
-                ai_error_msg.find('p').text( data.data.message );
-                ai_error_msg.show();
+                aiFail(data.data.message);
                 return false
             }
             contentScreen();
             return false;
 
         }).fail(function (jqXHR, textStatus, errorThrown) {
-            button.text(button_text);
-            ai_error_msg.show();
-            // file.val('');
-            console.log(jqXHR + " :: " + textStatus + " :: " + errorThrown);
+            aiFail('', jqXHR, textStatus, errorThrown);
+            return false;
         });
         return false;
     }
@@ -133,17 +150,11 @@
                 template_type: template_type,
             },
         }).done (function ( data ) {
-            $('#ai-demo-popup').html(data);
-            Toast.fire({
-                type: 'info',
-                html: $('#ai-demo-popup .ai-notification-title').html()
-            });
-            Toast.showLoading();
+            aiDone(data);
             let content_process = new Advanced_Import_Content_Process();
             content_process.init();
         }).fail(function (jqXHR, textStatus, errorThrown) {
-            ai_error_msg.text( data.message );
-            ai_error_msg.show();
+            aiFail('', jqXHR, textStatus, errorThrown);
             return false
         });
         return false;
@@ -181,9 +192,8 @@
             }
 
         }).fail(function (jqXHR, textStatus, errorThrown) {
-            ai_error_msg.text( data.message );
-            ai_error_msg.show();
-            return false
+            aiFail('', jqXHR, textStatus, errorThrown);
+            return false;
         });
     }
 
@@ -200,11 +210,8 @@
                 recommendedPlugins: recommendedPlugins,
             },
         }).done (function ( data ) {
-            $('#ai-demo-popup').html(data);
-            Toast.fire({
-                type: 'info',
-                html: $('#ai-demo-popup .ai-notification-title').html()
-            });
+
+            aiDone(data);
             Toast.showLoading();
 
             let recommendedPluginslist = $('#ai-demo-popup .ai-plugins-wrap');
@@ -214,9 +221,8 @@
                 return false;
             });
         }).fail(function (jqXHR, textStatus, errorThrown) {
-            aiProcessEnd();
-            ai_error_msg.find('p').text( jqXHR + " :: " + textStatus + " :: " + errorThrown);
-            ai_error_msg.show();
+            aiFail('', jqXHR, textStatus, errorThrown);
+            return false
         });
         return false;
     }
@@ -236,9 +242,6 @@
             return false;
         }
 
-        /*No error at first*/
-        ai_error_msg.hide();
-
         $.ajax({
             type: 'POST',
             url: advanced_import_object.ajaxurl,
@@ -251,17 +254,14 @@
             },
         }).done (function ( data ) {
             if(!data.success ){
-                ai_error_msg.find('p').text( data.data.message );
-                ai_error_msg.show();
-                aiProcessEnd();
-                return false
+                aiFail('',jqXHR, textStatus, errorThrown);
+                return false;
             }
             pluginScreen(recommendedPlugins);
             return false;
         }).fail(function (jqXHR, textStatus, errorThrown) {
-            aiProcessEnd();
-            ai_error_msg.find('p').text( jqXHR + " :: " + textStatus + " :: " + errorThrown);
-            ai_error_msg.show();
+            aiFail('',jqXHR, textStatus, errorThrown);
+            return false;
         });
         return false;
     }
@@ -408,25 +408,6 @@
         }
     }
 
-    /*loading button*/
-    function loading_current(button){
-        button.append('<span class="spinner is-active"></span>');
-
-        if( button.data('loading' ) === '1'){
-            return false;
-        }
-        button.attr('disabled',true);
-        button.data('loading','1');
-
-        return {
-            done: function(){
-                button.children('.spinner').remove();
-                button.attr('disabled',false);
-                button.attr('data-loading',false);
-            }
-        }
-    }
-
     function init(){
 
         /*upload demo*/
@@ -516,63 +497,67 @@
             qsRegex;// quick search regex
 
         // init Isotope
-        let $grid = $('.ai-filter-content-wrapper').isotope({
-            itemSelector: '.ai-item',
-            filter: function() {
+
+        setTimeout(function(){
+            let $grid = $('.ai-filter-content-wrapper').isotope({
+                itemSelector: '.ai-item',
+                filter: function() {
+                    let $this = $(this),
+                        searchResult = qsRegex ? $this.text().match( qsRegex ) : true,
+                        buttonResult = buttonFilter ? $this.is( buttonFilter ) : true;
+
+                    return searchResult && buttonResult;
+                },
+            });
+            $('.ai-filter-group').on( 'click', '.ai-filter-btn', function() {
+                $(this).siblings().removeClass('ai-filter-btn-active');
+                $( this ).addClass('ai-filter-btn-active');
+
                 let $this = $(this),
-                    searchResult = qsRegex ? $this.text().match( qsRegex ) : true,
-                    buttonResult = buttonFilter ? $this.is( buttonFilter ) : true;
+                    $buttonGroup = $this.parents('.ai-filter-group'),
+                    filterGroup = $buttonGroup.attr('data-filter-group');
 
-                return searchResult && buttonResult;
-            },
-        });
+                // set filter for group
+                buttonFilters[ filterGroup ] = $this.attr('data-filter');
+                // combine filters
+                buttonFilter = concatValues( buttonFilters );
+                // Isotope arrange
+                setTimeout(function(){ $grid.isotope()}, 1);
 
-        $('.ai-filter-group').on( 'click', '.ai-filter-btn', function() {
-            $(this).siblings().removeClass('ai-filter-btn-active');
-            $( this ).addClass('ai-filter-btn-active');
+            });
 
-            let $this = $(this),
-                $buttonGroup = $this.parents('.ai-filter-group'),
-                filterGroup = $buttonGroup.attr('data-filter-group');
+            // use value of search field to filter
+            let $quicksearch = $('.ai-search-filter').keyup( debounce( function() {
+                qsRegex = new RegExp( $quicksearch.val(), 'gi' );
+                $grid.isotope();
+            }) );
 
-            // set filter for group
-            buttonFilters[ filterGroup ] = $this.attr('data-filter');
-            // combine filters
-            buttonFilter = concatValues( buttonFilters );
-            // Isotope arrange
-            setTimeout(function(){ $grid.isotope()}, 1);
-
-        });
-
-        // use value of search field to filter
-        let $quicksearch = $('.ai-search-filter').keyup( debounce( function() {
-            qsRegex = new RegExp( $quicksearch.val(), 'gi' );
-            $grid.isotope();
-        }) );
-
-        // flatten object by concatting values
-        function concatValues( obj ) {
-            let value = '';
-            for ( let prop in obj ) {
-                value += obj[ prop ];
-            }
-            return value;
-        }
-
-        // debounce so filtering doesn't happen every millisecond
-        function debounce( fn, threshold ) {
-            let timeout;
-            threshold = threshold || 100;
-            return function debounced() {
-                clearTimeout( timeout );
-                let args = arguments,
-                    _this = this;
-                function delayed() {
-                    fn.apply( _this, args );
+            // flatten object by concatting values
+            function concatValues( obj ) {
+                let value = '';
+                for ( let prop in obj ) {
+                    value += obj[ prop ];
                 }
-                timeout = setTimeout( delayed, threshold );
-            };
-        }
+                return value;
+            }
+
+            // debounce so filtering doesn't happen every millisecond
+            function debounce( fn, threshold ) {
+                let timeout;
+                threshold = threshold || 100;
+                return function debounced() {
+                    clearTimeout( timeout );
+                    let args = arguments,
+                        _this = this;
+                    function delayed() {
+                        fn.apply( _this, args );
+                    }
+                    timeout = setTimeout( delayed, threshold );
+                };
+            }
+        }, 1);
+
+
     }
     ai_document.ready( init );
 })(jQuery);
