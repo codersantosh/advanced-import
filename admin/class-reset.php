@@ -160,7 +160,7 @@ class Advanced_Import_Reset_WordPress {
 		// Output reset wizard notice.
 		if ( ! $demo_notice_dismiss ) {
 			?>
-			<div id="message" class="updated advanced-import-message">
+			<div id="message" class="updated ai-import-message">
 				<p><?php _e( '<strong>WordPress Reset</strong> &#8211; If no important data on your site. You can reset the WordPress back to default again!', 'advanced-import' ); ?></p>
 				<p class="submit"><a href="<?php echo esc_url( add_query_arg( 'do_reset_wordpress', 'true', admin_url( 'themes.php?page='.$page_slug ) ) ); ?>" class="button button-primary ai-wp-reset"><?php _e( 'Run the Reset Wizard', 'advanced-import' ); ?></a> <a class="button-secondary skip" href="<?php echo esc_url( wp_nonce_url( add_query_arg( 'advanced-import-hide-notice', 'reset_notice' ), 'advanced_import_hide_notice_nonce', '_advanced_import_notice_nonce' ) ); ?>"><?php _e( 'Hide this notice', 'advanced-import' ); ?></a></p>
 			</div>

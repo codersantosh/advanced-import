@@ -296,18 +296,18 @@ class Advanced_Import_Admin {
 		$this->step = isset( $_GET['step'] ) ? sanitize_key( $_GET['step'] ) : current( array_keys( $this->steps ) );
 
 
-		echo '<div class="advanced-import-body">';
+		echo '<div class="ai-body">';
 
 		$this->get_header();
 
-		echo '<div class="advanced-import-content">';
-		echo '<div class="advanced-import-content-blocker hidden">';
+		echo '<div class="ai-content">';
+		echo '<div class="ai-content-blocker hidden">';
 		echo '<div id="ai-demo-popup">'.esc_html__( 'Processing... Please do not refresh this page or do not go to other url!' ,'advanced-import').'</div>';
 		echo '<div class="ai-demo-list-error error hidden"><p>'.esc_html__('File is empty, contact your theme developer','advanced-import').'</p></div>';
 		echo '</div>';
 		$this->init_demo_import();
 		echo '</div>';
-		echo '</div>';/*advanced-import-body*/
+		echo '</div>';/*ai-body*/
 	}
 
 	/**
@@ -316,7 +316,7 @@ class Advanced_Import_Admin {
 	 * @return void
 	 */
 	public function get_header(){
-		$welcome_msg  = "<div class='advanced-import-header'>";
+		$welcome_msg  = "<div class='ai-header'>";
 		$welcome_msg .= "<h1>".sprintf( esc_html__( 'Welcome to the Advanced Import for %s.','advanced-import' ), wp_get_theme() )."</h1>";
 		$welcome_msg .= " <p>".sprintf( esc_html__( 'Thank you for choosing the %s theme. This quick demo import setup will help you configure your new website like theme demo. It will install the required WordPress plugins, default content and tell you a little about Help &amp; Support options. It should only take less than 5 minutes.','advanced-import' ), wp_get_theme() )."</p>";
 		$welcome_msg  .= "</div>";
@@ -336,7 +336,7 @@ class Advanced_Import_Admin {
 	 * @return void
 	 */
 	function upload_zip() {
-		if ( isset( $_FILES[ 'upload-zip-archive' ][ 'name' ] ) && ! empty( $_FILES[ 'upload-zip-archive' ][ 'name' ] ) ) {
+		if ( isset( $_FILES[ 'ai-upload-zip-archive' ][ 'name' ] ) && ! empty( $_FILES[ 'ai-upload-zip-archive' ][ 'name' ] ) ) {
 			/*check for security*/
 			if ( ! current_user_can( 'upload_files' ) ) {
 				wp_send_json_error(
@@ -352,7 +352,7 @@ class Advanced_Import_Admin {
 			WP_Filesystem();
 			global  $wp_filesystem;
 			$wp_filesystem->rmdir( ADVANCED_IMPORT_TEMP, true );
-			$upload_zip_archive = $_FILES[ 'upload-zip-archive' ];
+			$upload_zip_archive = $_FILES[ 'ai-upload-zip-archive' ];
 			$unzipfile = unzip_file( $upload_zip_archive['tmp_name'], ADVANCED_IMPORT_TEMP );
 			if ( is_wp_error( $unzipfile ) ) {
 				wp_send_json_error(
@@ -589,8 +589,8 @@ class Advanced_Import_Admin {
 	 */
 	public function demo_list( $demo_lists, $total_demo ){
 		?>
-        <div class="ai-advanced-import-modal-header">
-            <div class="ai-advanced-import-modal-tabs">
+        <div class="ai-filter-header">
+            <div class="ai-filter-tabs">
                 <ul class="ai-types ai-filter-group" data-filter-group="secondary">
                     <li class="ai-filter-btn-active ai-filter-btn" data-filter="*">
 		                <?php esc_html_e( 'All', 'advanced-import' ); ?>
@@ -616,9 +616,9 @@ class Advanced_Import_Admin {
                 </ul>
             </div>
         </div>
-        <div class="ai-advanced-import-content" id="ai-advanced-import-content">
-            <div class="ai-advanced-import-actions ai-advanced-import-sidebar">
-                <div class="ai-advanced-import-search-control">
+        <div class="ai-filter-content" id="ai-filter-content">
+            <div class="ai-actions ai-sidebar">
+                <div class="ai-search-control">
                     <input id="ai-filter-search-input" class="ai-search-filter" type="text" placeholder="<?php esc_attr_e('Search...','advanced-import')?>">
                 </div>
                 <div class="ai-import-available-categories">
@@ -652,7 +652,7 @@ class Advanced_Import_Admin {
                 </div>
 
             </div>
-            <div class="ai-advanced-import-content-wrapper">
+            <div class="ai-filter-content-wrapper">
 				<?php
 				foreach ( $demo_lists as $key => $demo_list ){
 
@@ -678,17 +678,27 @@ class Advanced_Import_Admin {
 	                    }
                     }
                     ?>
-                    <div aria-label="<?php echo esc_attr( $demo_list['title'])?>" class="<?php echo isset( $demo_list['categories'] )?esc_attr(implode(" ",$demo_list['categories'])):'';?> ai-advanced-import-item <?php echo isset( $demo_list['type'] )?esc_attr($demo_list['type']):'';?>" <?php echo $data_template.' '.$data_template_type;?>>
+                    <div aria-label="<?php echo esc_attr( $demo_list['title'])?>" class="<?php echo isset( $demo_list['categories'] )?esc_attr(implode(" ",$demo_list['categories'])):'';?> ai-item <?php echo isset( $demo_list['type'] )?esc_attr($demo_list['type']):'';?>" <?php echo $data_template.' '.$data_template_type;?>>
 	                    <?php
 	                    wp_nonce_field( 'advanced-import' );
 	                    ?>
-                        <div class="ai-advanced-import-item-preview">
+                        <div class="ai-item-preview">
                             <img src="<?php echo esc_url( $demo_list['screenshot_url'])?>">
+                             <h4 class="ai-author-info"><?php esc_html_e( 'Author:', 'advanced-import' ) ?><?php echo esc_html( $demo_list['author'])?></h4>
+
+                             <div class="ai-item-footer-actions">
+                                <a class="button ai-item-demo-link" href="<?php echo esc_url( $demo_list['demo_url'])?>" target="_blank">
+	                                <span class="dashicons dashicons-visibility"></span><?php esc_html_e( 'Live Preview', 'advanced-import' );?>
+                                </a>
+                                <a class="button ai-demo-import ai-item-import is-button is-default is-primary is-large button-primary" href="#" aria-label="<?php esc_attr_e( 'Import', 'advanced-import' )?>" <?php echo $plugins;?>>
+		                            <span class="dashicons dashicons-download"></span> <?php esc_html_e( 'Import', 'advanced-import' );?>
+                                </a>
+                            </div>
                         </div>
-                        <div class="ai-advanced-import-item-footer">
-                            <div class="ai-advanced-import-item-footer_meta">
+                        <div class="ai-item-footer">
+                            <div class="ai-item-footer_meta">
                                 <h3 class="theme-name"><?php echo esc_html( $demo_list['title'])?></h3>
-                                <h4><?php esc_html_e( 'Author:', 'advanced-import' ) ?><?php echo esc_html( $demo_list['author'])?></h4>
+                               
 	                            <?php
 	                            $keywords = isset( $demo_list['keywords'] )? $demo_list['keywords']:array();
 	                            If( !empty( $keywords )){
@@ -703,14 +713,7 @@ class Advanced_Import_Admin {
 	                            ?>
 
                             </div>
-                            <div class="ai-advanced-import-item-footer-actions">
-                                <a class="button ai-advanced-import-item-demo-link" href="<?php echo esc_url( $demo_list['demo_url'])?>" target="_blank">
-	                                <?php esc_html_e( 'Live Preview', 'advanced-import' );?>
-                                </a>
-                                <a class="button ai-demo-import ai-advanced-import-item-import is-button is-default is-primary is-large" href="#" aria-label="<?php esc_attr_e( 'Import', 'advanced-import' )?>" <?php echo $plugins;?>>
-		                            <?php esc_html_e( 'Import', 'advanced-import' );?>
-                                </a>
-                            </div>
+                            
                         </div>
                     </div>
 					<?php
@@ -728,22 +731,22 @@ class Advanced_Import_Admin {
 
 	public function demo_import_form( $total_demo ){
 		?>
-        <div class="ai-advanced-import-form <?php echo $total_demo > 0?'hidden':''?>">
-            <form action="" method="post" enctype="multipart/form-data" id="advanced-import-upload-zip-form">
+        <div class="ai-form <?php echo $total_demo > 0?'hidden':''?>">
+            <form action="" method="post" enctype="multipart/form-data" id="ai-upload-zip-form">
                 <h3 class="media-title"><?php esc_html_e( 'Upload a zip file containing demo content', 'advanced-import' ); ?> </h3>
-                <div class="input-file"><input type="file" name="upload-zip-archive" id="upload-zip-archive" size="50" /></div>
+                <div class="input-file"><input type="file" name="ai-upload-zip-archive" id="ai-upload-zip-archive" size="50" /></div>
                 <p>
 			        <?php
 			        wp_nonce_field( 'advanced-import' );
 			        printf( __( 'Maximum upload file size: %s','advanced-import' ), size_format( wp_max_upload_size() ) );
 			        ?>
                 </p>
-                <div id='advanced-import-empty-file' class="error hidden">
+                <div id='ai-empty-file' class="error hidden">
                     <p>
 				        <?php esc_html_e('Select File and Try Again!','advanced-import')?>
                     </p>
                 </div>
-                <p class="advanced-import-actions step">
+                <p class="ai-form-import-actions step">
                     <button class="button-primary button button-large button-upload-demo" type="submit">
 				        <?php esc_html_e( 'Upload Demo Zip','advanced-import' ); ?>
                     </button>
@@ -751,7 +754,7 @@ class Advanced_Import_Admin {
 				        <?php esc_html_e( 'Not right now','advanced-import' ); ?>
                     </a>
                 </p>
-                <div id='advanced-import-ajax-install-result'></div>
+                <div id='ai-ajax-install-result'></div>
             </form>
         </div>
 		<?php
@@ -793,7 +796,7 @@ class Advanced_Import_Admin {
         <div class="ai-notification-title">
             <p><?php esc_html_e( 'Your website needs a few essential plugins. We are installing them...','advanced-import' ); ?></p>
         </div>
-        <ul class="advanced-import-plugins-wrap hidden">
+        <ul class="ai-plugins-wrap hidden">
             <?php
 	        $recommended_plugins = $_POST['recommendedPlugins'];
 	        if ( count( $recommended_plugins ) ) {
@@ -941,7 +944,7 @@ class Advanced_Import_Admin {
             </p>
         </div>
 
-        <table class="advanced-import-pages hidden">
+        <table class="ai-pages hidden">
             <thead>
             <tr>
                 <th class="check"></th>
@@ -954,9 +957,9 @@ class Advanced_Import_Admin {
 			<?php
 			$setup_content_steps = $this->advanced_import_setup_content_steps();
 			foreach ( $setup_content_steps as $slug => $default ) { ?>
-                <tr class="advanced-import-available-content" data-content="<?php echo esc_attr( $slug ); ?>">
+                <tr class="ai-available-content" data-content="<?php echo esc_attr( $slug ); ?>">
                     <td>
-                        <input type="checkbox" name="import_content[<?php echo esc_attr( $slug ); ?>]" class="advanced-import-available-content" id="import_content_<?php echo esc_attr( $slug ); ?>" value="1" <?php echo ( ! isset( $default['checked'] ) || $default['checked'] ) ? ' checked' : ''; ?>>
+                        <input type="checkbox" name="import_content[<?php echo esc_attr( $slug ); ?>]" class="ai-available-content" id="import_content_<?php echo esc_attr( $slug ); ?>" value="1" <?php echo ( ! isset( $default['checked'] ) || $default['checked'] ) ? ' checked' : ''; ?>>
                     </td>
                     <td>
                         <label for="import_content_<?php echo esc_attr( $slug ); ?>">

@@ -10,13 +10,13 @@
         template_url;
 
     function aiLetsStart( thisImportButton = false ){
-        $('.advanced-import-content-blocker').removeClass('hidden');
+        $('.ai-content-blocker').removeClass('hidden');
         ai_error_msg = $('.ai-demo-list-error');
         ai_import_start = true;
         aiButtonStart(thisImportButton);
     }
     function aiProcessEnd() {
-        $('.advanced-import-content-blocker').append("<span class='dashicons dashicons-no ai-close-notification'></span>");
+        $('.ai-content-blocker').append("<span class='dashicons dashicons-no ai-close-notification'></span>");
         ai_import_start = false;
         aiButtonEnd();
     }
@@ -50,8 +50,8 @@
         }
 
         let fd = new FormData(),
-            file = this_form.find('#upload-zip-archive'),
-            ai_empty_file = $('#advanced-import-empty-file');
+            file = this_form.find('#ai-upload-zip-archive'),
+            ai_empty_file = $('#ai-empty-file');
 
         if( !file.val() ){
             ai_empty_file.show();
@@ -72,7 +72,7 @@
         _wpnonce = this_form.find('input[name=_wpnonce]');
         _wp_http_referer = this_form.find('input[name=_wp_http_referer]');
 
-        fd.append("upload-zip-archive", individual_file);
+        fd.append("ai-upload-zip-archive", individual_file);
         fd.append('action', 'advanced_import_ajax_setup');
         fd.append('_wpnonce', _wpnonce.val());
         fd.append('_wp_http_referer', _wp_http_referer.val());
@@ -184,7 +184,7 @@
         }).done (function ( data ) {
             $('#ai-demo-popup').html(data);
 
-            let recommendedPluginslist = $('#ai-demo-popup .advanced-import-plugins-wrap');
+            let recommendedPluginslist = $('#ai-demo-popup .ai-plugins-wrap');
             recommendedPluginslist.find('li').each( function(){
                 let thisPlugin = $(this);
                 installActivateSinglePlugin( thisPlugin );
@@ -200,7 +200,7 @@
 
     /*import demo from Demo List*/
     function demoImportFromList( thisImportButton, recommendedPlugins ){
-        let this_list = thisImportButton.closest('.ai-advanced-import-item');
+        let this_list = thisImportButton.closest('.ai-item');
 
         template_type = this_list.data('template_type');
         template_url = this_list.data('template_url');
@@ -334,7 +334,7 @@
                 current_content_li.find('.spinner').remove();
             }
             let do_next = false,
-                content_list = $('tr.advanced-import-available-content');
+                content_list = $('tr.ai-available-content');
 
             content_list.each(function(){
                 let this_content = $(this);
@@ -358,7 +358,7 @@
 
         return {
             init: function(){
-                let advanced_import_pages = $('.advanced-import-pages');
+                let advanced_import_pages = $('.ai-pages');
                 advanced_import_pages.addClass('installing');
                 advanced_import_pages.find('input').prop("disabled", true);
                 complete = function(){
@@ -403,7 +403,7 @@
     function init(){
 
         /*upload demo*/
-        ai_document.on('submit', '#advanced-import-upload-zip-form', function(e) {
+        ai_document.on('submit', '#ai-upload-zip-form', function(e) {
             e.preventDefault();
             if( ai_import_start ){
                 return false;
@@ -413,7 +413,7 @@
         });
 
         /*demo list import upload demo*/
-        ai_document.on('click', '.ai-advanced-import-item .ai-demo-import', function(e) {
+        ai_document.on('click', '.ai-item .ai-demo-import', function(e) {
 
             e.preventDefault();
             if( ai_import_start ){
@@ -446,7 +446,7 @@
         /*Notification Close*/
         ai_document.on('click', '.ai-close-notification', function(e) {
             e.preventDefault();
-            $('.advanced-import-content-blocker').addClass('hidden');
+            $('.ai-content-blocker').addClass('hidden');
             $(this).siblings('#ai-demo-popup').html('');
             $(this).remove();
 
@@ -473,18 +473,18 @@
         });
 
         /*Form Show*/
-        ai_document.on('click', '.ai-advanced-import-modal-tabs li', function(e) {
+        ai_document.on('click', '.ai-filter-tabs li', function(e) {
             e.preventDefault();
             if( ai_import_start ){
                 return false;
             }
             if( $(this).hasClass('ai-form-file-import')){
-                $('.ai-advanced-import-content').addClass('hidden');
-                $('.ai-advanced-import-form').removeClass('hidden');
+                $('.ai-filter-content').addClass('hidden');
+                $('.ai-form').removeClass('hidden');
             }
             else{
-                $('.ai-advanced-import-form').addClass('hidden');
-                $('.ai-advanced-import-content').removeClass('hidden');
+                $('.ai-form').addClass('hidden');
+                $('.ai-filter-content').removeClass('hidden');
             }
         });
 
@@ -497,8 +497,8 @@
             qsRegex;// quick search regex
 
         // init Isotope
-        let $grid = $('.ai-advanced-import-content-wrapper').isotope({
-            itemSelector: '.ai-advanced-import-item',
+        let $grid = $('.ai-filter-content-wrapper').isotope({
+            itemSelector: '.ai-item',
             filter: function() {
                 let $this = $(this),
                     searchResult = qsRegex ? $this.text().match( qsRegex ) : true,

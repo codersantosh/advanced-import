@@ -24,11 +24,24 @@ module.exports=function(grunt){
 			}
 		},
 
+		//postcss
+		postcss: {
+		  options: {
+		    map: true,
+		    processors: [
+		      require('autoprefixer')({overrideBrowserslist: ['last 5 version']})
+		    ]
+		  },
+		  dist: {
+		    src: 'assets/css/advanced-import-admin.css'
+		  }
+		},
+
 		//watch
 		watch: {
 			css: {
 				files: ['assets/scss/**/*.scss'],
-				tasks: ['sass']
+				tasks: ['sass','postcss']
 			}
 		},
 		//concat
@@ -56,6 +69,8 @@ module.exports=function(grunt){
 				}]
 			}
 		},
+
+	
 
 		// Copy files to deploy.
 		copy: {
@@ -89,9 +104,10 @@ module.exports=function(grunt){
 	grunt.loadNpmTasks( 'grunt-contrib-sass' );
 	grunt.loadNpmTasks( 'grunt-contrib-uglify' );
 	grunt.loadNpmTasks( 'grunt-contrib-concat' );
+	grunt.loadNpmTasks('grunt-postcss');
 
 	// Register tasks
-	grunt.registerTask( 'default', [ 'sass',] );
+	grunt.registerTask( 'default', [ 'sass', 'postcss'] );
 	grunt.registerTask( 'css', [ 'sass' ] );
 	grunt.registerTask( 'js', [ 'concat', 'uglify' ] );
 	grunt.registerTask( 'deploy', [ 'concat', 'sass', 'uglify', 'copy:deploy' ] );
