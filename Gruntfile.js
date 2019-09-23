@@ -110,7 +110,7 @@ module.exports=function(grunt){
 	grunt.loadNpmTasks('grunt-contrib-uglify-es');
 
 	// Register tasks
-	grunt.registerTask( 'default', [ 'sass', 'postcss'] );
+	grunt.registerTask( 'default', [ 'sass', 'postcss','uglify'] );
 	grunt.registerTask( 'css', [ 'sass' ] );
 	grunt.registerTask( 'js', [ 'uglify' ] );
 	grunt.registerTask( 'deploy', [ 'concat', 'sass', 'uglify', 'copy:deploy' ] );
