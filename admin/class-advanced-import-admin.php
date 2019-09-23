@@ -618,7 +618,7 @@ class Advanced_Import_Admin {
         </div>
         <div class="ai-filter-content" id="ai-filter-content">
             <div class="ai-actions ai-sidebar">
-                <div class="ai-advanced-import-search-control">
+                <div class="ai-search-control">
                     <input id="ai-filter-search-input" class="ai-search-filter" type="text" placeholder="<?php esc_attr_e('Search...','advanced-import')?>">
                 </div>
                 <div class="ai-import-available-categories">
@@ -684,11 +684,21 @@ class Advanced_Import_Admin {
 	                    ?>
                         <div class="ai-item-preview">
                             <img src="<?php echo esc_url( $demo_list['screenshot_url'])?>">
+                             <h4 class="ai-author-info"><?php esc_html_e( 'Author:', 'advanced-import' ) ?><?php echo esc_html( $demo_list['author'])?></h4>
+
+                             <div class="ai-item-footer-actions">
+                                <a class="button ai-item-demo-link" href="<?php echo esc_url( $demo_list['demo_url'])?>" target="_blank">
+	                                <span class="dashicons dashicons-visibility"></span><?php esc_html_e( 'Live Preview', 'advanced-import' );?>
+                                </a>
+                                <a class="button ai-demo-import ai-item-import is-button is-default is-primary is-large button-primary" href="#" aria-label="<?php esc_attr_e( 'Import', 'advanced-import' )?>" <?php echo $plugins;?>>
+		                            <span class="dashicons dashicons-download"></span> <?php esc_html_e( 'Import', 'advanced-import' );?>
+                                </a>
+                            </div>
                         </div>
                         <div class="ai-item-footer">
                             <div class="ai-item-footer_meta">
                                 <h3 class="theme-name"><?php echo esc_html( $demo_list['title'])?></h3>
-                                <h4><?php esc_html_e( 'Author:', 'advanced-import' ) ?><?php echo esc_html( $demo_list['author'])?></h4>
+                               
 	                            <?php
 	                            $keywords = isset( $demo_list['keywords'] )? $demo_list['keywords']:array();
 	                            If( !empty( $keywords )){
@@ -703,14 +713,7 @@ class Advanced_Import_Admin {
 	                            ?>
 
                             </div>
-                            <div class="ai-item-footer-actions">
-                                <a class="button ai-item-demo-link" href="<?php echo esc_url( $demo_list['demo_url'])?>" target="_blank">
-	                                <?php esc_html_e( 'Live Preview', 'advanced-import' );?>
-                                </a>
-                                <a class="button ai-demo-import ai-item-import is-button is-default is-primary is-large" href="#" aria-label="<?php esc_attr_e( 'Import', 'advanced-import' )?>" <?php echo $plugins;?>>
-		                            <?php esc_html_e( 'Import', 'advanced-import' );?>
-                                </a>
-                            </div>
+                            
                         </div>
                     </div>
 					<?php
