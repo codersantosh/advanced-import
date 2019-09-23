@@ -12,10 +12,14 @@
     const Toast = Swal.mixin({
         position: 'bottom-end',
         showConfirmButton: false,
+        allowOutsideClick: false,
+        allowEscapeKey: false,
+        toast: true,
     });
 
     function aiLetsStart( thisImportButton = false ){
         Toast.fire({
+            type: 'info',
             html: $('#ai-demo-popup').html()
         });
         ai_error_msg = $('.ai-demo-list-error');
@@ -130,6 +134,7 @@
         }).done (function ( data ) {
             $('#ai-demo-popup').html(data);
             Toast.fire({
+                type: 'info',
                 html: $('#ai-demo-popup').html()
             });
             let content_process = new Advanced_Import_Content_Process();
@@ -195,6 +200,7 @@
         }).done (function ( data ) {
             $('#ai-demo-popup').html(data);
             Toast.fire({
+                type: 'info',
                 html: $('#ai-demo-popup').html()
             });
 
@@ -385,6 +391,7 @@
                     }).done (function ( data ) {
                         $('#ai-demo-popup').html(data);
                         Toast.fire({
+                            type: 'success',
                             html: $('#ai-demo-popup').html()
                         });
                         aiProcessEnd();
