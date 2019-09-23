@@ -9,14 +9,20 @@
         template_type,
         template_url;
 
+    const Toast = Swal.mixin({
+        position: 'bottom-end',
+        showConfirmButton: false,
+    });
+
     function aiLetsStart( thisImportButton = false ){
-        $('.ai-content-blocker').removeClass('hidden');
+        Toast.fire({
+            html: $('#ai-demo-popup').html()
+        });
         ai_error_msg = $('.ai-demo-list-error');
         ai_import_start = true;
         aiButtonStart(thisImportButton);
     }
     function aiProcessEnd() {
-        $('.ai-content-blocker').append("<span class='dashicons dashicons-no ai-close-notification'></span>");
         ai_import_start = false;
         aiButtonEnd();
     }
@@ -33,6 +39,7 @@
 
         ai_loading_button.append('<span class="spinner is-active"></span>');
         ai_loading_button.attr('disabled',true);
+        ai_loading_button.closest('.ai-item').addClass('ai-action-importing');
     }
     function aiButtonEnd(){
         if( !ai_loading_button ){
@@ -40,6 +47,7 @@
         }
         ai_loading_button.children('.spinner').remove();
         ai_loading_button.attr('disabled',false);
+        ai_loading_button.closest('.ai-item').removeClass('ai-action-importing');
         ai_loading_button = false;
     }
     
@@ -121,6 +129,9 @@
             },
         }).done (function ( data ) {
             $('#ai-demo-popup').html(data);
+            Toast.fire({
+                html: $('#ai-demo-popup').html()
+            });
             let content_process = new Advanced_Import_Content_Process();
             content_process.init();
         }).fail(function (jqXHR, textStatus, errorThrown) {
@@ -183,6 +194,9 @@
             },
         }).done (function ( data ) {
             $('#ai-demo-popup').html(data);
+            Toast.fire({
+                html: $('#ai-demo-popup').html()
+            });
 
             let recommendedPluginslist = $('#ai-demo-popup .ai-plugins-wrap');
             recommendedPluginslist.find('li').each( function(){
@@ -370,6 +384,9 @@
                         },
                     }).done (function ( data ) {
                         $('#ai-demo-popup').html(data);
+                        Toast.fire({
+                            html: $('#ai-demo-popup').html()
+                        });
                         aiProcessEnd();
                     }).fail(function (jqXHR, textStatus, errorThrown) {
                         console.log(jqXHR + " :: " + textStatus + " :: " + errorThrown);
@@ -443,14 +460,6 @@
             })
         });
 
-        /*Notification Close*/
-        ai_document.on('click', '.ai-close-notification', function(e) {
-            e.preventDefault();
-            $('.ai-content-blocker').addClass('hidden');
-            $(this).siblings('#ai-demo-popup').html('');
-            $(this).remove();
-
-        });
         /*Confirm WordPress reset*/
         ai_document.on('click', '.ai-wp-reset', function(e) {
             e.preventDefault();
