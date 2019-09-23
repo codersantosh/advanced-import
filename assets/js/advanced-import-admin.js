@@ -41,7 +41,7 @@
         }
         ai_loading_button = button;
 
-        ai_loading_button.append('<span class="spinner is-active"></span>');
+        ai_loading_button.append('<span class="ai-update dashicons dashicons-update"></span>');
         ai_loading_button.attr('disabled',true);
         ai_loading_button.closest('.ai-item').addClass('ai-action-importing');
     }
@@ -49,7 +49,7 @@
         if( !ai_loading_button ){
             return false;
         }
-        ai_loading_button.children('.spinner').remove();
+        ai_loading_button.children('.ai-update').remove();
         ai_loading_button.attr('disabled',false);
         ai_loading_button.closest('.ai-item').removeClass('ai-action-importing');
         ai_loading_button = false;

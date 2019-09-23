@@ -45,14 +45,14 @@ module.exports=function(grunt){
 			}
 		},
 		//concat
-		concat : {
-			js: { 
-				src: [
-					'./assets/js/*.js'
-				],
-				dest: './assets/js/main.js'
-			}
-		},
+		// concat : {
+		// 	js: { 
+		// 		src: [
+		// 			'./assets/js/*.js'
+		// 		],
+		// 		dest: './assets/js/advanced-import-admin.min.js'
+		// 	}
+		// },
 
 		// Uglify JS.
 		uglify: {
@@ -60,13 +60,16 @@ module.exports=function(grunt){
 				options: {
 					mangle: true
 				},
-				files: [{
-					expand: true,
-					cwd: '<%= dirs.js %>',
-					src: ['*.js', '!*.min.js'],
-					dest: '<%= dirs.js %>',
-					ext: '.min.js'
-				}]
+				files:{
+						'assets/js/advanced-import-admin.min.js' : 'assets/js/advanced-import-admin.js',
+				}
+				// files: [{
+				// 	expand: true,
+				// 	cwd: '<%= dirs.js %>',
+				// 	src: ['*.js', '!*.min.js'],
+				// 	dest: '<%= dirs.js %>',
+				// 	ext: '.min.js'
+				// }]
 			}
 		},
 
@@ -102,13 +105,13 @@ module.exports=function(grunt){
 	grunt.loadNpmTasks( 'grunt-contrib-copy' );
 	grunt.loadNpmTasks( 'grunt-contrib-watch' );
 	grunt.loadNpmTasks( 'grunt-contrib-sass' );
-	grunt.loadNpmTasks( 'grunt-contrib-uglify' );
 	grunt.loadNpmTasks( 'grunt-contrib-concat' );
 	grunt.loadNpmTasks('grunt-postcss');
+	grunt.loadNpmTasks('grunt-contrib-uglify-es');
 
 	// Register tasks
 	grunt.registerTask( 'default', [ 'sass', 'postcss'] );
 	grunt.registerTask( 'css', [ 'sass' ] );
-	grunt.registerTask( 'js', [ 'concat', 'uglify' ] );
+	grunt.registerTask( 'js', [ 'uglify' ] );
 	grunt.registerTask( 'deploy', [ 'concat', 'sass', 'uglify', 'copy:deploy' ] );
 }
