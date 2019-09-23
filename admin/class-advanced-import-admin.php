@@ -596,7 +596,7 @@ class Advanced_Import_Admin {
                 <ul class="ai-types ai-filter-group" data-filter-group="secondary">
                     <li class="ai-filter-btn-active ai-filter-btn" data-filter="*">
 		                <?php esc_html_e( 'All', 'advanced-import' ); ?>
-                        <span class="ai-count"><?php echo absint( $total_demo );?></span>
+                        <span class="ai-count"></span>
                     </li>
 	                <?php
 	                $types = array_column($demo_lists, 'type');
@@ -605,28 +605,31 @@ class Advanced_Import_Admin {
 		                ?>
                         <li class="ai-filter-btn" data-filter=".<?php echo strtolower( esc_attr($single_type) );?>">
 			                <?php echo ucfirst( esc_html($single_type) );?>
+                            <span class="ai-count"></span>
+
                         </li>
 		                <?php
 	                }
 	                ?>
                 </ul>
+                <div class="ai-search-control">
+                    <input id="ai-filter-search-input" class="ai-search-filter" type="text" placeholder="<?php esc_attr_e('Search...','advanced-import')?>">
+                </div>
                 <ul class="ai-form-type">
                     <li class="ai-form-file-import">
-		                <?php esc_html_e( 'File', 'advanced-import' ); ?>
+		                <?php esc_html_e( 'Upload zip', 'advanced-import' ); ?>
                     </li>
                 </ul>
             </div>
         </div>
         <div class="ai-filter-content" id="ai-filter-content">
             <div class="ai-actions ai-sidebar">
-                <div class="ai-search-control">
-                    <input id="ai-filter-search-input" class="ai-search-filter" type="text" placeholder="<?php esc_attr_e('Search...','advanced-import')?>">
-                </div>
                 <div class="ai-import-available-categories">
                     <h3><?php esc_html_e( 'Categories', 'advanced-import' ); ?></h3>
                     <ul class="ai-import-available-categories-lists ai-filter-group" data-filter-group="primary">
                         <li class="ai-filter-btn-active ai-filter-btn" data-filter="*">
 			                <?php esc_html_e( 'All Categories', 'advanced-import' ); ?>
+                            <span class="ai-count"></span>
                         </li>
 		                <?php
 		                $categories = array_column($demo_lists, 'categories');
@@ -641,6 +644,7 @@ class Advanced_Import_Admin {
 					                ?>
                                     <li class="ai-filter-btn" data-filter=".<?php echo strtolower( esc_attr($single_cat) );?>">
 						                <?php echo ucfirst( esc_html($single_cat) );?>
+                                        <span class="ai-count"></span>
                                     </li>
 					                <?php
 				                }
@@ -655,8 +659,8 @@ class Advanced_Import_Admin {
 				<?php
 				foreach ( $demo_lists as $key => $demo_list ){
 
-				    /*if title is not set skip it and continue*/
-				    if( !isset( $demo_list['title'] ) || !isset( $demo_list['template_url'] ) ){
+				    /*Check for required fields*/
+				    if( !isset( $demo_list['title'] ) || !isset( $demo_list['template_url'] ) || !isset( $demo_list['screenshot_url'] ) || !isset( $demo_list['demo_url']) ){
 				        continue;
                     }
 
@@ -683,14 +687,13 @@ class Advanced_Import_Admin {
 	                    ?>
                         <div class="ai-item-preview">
                             <img src="<?php echo esc_url( $demo_list['screenshot_url'])?>">
-                             <h4 class="ai-author-info"><?php esc_html_e( 'Author:', 'advanced-import' ) ?><?php echo esc_html( $demo_list['author'])?></h4>
-
+                             <h4 class="ai-author-info"><?php esc_html_e( 'Author: ', 'advanced-import' ) ?><?php echo esc_html( isset($demo_list['author'])?$demo_list['author']:wp_get_theme()->get( 'Author' ))?></h4>
                              <div class="ai-item-footer-actions">
                                 <a class="button ai-item-demo-link" href="<?php echo esc_url( $demo_list['demo_url'])?>" target="_blank">
 	                                <span class="dashicons dashicons-visibility"></span><?php esc_html_e( 'Live Preview', 'advanced-import' );?>
                                 </a>
                                 <a class="button ai-demo-import ai-item-import is-button is-default is-primary is-large button-primary" href="#" aria-label="<?php esc_attr_e( 'Import', 'advanced-import' )?>" <?php echo $plugins;?>>
-		                            <span class="dashicons dashicons-download"></span> <?php esc_html_e( 'Import', 'advanced-import' );?>
+		                            <span class="dashicons dashicons-download"></span><?php esc_html_e( 'Import', 'advanced-import' );?>
                                 </a>
                             </div>
                         </div>

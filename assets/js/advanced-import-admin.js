@@ -8,7 +8,7 @@
         template_type,
         template_url;
 
-    const Toast = Swal.mixin({
+    const aiToast = Swal.mixin({
         position: 'bottom-end',
         showConfirmButton: false,
         allowOutsideClick: false,
@@ -18,11 +18,11 @@
 
     const aiDone = function (data) {
         $('#ai-demo-popup').html(data);
-        Toast.fire({
+        aiToast.fire({
             type: 'info',
             html: $('#ai-demo-popup .ai-notification-title').html()
         });
-        Toast.showLoading();
+        aiToast.showLoading();
     };
     const aiFail = function (msg = null, jqXHR = null, textStatus = null, errorThrown = null) {
         let message = advanced_import_object.text.failedImport.text;
@@ -32,18 +32,18 @@
         message += textStatus?textStatus:'';
         message += errorThrown?errorThrown:'';
 
-        Toast.fire({
+        aiToast.fire({
             type: 'error',
             html: message
         });
         aiProcessEnd();
     };
     const aiLetsStart = function (thisImportButton = false) {
-        Toast.fire({
+        aiToast.fire({
             type: 'info',
             html: $('.ai-notification-title').html()
         });
-        Toast.showLoading();
+        aiToast.showLoading();
 
         ai_import_start = true;
         aiButtonStart(thisImportButton);
@@ -212,7 +212,7 @@
         }).done (function ( data ) {
 
             aiDone(data);
-            Toast.showLoading();
+            aiToast.showLoading();
 
             let recommendedPluginslist = $('#ai-demo-popup .ai-plugins-wrap');
             recommendedPluginslist.find('li').each( function(){
@@ -393,7 +393,7 @@
                         },
                     }).done (function ( data ) {
                         $('#ai-demo-popup').html(data);
-                        Toast.fire({
+                        aiToast.fire({
                             type: 'success',
                             html: $('#ai-demo-popup .ai-notification-title').html()
                         });
@@ -497,8 +497,8 @@
             qsRegex;// quick search regex
 
         // init Isotope
-
         setTimeout(function(){
+
             let $grid = $('.ai-filter-content-wrapper').isotope({
                 itemSelector: '.ai-item',
                 filter: function() {
@@ -509,6 +509,22 @@
                     return searchResult && buttonResult;
                 },
             });
+            function updateFilterCounts()  {
+                // get filtered item elements
+                let itemElems = $grid.isotope('getFilteredItemElements');
+                let $itemElems = $( itemElems );
+                $('.ai-filter-btn').each( function( i, button ) {
+                    let $button = $( button );
+                    let filterValue = $button.attr('data-filter');
+                    if ( !filterValue ) {
+                        // do not update 'any' buttons
+                        return;
+                    }
+                    let count = $itemElems.filter( filterValue ).length;
+                    $button.find('.ai-count').text( count );
+                });
+            }
+            updateFilterCounts();
             $('.ai-filter-group').on( 'click', '.ai-filter-btn', function() {
                 $(this).siblings().removeClass('ai-filter-btn-active');
                 $( this ).addClass('ai-filter-btn-active');
@@ -522,7 +538,10 @@
                 // combine filters
                 buttonFilter = concatValues( buttonFilters );
                 // Isotope arrange
-                setTimeout(function(){ $grid.isotope()}, 1);
+                setTimeout(function(){
+                    $grid.isotope();
+                    updateFilterCounts();
+                }, 1);
 
             });
 
@@ -530,6 +549,7 @@
             let $quicksearch = $('.ai-search-filter').keyup( debounce( function() {
                 qsRegex = new RegExp( $quicksearch.val(), 'gi' );
                 $grid.isotope();
+                updateFilterCounts();
             }) );
 
             // flatten object by concatting values
