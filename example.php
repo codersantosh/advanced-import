@@ -197,10 +197,3 @@ function prefix_demo_import_lists(){
 	return $demo_lists;
 }
 add_filter('advanced_import_demo_lists','prefix_demo_import_lists');
-
-/*force show form
-It is here for testing only*/
-function prefix_show_force_import_form(){
-	return true;
-}
-add_filter('advanced_import_force_show_import_form','prefix_show_force_import_form');

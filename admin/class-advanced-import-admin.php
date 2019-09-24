@@ -782,9 +782,8 @@ class Advanced_Import_Admin {
 		if( $total_demo >= 1 ){
 			$this->demo_list( $demo_lists, $total_demo  );
 		}
-		if( $total_demo < 1 || apply_filters('advanced_import_force_show_import_form',false ) ){
-			$this->demo_import_form($total_demo);
-		}
+
+		$this->demo_import_form($total_demo);
 	}
 
 	/**
