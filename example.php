@@ -3,6 +3,7 @@ function prefix_demo_import_lists(){
 	$demo_lists = array(
 		'demo1' =>array(
 			'title' => __( 'Title', 'text-domain' ),/*Title*/
+			'is_premium' => true,/*Premium*/
 			'type' => 'gutentor',/*Optional eg gutentor, elementor or other page builders*/
 			'author' => __( 'Gutentor', 'gutentor' ),/*Author Name*/
 			'keywords' => array( 'about-block', 'about 3' ),/*Search keyword*/
@@ -184,6 +185,7 @@ function prefix_demo_import_lists(){
 		),
 		'demo9' =>array(
 			'title' =>esc_html__('Demo 3', 'text-domain'),
+			'is_premium' => true,/*Premium*/
 			'type' => 'gutentor',/*Optional eg gutentor, elementor or other page builders*/
 			'categories' => array('education'),
 			'template_url' => get_template_directory().'/index.php',

@@ -690,9 +690,21 @@ class Advanced_Import_Admin {
 	                    wp_nonce_field( 'advanced-import' );
 	                    ?>
                         <div class="ai-item-preview">
-                            <img src="<?php echo esc_url( $demo_list['screenshot_url'])?>">
+                        	<div class="ai-item-screenshot">
+                            	<img src="<?php echo esc_url( $demo_list['screenshot_url'])?>">
+                        		
+                        	</div>
                              <h4 class="ai-author-info"><?php esc_html_e( 'Author: ', 'advanced-import' ) ?><?php echo esc_html( isset($demo_list['author'])?$demo_list['author']:wp_get_theme()->get( 'Author' ))?></h4>
                             <div class="ai-details"><?php esc_html_e( 'Details', 'advanced-import' ) ?></div>
+                            <?php 
+                            if( isset( $demo_list['is_premium'] ) && $demo_list['is_premium'] ){
+                            	?>
+                            	<span class="ai-premium-label"><?php esc_html_e( 'Premium', 'advanced-import' ) ?></span>
+                            	<?php
+                            	 }
+                             ?>
+                           
+                            
                         </div>
                         <div class="ai-item-footer">
                             <div class="ai-item-footer_meta">
