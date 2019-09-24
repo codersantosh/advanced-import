@@ -7,6 +7,6 @@ function advanced_import_allowed_html ( $input ) {
 
 function advanced_import_current_url () {
 	global $pagenow;
-	$current_url = $pagenow == 'tools.php'?admin_url( 'tools.php?page='.advanced_import_admin() ->page_slug ):admin_url( 'themes.php?page='.advanced_import_admin()->page_slug );
+	$current_url = $pagenow == 'tools.php'?admin_url( 'tools.php?page=advanced-import-tool'):admin_url( 'themes.php?page=advanced-import');
 	return $current_url;
 }

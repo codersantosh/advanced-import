@@ -105,14 +105,6 @@ class Advanced_Import_Admin {
 	 */
 	public $errors = array();
 
-	/**
-	 * Slug of the import page
-	 *
-	 * @since    1.0.0
-	 * @access   public
-	 * @var      string    $logs    Store logs and errors.
-	 */
-	public $page_slug;
 
 	/**
 	 * current added Menu hook_suffix
@@ -170,7 +162,6 @@ class Advanced_Import_Admin {
 
 			/*page slug using theme name */
 			$instance->theme_name      = sanitize_key( get_option('template') );
-			$instance->page_slug       = apply_filters( $instance->theme_name . '_theme_view_setup_step_page_slug', 'advanced-import' );
 
 		}
 
@@ -288,8 +279,8 @@ class Advanced_Import_Admin {
 	 * @access public
 	 */
 	public function import_menu() {
-		$this->hook_suffix[] = add_theme_page( esc_html__( 'Demo Import ','advanced-import' ), esc_html__( 'Demo Import' ), 'manage_options', $this->page_slug, array( $this, 'demo_import_screen' ) );
-		$this->hook_suffix[] = add_management_page( esc_html__( 'Advanced Import', 'advanced-import' ), esc_html__( 'Advanced Import', 'advanced-import' ), 'manage_options', $this->page_slug, array( $this, 'demo_import_form' ) );
+		$this->hook_suffix[] = add_theme_page( esc_html__( 'Demo Import ','advanced-import' ), esc_html__( 'Demo Import' ), 'manage_options', 'advanced-import', array( $this, 'demo_import_screen' ) );
+		$this->hook_suffix[] = add_management_page( esc_html__( 'Advanced Import', 'advanced-import' ), esc_html__( 'Advanced Import', 'advanced-import' ), 'manage_options', 'advanced-import-tool', array( $this, 'demo_import_form' ) );
 
 	}
 
@@ -299,9 +290,6 @@ class Advanced_Import_Admin {
 	 * @return void
 	 */
 	public function demo_import_screen() {
-		if ( empty( $_GET['page'] ) || $this->page_slug !== $_GET['page'] ) {
-			return;
-		}
 
 		$this->step = isset( $_GET['step'] ) ? sanitize_key( $_GET['step'] ) : current( array_keys( $this->steps ) );
 
