@@ -243,6 +243,10 @@ class Advanced_Import_Admin {
 					'confirmButtonText' => esc_html__( 'Yes, Reset','advanced-import' ),
 					'cancelButtonText' => esc_html__( 'Cancel','advanced-import' ),
 				),
+				'resetSuccess' => array(
+					'title' => esc_html__( 'Reset Successful','advanced-import'  ),
+					'confirmButtonText' => esc_html__( 'Ok','advanced-import' ),
+				),
 				'failedImport' => array(
 					'code' => __( "Error Code:",'advanced-import' ),
 					'text' => __( "Contact theme author or try again",'advanced-import' ),
@@ -2220,7 +2224,7 @@ class Advanced_Import_Admin {
 				'content' =>
 				'<h2>'.__( '<strong>WordPress Reset</strong>', 'advanced-import' ).'</h2>'.
 				'<p>'.__( 'If no important data on your site. You can reset the WordPress back to default again!', 'advanced-import' ).'</p>'.
-				'<p class="submit"><a href="'.esc_url( add_query_arg( 'do_reset_wordpress', true, $current_url ) ).'" class="button button-primary ai-wp-reset">'. __( 'Run the Reset Wizard', 'advanced-import' ).'</a></p>'			)
+				'<p class="submit"><a href="'.esc_url( add_query_arg( 'ai_reset_wordpress', true, $current_url ) ).'" class="button button-primary ai-wp-reset">'. __( 'Run the Reset Wizard', 'advanced-import' ).'</a></p>'			)
 		);
 
 		$screen->set_help_sidebar(

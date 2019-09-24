@@ -8,6 +8,21 @@
         template_type,
         template_url;
 
+    const aiGetUrlParameter = function (sParam) {
+        let sPageURL = window.location.search.substring(1),
+            sURLVariables = sPageURL.split('&'),
+            sParameterName,
+            i;
+
+        for (i = 0; i < sURLVariables.length; i++) {
+            sParameterName = sURLVariables[i].split('=');
+
+            if (sParameterName[0] === sParam) {
+                return sParameterName[1] === undefined ? true : decodeURIComponent(sParameterName[1]);
+            }
+        }
+    };
+
     const aiToast = Swal.mixin({
         position: 'bottom-end',
         showConfirmButton: false,
@@ -592,7 +607,23 @@
             }
         }, 1);
 
+        const aiResetSuccess = function () {
+            let reset = aiGetUrlParameter('reset'),
+                from = aiGetUrlParameter('from');
 
+            if( reset === 'true' && from === 'ai-reset-wp'){
+                Swal.fire({
+                    title: advanced_import_object.text.resetSuccess.title,
+                    type: 'success',
+                    allowOutsideClick: false,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: advanced_import_object.text.resetSuccess.confirmButtonText,
+                });
+            }
+
+        };
+        aiResetSuccess();
     }
     ai_document.ready( init );
 })(jQuery);

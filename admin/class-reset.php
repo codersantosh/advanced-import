@@ -75,7 +75,7 @@ class Advanced_Import_Reset_WordPress {
 	public function reset_wizard_actions() {
 		global $wpdb, $current_user;
 
-		if ( ! empty( $_GET['do_reset_wordpress'] ) ) {
+		if ( ! empty( $_GET['ai_reset_wordpress'] ) ) {
 			require_once ABSPATH . '/wp-admin/includes/upgrade.php';
 
 			$template     = get_option( 'template' );
@@ -138,7 +138,7 @@ class Advanced_Import_Reset_WordPress {
 			wp_set_auth_cookie( $result['user_id'] );
 
 			// Redirect to demo importer page to display reset success notice.
-			wp_safe_redirect($current_url.'&reset=true');
+			wp_safe_redirect($current_url.'&reset=true&from=ai-reset-wp');
 			exit();
 		}
 	}
@@ -162,7 +162,7 @@ class Advanced_Import_Reset_WordPress {
 			?>
 			<div id="message" class="updated ai-import-message">
 				<p><?php _e( '<strong>WordPress Reset</strong> &#8211; If no important data on your site. You can reset the WordPress back to default again!', 'advanced-import' ); ?></p>
-				<p class="submit"><a href="<?php echo esc_url( add_query_arg( 'do_reset_wordpress', 'true', $current_url ) ); ?>" class="button button-primary ai-wp-reset"><?php _e( 'Run the Reset Wizard', 'advanced-import' ); ?></a> <a class="button-secondary skip" href="<?php echo esc_url( wp_nonce_url( add_query_arg( 'advanced-import-hide-notice', 'reset_notice' ), 'advanced_import_hide_notice_nonce', '_advanced_import_notice_nonce' ) ); ?>"><?php _e( 'Hide this notice', 'advanced-import' ); ?></a></p>
+				<p class="submit"><a href="<?php echo esc_url( add_query_arg( 'ai_reset_wordpress', 'true', $current_url ) ); ?>" class="button button-primary ai-wp-reset"><?php esc_html_e( 'Run the Reset Wizard', 'advanced-import' ); ?></a> <a class="button-secondary skip" href="<?php echo esc_url( wp_nonce_url( add_query_arg( 'advanced-import-hide-notice', 'reset_notice', $current_url ), 'advanced_import_hide_notice_nonce', '_advanced_import_notice_nonce' ) ); ?>"><?php esc_attr_e( 'Hide this notice', 'advanced-import' ); ?></a></p>
 			</div>
 			<?php
 		} elseif ( isset( $_GET['reset'] ) && 'true' === $_GET['reset'] ) {
