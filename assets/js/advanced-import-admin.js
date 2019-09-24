@@ -393,11 +393,26 @@
                         },
                     }).done (function ( data ) {
                         $('#ai-demo-popup').html(data);
-                        aiToast.fire({
+                        Swal.fire({
+                            title: 'Success',
+                            html: $('#ai-demo-popup .ai-notification-title').html(),
                             type: 'success',
-                            html: $('#ai-demo-popup .ai-notification-title').html()
+                            allowOutsideClick: false,
+                            showCancelButton: true,
+                            confirmButtonColor: '#3085d6',
+                            cancelButtonColor: '#d33',
+                            confirmButtonText: advanced_import_object.text.successImport.confirmButtonText,
+                            cancelButtonText: advanced_import_object.text.successImport.cancelButtonText
+                        }).then((result) => {
+                            if (result.value) {
+                                window.open(
+                                    $('#ai-demo-popup .ai-actions-buttons a').attr('href'),
+                                    '_blank' // <- This is what makes it open in a new window.
+                                );
+                            }
                         });
                         aiProcessEnd();
+                        return false;
                     }).fail(function (jqXHR, textStatus, errorThrown) {
                         console.log(jqXHR + " :: " + textStatus + " :: " + errorThrown);
                     });

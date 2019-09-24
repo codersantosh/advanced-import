@@ -354,5 +354,10 @@
 .swal2-actions {
 	width: auto!important;
 }
-
+#swal2-content {
+	p {
+		padding-left: 20px;
+		padding-right: 13px;
+	}
+}
 

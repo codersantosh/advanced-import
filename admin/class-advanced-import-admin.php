@@ -186,7 +186,7 @@ class Advanced_Import_Admin {
 	public function enqueue_styles( $hook_suffix ) {
 
 		if ( $this->hook_suffix  == $hook_suffix ){
-			wp_enqueue_style( $this->plugin_name, ADVANCED_IMPORT_URL . 'assets/css/advanced-import-admin.css',array( 'wp-admin', 'dashicons' ), $this->version, 'all' );
+			wp_enqueue_style( $this->plugin_name, ADVANCED_IMPORT_URL . 'assets/css/advanced-import-admin' . ADVANCED_IMPORT_SCRIPT_PREFIX . '.css',array( 'wp-admin', 'dashicons' ), $this->version, 'all' );
 			wp_enqueue_media();
 		}
 	}
@@ -251,6 +251,10 @@ class Advanced_Import_Admin {
 					'failedImport' => array(
 						'code' => __( "Error Code:",'advanced-import' ),
 						'text' => __( "Contact theme author or try again",'advanced-import' ),
+					),
+					'successImport' => array(
+						'confirmButtonText' => esc_html__( 'Visit My Site','advanced-import' ),
+						'cancelButtonText' => esc_html__( 'Okay','advanced-import' ),
 					)
 				),
 			) );
@@ -2049,7 +2053,7 @@ class Advanced_Import_Admin {
 
 		$message = '<div class="ai-notification-title">';
 		$message .= '<p>'.esc_html__( "Your Website is Ready!" ,'advanced-import').'</p>';
-		$message .= '<p>'.sprintf( esc_html__( ' %sVisit your Site%s ','advanced-import' ),'<a target="_blank" href="'.esc_url(home_url('/')).'">','</a>').'</p>';
+		$message .= '<p class="ai-actions-buttons">'.sprintf( esc_html__( ' %sVisit your Site%s ','advanced-import' ),'<a target="_blank" href="'.esc_url(home_url('/')).'">','</a>').'</p>';
 		$message .= '<p>'.sprintf( esc_html__( 'Congratulations! All Data is imported successfully. From %s WordPress dashboard%s you can make changes and modify any of the default content to suit your needs.','advanced-import' ),'<a href="'.esc_url(admin_url()).'">','</a>').'</p>';
 		$message .= '</div>';
 
