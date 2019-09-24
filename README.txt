@@ -1,21 +1,44 @@
-=== Advanced Import ===
-Contributors: addonpress
+=== Advanced Import : One Click Import for WorPress or  Theme Demo Data ===
+
+Contributors: addonspress
 Donate link: https://addonspress.com/
-Requires at least: 4.7.3
-Tested up to: 4.9.8
-Requires PHP: 5.6
+Tags: import, advanced import, demo import, theme import, widget import, customizer import
+Requires at least: 4.5
+Tested up to: 5.2.3
+Requires PHP: 5.6.20
 Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Import Content Data or Demo
+Advanced Import is very flexible plugin which convenient user to import site data( posts, page, media and even widget and customizer option ).
 
 == Description ==
 
-Import Data or Demo Content which is exported by Advanced Export
+Import Data or Demo Content which is exported by [Advanced Export](https://wordpress.org/plugins/advanced-export/)
+
+Advanced Import is one of the best and powerful data importer plugin. It has number of features which make more manageable and convenient to WordPress user to import their WordPress site data from another website.
+
+It is designed specially for theme developer who want to provide demo data to their customer but it can be also use for migration purpose too.
+
+Some listed features of Advanced Import are given below :
+
+* Import widget
+* Import option
+* Import media,
+* Import pages,
+* Import post
+* Import custom post type
+* Import actual media files
 
 == Dashboard Location ==
-Dashboard->Appearance->Advanced Import
+
+= Theme Demo Import Screen =
+
+Dashboard -> Appearance -> Demo Import
+
+= Zip File Import Screen =
+
+Dashboard -> Tool -> Advanced Import
 
 == Installation ==
 There are two ways to install any Advanced Import Plugin:-
@@ -27,6 +50,7 @@ There are two ways to install any Advanced Import Plugin:-
 == Frequently Asked Questions ==
 
 = Is Advanced Import is free plugin ? =
+
 Yes, it is free plugin.
 
 == Changelog ==
