@@ -19,11 +19,18 @@ module.exports=function(grunt){
 	        },
 			dist:{
 				files:{
-					'assets/css/advanced-import-admin.css' : ['assets/scss/main.scss']
+					'<%= dirs.css %>/advanced-import-admin.css' : ['assets/scss/main.scss']
 				}
 			}
 		},
-
+		//css minify
+		cssmin: {
+		  mainStyles: {
+		    files:{
+		    	'<%= dirs.css %>/advanced-import-admin.min.css':'<%= dirs.css %>/advanced-import-admin.css',
+		    }
+		  },
+		},
 		//postcss
 		postcss: {
 		  options: {
@@ -33,7 +40,7 @@ module.exports=function(grunt){
 		    ]
 		  },
 		  dist: {
-		    src: 'assets/css/advanced-import-admin.css'
+		    src: '<%= dirs.css %>/advanced-import-admin.css'
 		  }
 		},
 
@@ -44,15 +51,7 @@ module.exports=function(grunt){
 				tasks: ['sass','postcss']
 			}
 		},
-		//concat
-		// concat : {
-		// 	js: { 
-		// 		src: [
-		// 			'./assets/js/*.js'
-		// 		],
-		// 		dest: './assets/js/advanced-import-admin.min.js'
-		// 	}
-		// },
+
 
 		// Uglify JS.
 		uglify: {
@@ -61,15 +60,8 @@ module.exports=function(grunt){
 					mangle: true
 				},
 				files:{
-						'assets/js/advanced-import-admin.min.js' : 'assets/js/advanced-import-admin.js',
+						'<%= dirs.js %>/advanced-import-admin.min.js' : '<%= dirs.js %>/advanced-import-admin.js',
 				}
-				// files: [{
-				// 	expand: true,
-				// 	cwd: '<%= dirs.js %>',
-				// 	src: ['*.js', '!*.min.js'],
-				// 	dest: '<%= dirs.js %>',
-				// 	ext: '.min.js'
-				// }]
 			}
 		},
 
@@ -105,13 +97,13 @@ module.exports=function(grunt){
 	grunt.loadNpmTasks( 'grunt-contrib-copy' );
 	grunt.loadNpmTasks( 'grunt-contrib-watch' );
 	grunt.loadNpmTasks( 'grunt-contrib-sass' );
-	grunt.loadNpmTasks( 'grunt-contrib-concat' );
 	grunt.loadNpmTasks('grunt-postcss');
 	grunt.loadNpmTasks('grunt-contrib-uglify-es');
+	grunt.loadNpmTasks( 'grunt-contrib-cssmin' );
 
 	// Register tasks
-	grunt.registerTask( 'default', [ 'sass', 'postcss','uglify'] );
-	grunt.registerTask( 'css', [ 'sass' ] );
+	grunt.registerTask( 'default', [ 'sass', 'cssmin','postcss','uglify'] );
+	grunt.registerTask( 'css', [ 'sass','cssmin' ] );
 	grunt.registerTask( 'js', [ 'uglify' ] );
-	grunt.registerTask( 'deploy', [ 'concat', 'sass', 'uglify', 'copy:deploy' ] );
+	grunt.registerTask( 'deploy', ['sass', 'uglify', 'copy:deploy' ] );
 }

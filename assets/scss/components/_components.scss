@@ -49,7 +49,7 @@
 		}
 	}
 	&-form-type{
-		margin-left: auto;
+		
 	}
 
 	//file button
@@ -155,11 +155,16 @@
 	}
 	//search input
 	&-search-control{
-		padding-left: 30px;
-		padding-right: 30px;
+		margin-left: auto;
+		margin-right: 20px;
+		width: 200px;
+		#{$parentClassName}-search-filter{
+			padding-left: 10px;
+			padding-right: 10px;
+		}
 	}
 	&-search-filter{
-		height: 40px;
+		height: 36px;
 		width: 100%;
 	}
 
@@ -260,12 +265,22 @@
 			line-height: 32px;
 			height: 35px;		
 			.dashicons{
-				width: 10px;
-				height: 10px;
-				font-size: 14px;
-				vertical-align: middle;
-				margin-right: 10px;
-				margin-top: -5px;
+				&:not(.dashicons-update){
+					width: 10px;
+					height: 10px;
+					font-size: 14px;
+					vertical-align: middle;
+					margin-right: 10px;
+					margin-top: -5px;
+
+				}
+				&.ai-update {
+					animation: dashicons-spin 1s linear infinite;
+					margin:17px 0 0 10px;
+					width: auto;
+					height: auto;
+					font-size: 16px;
+				}
 
 				&.dashicons-visibility{
 					font-size: 12px;
@@ -313,8 +328,21 @@
 			top: 50%;
 			transform:translateY(-50%);
 		}
+		.ai-demo-import{
+			padding-right: 0;
+		}
 	}
 
+}
+/* Keyframe for spin animation */
+
+@keyframes dashicons-spin {
+   0% {
+      transform: translate3d(-50%, -50%, 0) rotate( 0deg );
+   }
+   100% {
+      transform: translate3d(-50%, -50%, 0) rotate( 360deg );
+   }
 }
 /* Swal Css override */
 
@@ -327,16 +355,4 @@
 	width: auto!important;
 }
 
-.dashicons.ai-update {
-   animation: dashicons-spin 1s infinite;
-   animation-timing-function: linear;
-}
 
-@keyframes dashicons-spin {
-   0% {
-      transform: rotate( 0deg );
-   }
-   100% {
-      transform: rotate( 360deg );
-   }
-}
