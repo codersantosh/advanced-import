@@ -82,7 +82,8 @@ class Advanced_Import_Reset_WordPress {
 			$blogname     = get_option( 'blogname' );
 			$admin_email  = get_option( 'admin_email' );
 			$blog_public  = get_option( 'blog_public' );
-			$page_slug       = apply_filters( $template . '_theme_view_setup_step_page_slug', $template . '-setup' );
+
+			$current_url = advanced_import_current_url();
 
 			if ( 'admin' != $current_user->user_login ) {
 				$user = get_user_by( 'login', 'admin' );
@@ -137,7 +138,7 @@ class Advanced_Import_Reset_WordPress {
 			wp_set_auth_cookie( $result['user_id'] );
 
 			// Redirect to demo importer page to display reset success notice.
-			wp_safe_redirect( admin_url( 'themes.php?page='.$page_slug.'&reset=true' ) );
+			wp_safe_redirect($current_url.'&reset=true');
 			exit();
 		}
 	}
@@ -146,23 +147,22 @@ class Advanced_Import_Reset_WordPress {
 	 * Reset wizard notice.
 	 */
 	public function reset_wizard_notice() {
-		$template      = sanitize_key( get_option('template') );
-		$page_slug       = apply_filters( $template . '_theme_view_setup_step_page_slug', $template . '-setup' );
-
-		$demo_notice_dismiss = get_option( 'advanced_import_reset_notice' );
 
 
-
-		if ( empty( $_GET['page'] ) || $page_slug !== $_GET['page'] ) {
+		$screen = get_current_screen();
+		if (!in_array( $screen->base, advanced_import_admin()->hook_suffix )){
 			return;
 		}
+		$current_url = advanced_import_current_url();
+
+		$demo_notice_dismiss = get_option( 'advanced_import_reset_notice' );
 
 		// Output reset wizard notice.
 		if ( ! $demo_notice_dismiss ) {
 			?>
 			<div id="message" class="updated ai-import-message">
 				<p><?php _e( '<strong>WordPress Reset</strong> &#8211; If no important data on your site. You can reset the WordPress back to default again!', 'advanced-import' ); ?></p>
-				<p class="submit"><a href="<?php echo esc_url( add_query_arg( 'do_reset_wordpress', 'true', admin_url( 'themes.php?page='.$page_slug ) ) ); ?>" class="button button-primary ai-wp-reset"><?php _e( 'Run the Reset Wizard', 'advanced-import' ); ?></a> <a class="button-secondary skip" href="<?php echo esc_url( wp_nonce_url( add_query_arg( 'advanced-import-hide-notice', 'reset_notice' ), 'advanced_import_hide_notice_nonce', '_advanced_import_notice_nonce' ) ); ?>"><?php _e( 'Hide this notice', 'advanced-import' ); ?></a></p>
+				<p class="submit"><a href="<?php echo esc_url( add_query_arg( 'do_reset_wordpress', 'true', $current_url ) ); ?>" class="button button-primary ai-wp-reset"><?php _e( 'Run the Reset Wizard', 'advanced-import' ); ?></a> <a class="button-secondary skip" href="<?php echo esc_url( wp_nonce_url( add_query_arg( 'advanced-import-hide-notice', 'reset_notice' ), 'advanced_import_hide_notice_nonce', '_advanced_import_notice_nonce' ) ); ?>"><?php _e( 'Hide this notice', 'advanced-import' ); ?></a></p>
 			</div>
 			<?php
 		} elseif ( isset( $_GET['reset'] ) && 'true' === $_GET['reset'] ) {

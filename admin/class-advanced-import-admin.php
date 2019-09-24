@@ -112,16 +112,16 @@ class Advanced_Import_Admin {
 	 * @access   public
 	 * @var      string    $logs    Store logs and errors.
 	 */
-	protected $page_slug;
+	public $page_slug;
 
 	/**
 	 * current added Menu hook_suffix
 	 *
 	 * @since    1.0.0
 	 * @access   public
-	 * @var      string    $logs    Store logs and errors.
+	 * @var      array    $logs    Store logs and errors.
 	 */
-	protected $hook_suffix;
+	public $hook_suffix;
 
 	/**
 	 * Slug of the import page
@@ -157,7 +157,7 @@ class Advanced_Import_Admin {
 	 * @param      string    $version    The version of this plugin.
      * @return object $instance Advanced_Import_Admin Instance
 	 */
-	public static function instance( $plugin_name, $version ) {
+	public static function instance() {
 
 		// Store the instance locally to avoid private static replication
 		static $instance = null;
@@ -165,12 +165,12 @@ class Advanced_Import_Admin {
 		// Only run these methods if they haven't been ran previously
 		if ( null === $instance ) {
 			$instance = new Advanced_Import_Admin;
-			$instance->plugin_name = $plugin_name;
-			$instance->version = $version;
+			$instance->plugin_name = ADVANCED_IMPORT_PLUGIN_NAME;
+			$instance->version = ADVANCED_IMPORT_VERSION;
 
 			/*page slug using theme name */
 			$instance->theme_name      = sanitize_key( get_option('template') );
-			$instance->page_slug       = apply_filters( $instance->theme_name . '_theme_view_setup_step_page_slug', $instance->theme_name . '-setup' );
+			$instance->page_slug       = apply_filters( $instance->theme_name . '_theme_view_setup_step_page_slug', 'advanced-import' );
 
 		}
 
@@ -184,11 +184,11 @@ class Advanced_Import_Admin {
 	 * @since    1.0.0
 	 */
 	public function enqueue_styles( $hook_suffix ) {
-
-		if ( $this->hook_suffix  == $hook_suffix ){
-			wp_enqueue_style( $this->plugin_name, ADVANCED_IMPORT_URL . 'assets/css/advanced-import-admin' . ADVANCED_IMPORT_SCRIPT_PREFIX . '.css',array( 'wp-admin', 'dashicons' ), $this->version, 'all' );
-			wp_enqueue_media();
+		if (!in_array( $hook_suffix, $this->hook_suffix )){
+			return;
 		}
+		wp_enqueue_style( $this->plugin_name, ADVANCED_IMPORT_URL . 'assets/css/advanced-import-admin' . ADVANCED_IMPORT_SCRIPT_PREFIX . '.css',array( 'wp-admin', 'dashicons' ), $this->version, 'all' );
+		wp_enqueue_media();
 	}
 
 	/**
@@ -197,69 +197,71 @@ class Advanced_Import_Admin {
 	 * @since    1.0.0
 	 */
 	public function enqueue_scripts( $hook_suffix ) {
-		if ( $this->hook_suffix  == $hook_suffix ){
-			//Isotope Js
-			wp_enqueue_script(
-				'isotope', // Handle.
-				ADVANCED_IMPORT_URL . '/assets/library/isotope/isotope.pkgd' . ADVANCED_IMPORT_SCRIPT_PREFIX . '.js',
-				array('jquery'), // Dependencies, defined above.
-				'3.0.6', // Version: File modification time.
-				true // Enqueue the script in the footer.
-			);
 
-			//Isotope Js
-			wp_enqueue_script(
-				'sweetalert2', // Handle.
-				ADVANCED_IMPORT_URL . '/assets/library/sweetalert2/sweetalert2.all' . ADVANCED_IMPORT_SCRIPT_PREFIX . '.js',
-				array('jquery'), // Dependencies, defined above.
-				'3.0.6', // Version: File modification time.
-				true // Enqueue the script in the footer.
-			);
-
-			wp_enqueue_script( $this->plugin_name, ADVANCED_IMPORT_URL . 'assets/js/advanced-import-admin' . ADVANCED_IMPORT_SCRIPT_PREFIX . '.js', array( 'jquery'), $this->version, true );
-			wp_localize_script( $this->plugin_name, 'advanced_import_object', array(
-				'ajaxurl'          => admin_url( 'admin-ajax.php' ),
-				'wpnonce'          => wp_create_nonce( 'advanced_import_nonce' ),
-				'text' => array(
-					'failed'    => esc_html__('Failed','advanced-import'),
-					'error'     => esc_html__('Error','advanced-import'),
-					'skip'      => esc_html__( 'Skipping','advanced-import' ),
-					'confirmImport' => array(
-					        'title' => esc_html__( 'Advanced Import! Just a step away','advanced-import' ),
-					        'html' => sprintf(
-
-						        __( 'Importing demo data is the easiest way to setup your theme. It will allow you to quickly edit everything instead of creating content from scratch. Also, read following points before importing the demo: %1$s %2$s %3$s %4$s', 'advanced-import' ),
-
-						        '<ol><li class="warning">' . __( 'It is highly recommended to import demo on fresh WordPress installation to exactly replicate the theme demo. If no important data on your site, you can reset it from Reset Wizard at the top', 'advanced-import' ) . '</li>',
-
-						        '<li>' . __( 'No existing posts, pages, categories, images, custom post types or any other data will be deleted or modified.', 'advanced-import' ) . '</li>',
-
-						        '<li>' . __( 'It will install the plugins required for demo and activate them. Also posts, pages, images, widgets, & other data will get imported.', 'advanced-import' ) . '</li>',
-
-						        '<li>' . __( 'Please click on the Import button and wait, it will take some time to import the data.', 'advanced-import' ) . '</li></ol>'
-
-					        ),
-                        'confirmButtonText' => esc_html__( 'Yes, Import Demo!','advanced-import' ),
-                        'cancelButtonText' => esc_html__( 'Cancel','advanced-import' ),
-                    ),
-					'confirmReset' => array(
-						'title' => esc_html__( 'Are you sure?','advanced-import'  ),
-						'text' => __( "You won't be able to revert this!",'advanced-import' ),
-						'confirmButtonText' => esc_html__( 'Yes, Reset','advanced-import' ),
-						'cancelButtonText' => esc_html__( 'Cancel','advanced-import' ),
-					),
-					'failedImport' => array(
-						'code' => __( "Error Code:",'advanced-import' ),
-						'text' => __( "Contact theme author or try again",'advanced-import' ),
-					),
-					'successImport' => array(
-						'confirmButtonText' => esc_html__( 'Visit My Site','advanced-import' ),
-						'cancelButtonText' => esc_html__( 'Okay','advanced-import' ),
-					)
-				),
-			) );
-
+		if (!in_array( $hook_suffix, $this->hook_suffix )){
+			return;
 		}
+
+		//Isotope Js
+		wp_enqueue_script(
+			'isotope', // Handle.
+			ADVANCED_IMPORT_URL . '/assets/library/isotope/isotope.pkgd' . ADVANCED_IMPORT_SCRIPT_PREFIX . '.js',
+			array('jquery'), // Dependencies, defined above.
+			'3.0.6', // Version: File modification time.
+			true // Enqueue the script in the footer.
+		);
+
+		//Isotope Js
+		wp_enqueue_script(
+			'sweetalert2', // Handle.
+			ADVANCED_IMPORT_URL . '/assets/library/sweetalert2/sweetalert2.all' . ADVANCED_IMPORT_SCRIPT_PREFIX . '.js',
+			array('jquery'), // Dependencies, defined above.
+			'3.0.6', // Version: File modification time.
+			true // Enqueue the script in the footer.
+		);
+
+		wp_enqueue_script( $this->plugin_name, ADVANCED_IMPORT_URL . 'assets/js/advanced-import-admin' . ADVANCED_IMPORT_SCRIPT_PREFIX . '.js', array( 'jquery'), $this->version, true );
+		wp_localize_script( $this->plugin_name, 'advanced_import_object', array(
+			'ajaxurl'          => admin_url( 'admin-ajax.php' ),
+			'wpnonce'          => wp_create_nonce( 'advanced_import_nonce' ),
+			'text' => array(
+				'failed'    => esc_html__('Failed','advanced-import'),
+				'error'     => esc_html__('Error','advanced-import'),
+				'skip'      => esc_html__( 'Skipping','advanced-import' ),
+				'confirmImport' => array(
+					'title' => esc_html__( 'Advanced Import! Just a step away','advanced-import' ),
+					'html' => sprintf(
+
+						__( 'Importing demo data is the easiest way to setup your theme. It will allow you to quickly edit everything instead of creating content from scratch. Also, read following points before importing the demo: %1$s %2$s %3$s %4$s', 'advanced-import' ),
+
+						'<ol><li class="warning">' . __( 'It is highly recommended to import demo on fresh WordPress installation to exactly replicate the theme demo. If no important data on your site, you can reset it from Reset Wizard at the top', 'advanced-import' ) . '</li>',
+
+						'<li>' . __( 'No existing posts, pages, categories, images, custom post types or any other data will be deleted or modified.', 'advanced-import' ) . '</li>',
+
+						'<li>' . __( 'It will install the plugins required for demo and activate them. Also posts, pages, images, widgets, & other data will get imported.', 'advanced-import' ) . '</li>',
+
+						'<li>' . __( 'Please click on the Import button and wait, it will take some time to import the data.', 'advanced-import' ) . '</li></ol>'
+
+					),
+					'confirmButtonText' => esc_html__( 'Yes, Import Demo!','advanced-import' ),
+					'cancelButtonText' => esc_html__( 'Cancel','advanced-import' ),
+				),
+				'confirmReset' => array(
+					'title' => esc_html__( 'Are you sure?','advanced-import'  ),
+					'text' => __( "You won't be able to revert this!",'advanced-import' ),
+					'confirmButtonText' => esc_html__( 'Yes, Reset','advanced-import' ),
+					'cancelButtonText' => esc_html__( 'Cancel','advanced-import' ),
+				),
+				'failedImport' => array(
+					'code' => __( "Error Code:",'advanced-import' ),
+					'text' => __( "Contact theme author or try again",'advanced-import' ),
+				),
+				'successImport' => array(
+					'confirmButtonText' => esc_html__( 'Visit My Site','advanced-import' ),
+					'cancelButtonText' => esc_html__( 'Okay','advanced-import' ),
+				)
+			),
+		) );
 	}
 
 	/**
@@ -286,7 +288,9 @@ class Advanced_Import_Admin {
 	 * @access public
 	 */
 	public function import_menu() {
-		$this->hook_suffix = add_theme_page( esc_html__( 'Advanced Import ','advanced-import' ), esc_html__( 'Advanced Import' ), 'manage_options', $this->page_slug, array( $this, 'demo_import_screen' ) );
+		$this->hook_suffix[] = add_theme_page( esc_html__( 'Demo Import ','advanced-import' ), esc_html__( 'Demo Import' ), 'manage_options', $this->page_slug, array( $this, 'demo_import_screen' ) );
+		$this->hook_suffix[] = add_management_page( esc_html__( 'Advanced Import', 'advanced-import' ), esc_html__( 'Advanced Import', 'advanced-import' ), 'manage_options', $this->page_slug, array( $this, 'demo_import_form' ) );
+
 	}
 
 	/**
@@ -703,8 +707,6 @@ class Advanced_Import_Admin {
                             	<?php
                             	 }
                              ?>
-                           
-                            
                         </div>
                         <div class="ai-item-footer">
                             <div class="ai-item-footer_meta">
@@ -747,7 +749,7 @@ class Advanced_Import_Admin {
 	 * @return void
 	 */
 
-	public function demo_import_form( $total_demo ){
+	public function demo_import_form( $total_demo = 0 ){
 		?>
         <div class="ai-form <?php echo $total_demo > 0?'hidden':''?>">
             <form action="" method="post" enctype="multipart/form-data" id="ai-upload-zip-form">
@@ -2194,6 +2196,52 @@ class Advanced_Import_Admin {
 
 		wp_send_json_success( $status );
 	}
+
+	/* callback function to current_screen
+	 * Add help Text
+	 * @param $screen object screen
+	 * */
+	public function help_tabs($screen) {
+		if (!in_array( $screen->base, $this->hook_suffix )){
+			return;
+		}
+		$current_url = advanced_import_current_url();
+
+		$screen->add_help_tab(
+			array(
+				'id'      => 'ai_help_tab_info',
+				'title'   => __( 'Information', 'advanced-import' ),
+				'content' =>
+					'<h2>' . __( 'Information', 'advanced-import' ) . '</h2>' .
+					'<p>' . sprintf(
+						__( 'Export you content via, <a href="%s" target="_blank">Advanced Export</a>. You can import export content, widget, customizer and media files too.', 'advanced-import' ),
+						'https://wordpress.org/plugins/advanced-export/'
+					) . '</p>' .
+					'<p>' . sprintf(
+						__( 'The zip file exported via <a href="%1$s" target="_blank">Advanced Export</a>. can be imported from this plugin <a href="%2$s">Advanced Import</a>.', 'advanced-import' ),
+						'https://wordpress.org/support/plugin/advanced-export',
+						'https://wordpress.org/support/plugin/advanced-import'
+					) . '</p>' .
+					'<p><a href="' . 'https://wordpress.org/support/plugin/advanced-import' . '" class="button button-primary" target="_blank">' . __( 'Community forum', 'advanced-import' ) . '</a> <a href="' . 'https://www.addonspress.com/' . '" class="button" target="_blank">' . __( 'Author', 'advanced-import' ) . '</a></p>',
+			)
+		);
+
+		$screen->add_help_tab(
+			array(
+				'id'      => 'ai_help_tab_reset',
+				'title'   => __( 'Reset wizard', 'advanced-import' ),
+				'content' =>
+				'<h2>'.__( '<strong>WordPress Reset</strong>', 'advanced-import' ).'</h2>'.
+				'<p>'.__( 'If no important data on your site. You can reset the WordPress back to default again!', 'advanced-import' ).'</p>'.
+				'<p class="submit"><a href="'.esc_url( add_query_arg( 'do_reset_wordpress', true, $current_url ) ).'" class="button button-primary ai-wp-reset">'. __( 'Run the Reset Wizard', 'advanced-import' ).'</a></p>'			)
+		);
+
+		$screen->set_help_sidebar(
+			'<p><strong>' . __( 'More information:', 'advanced-import' ) . '</strong></p>' .
+			'<p><a href="' . 'https://wordpress.org/plugins/advanced-export/' . '" target="_blank">' . __( 'Advanced Export', 'advanced-import' ) . '</a></p>' .
+			'<p><a href="' . 'https://wordpress.org/plugins/advanced-import/' . '" target="_blank">' . __( 'Advanced Import', 'advanced-import' ) . '</a></p>'
+		);
+	}
 }
 
 /**
@@ -2205,6 +2253,6 @@ class Advanced_Import_Admin {
  *
  * @since    1.0.0
  */
-function advanced_import_admin( $plugin_name, $version  ) {
-	return Advanced_Import_Admin::instance( $plugin_name, $version );
+function advanced_import_admin( ) {
+	return Advanced_Import_Admin::instance();
 }

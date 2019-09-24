@@ -129,7 +129,7 @@ class Advanced_Import {
 	private function setup_globals() {
 
 		$this->version = defined('ADVANCED_IMPORT_VERSION')?ADVANCED_IMPORT_VERSION:'1.0.0';
-		$this->plugin_name = 'advanced-import';
+		$this->plugin_name = ADVANCED_IMPORT_PLUGIN_NAME;
 
 		//The array of actions and filters registered with this plugins.
 		$this->actions = array();
@@ -216,7 +216,7 @@ class Advanced_Import {
 	 */
 	private function define_admin_hooks() {
 
-		$this->admin = advanced_import_admin( $this->get_plugin_name(), $this->get_version() );
+		$this->admin = advanced_import_admin();
 
 		$this->loader->add_action( 'admin_enqueue_scripts', $this->admin, 'enqueue_styles' );
 		$this->loader->add_action( 'admin_enqueue_scripts', $this->admin, 'enqueue_scripts' );
@@ -226,6 +226,7 @@ class Advanced_Import {
 
 		/*add menu*/
 		$this->loader->add_action( 'admin_menu', $this->admin, 'import_menu' );
+		$this->loader->add_action( 'current_screen', $this->admin, 'help_tabs' );
 
 		/*ajax process*/
 		$this->loader->add_action( 'wp_ajax_advanced_import_ajax_setup', $this->admin, 'upload_zip' );
