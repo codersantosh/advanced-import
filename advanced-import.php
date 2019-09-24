@@ -79,6 +79,3 @@ function advanced_import() {
 	return Advanced_Import::instance();
 }
 advanced_import();
-
-/*It is just for testing, need to remove it*/
-require ADVANCED_IMPORT_PATH . 'example.php';
