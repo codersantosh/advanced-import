@@ -27,7 +27,7 @@ if ( ! defined( 'WPINC' ) ) {
 define( 'ADVANCED_IMPORT_VERSION', '1.0.0' );
 define( 'ADVANCED_IMPORT_PATH',  plugin_dir_path( __FILE__ ) );
 define( 'ADVANCED_IMPORT_URL', plugin_dir_url( __FILE__ ) );
-define( 'ADVANCED_IMPORT_SCRIPT_PREFIX', ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ? '' : '' );
+define( 'ADVANCED_IMPORT_SCRIPT_PREFIX', ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ? '' : '.min' );
 
 $upload_dir = wp_upload_dir();
 $advanced_import_temp =  $upload_dir['basedir'] . '/advanced-import-temp/';

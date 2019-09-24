@@ -201,7 +201,7 @@ class Advanced_Import_Admin {
 			//Isotope Js
 			wp_enqueue_script(
 				'isotope', // Handle.
-				ADVANCED_IMPORT_URL . '/assets/library/isotope/isotope.pkgd' . '.min' . '.js',
+				ADVANCED_IMPORT_URL . '/assets/library/isotope/isotope.pkgd' . ADVANCED_IMPORT_SCRIPT_PREFIX . '.js',
 				array('jquery'), // Dependencies, defined above.
 				'3.0.6', // Version: File modification time.
 				true // Enqueue the script in the footer.
@@ -210,13 +210,13 @@ class Advanced_Import_Admin {
 			//Isotope Js
 			wp_enqueue_script(
 				'sweetalert2', // Handle.
-				ADVANCED_IMPORT_URL . '/assets/library/sweetalert2/sweetalert2.all' . '.min' . '.js',
+				ADVANCED_IMPORT_URL . '/assets/library/sweetalert2/sweetalert2.all' . ADVANCED_IMPORT_SCRIPT_PREFIX . '.js',
 				array('jquery'), // Dependencies, defined above.
 				'3.0.6', // Version: File modification time.
 				true // Enqueue the script in the footer.
 			);
 
-			wp_enqueue_script( $this->plugin_name, ADVANCED_IMPORT_URL . 'assets/js/advanced-import-admin.js', array( 'jquery','updates', 'wp-backbone', 'wp-a11y' ), $this->version, true );
+			wp_enqueue_script( $this->plugin_name, ADVANCED_IMPORT_URL . 'assets/js/advanced-import-admin' . ADVANCED_IMPORT_SCRIPT_PREFIX . '.js', array( 'jquery'), $this->version, true );
 			wp_localize_script( $this->plugin_name, 'advanced_import_object', array(
 				'ajaxurl'          => admin_url( 'admin-ajax.php' ),
 				'wpnonce'          => wp_create_nonce( 'advanced_import_nonce' ),
