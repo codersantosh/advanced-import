@@ -79,4 +79,3 @@ function advanced_import() {
 	return Advanced_Import::instance();
 }
 advanced_import();
-require ADVANCED_IMPORT_PATH . 'example.php';
