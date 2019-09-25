@@ -423,7 +423,7 @@ class Advanced_Import_Admin {
 		check_admin_referer( 'advanced-import' );
 
 		/*get file and what should do*/
-		$demo_file = sanitize_text_field( $_POST['demo_file'] );
+		$demo_file = is_array( $_POST['demo_file'] )? (array) $_POST['demo_file'] : sanitize_text_field( $_POST['demo_file'] );
 		$demo_file_type = sanitize_text_field( $_POST['demo_file_type'] );
 
         /*from file*/
@@ -809,7 +809,7 @@ class Advanced_Import_Admin {
         </div>
         <ul class="ai-plugins-wrap hidden">
             <?php
-	        $recommended_plugins = $_POST['recommendedPlugins'];
+	        $recommended_plugins = (array) $_POST['recommendedPlugins'];
 	        if ( count( $recommended_plugins ) ) {
 		        foreach ( $recommended_plugins as $index => $recommended_plugin ) { ?>
                     <li data-slug="<?php echo esc_attr( $recommended_plugin['slug'] ); ?>" data-main_file ="<?php echo esc_attr( isset($recommended_plugin['main_file'])?$recommended_plugin['main_file']: $recommended_plugin['slug'].'.php'); ?>">
@@ -944,8 +944,8 @@ class Advanced_Import_Admin {
 	public function content_screen() {
 		check_admin_referer( 'advanced-import' );
 
-		$this->current_template_url = $_POST['template_url'];
-        $this->current_template_type = $_POST['template_type'];
+		$this->current_template_url = is_array( $_POST['template_url'] )? (array) $_POST['template_url'] : sanitize_text_field( $_POST['template_url'] );
+		$this->current_template_type = sanitize_text_field( $_POST['template_type'] );
 		?>
         <div class="ai-notification-title">
             <p>
@@ -998,8 +998,8 @@ class Advanced_Import_Admin {
 	* return JSON
 	*/
 	public function import_content() {
-		$this->current_template_url = $_POST['template_url'];
-		$this->current_template_type = $_POST['template_type'];
+		$this->current_template_url = is_array( $_POST['template_url'] )? (array) $_POST['template_url'] : sanitize_text_field( $_POST['template_url'] );
+		$this->current_template_type = sanitize_text_field ( $_POST['template_type'] );
 
 		$content_slug = isset( $_POST['content'] )? sanitize_title( $_POST['content'] ): '';
 
@@ -1105,7 +1105,7 @@ class Advanced_Import_Admin {
 	 * return mix
 	 * */
 	private function import_content_post_type_data() {
-		$post_type = ! empty( $_POST['content'] ) ? $_POST['content'] : false;
+		$post_type = ! empty( $_POST['content'] ) ? sanitize_text_field( $_POST['content'] ) : false;
 		$all_data  = $this->get_main_content_json();
 		if ( ! $post_type || ! isset( $all_data[ $post_type ] ) ) {
 			return false;
