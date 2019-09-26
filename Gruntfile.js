@@ -81,7 +81,10 @@ module.exports=function(grunt){
 					'!node_modules/**',
 					'!npm-debug.log',
 					'!assets/scss/**',
-					'!assets/js/**'
+					'!assets/css/**',
+					'!assets/js/**',
+					'assets/css/*.min.css',
+					'assets/js/*.min.js',
 				],
 				dest: 'deploy/<%= pkg.name %>',
 				expand: true,
