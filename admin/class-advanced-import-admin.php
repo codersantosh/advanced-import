@@ -284,7 +284,7 @@ class Advanced_Import_Admin {
 	 */
 	public function import_menu() {
 		$this->hook_suffix[] = add_theme_page( esc_html__( 'Demo Import ','advanced-import' ), esc_html__( 'Demo Import' ), 'manage_options', 'advanced-import', array( $this, 'demo_import_screen' ) );
-		$this->hook_suffix[] = add_management_page( esc_html__( 'Advanced Import', 'advanced-import' ), esc_html__( 'Advanced Import', 'advanced-import' ), 'manage_options', 'advanced-import-tool', array( $this, 'demo_import_form' ) );
+		$this->hook_suffix[] = add_management_page( esc_html__( 'Advanced Import', 'advanced-import' ), esc_html__( 'Advanced Import', 'advanced-import' ), 'manage_options', 'advanced-import-tool', array( $this, 'demo_import_screen' ) );
 
 	}
 
@@ -779,13 +779,19 @@ class Advanced_Import_Admin {
 	 */
 	public function init_demo_import(){
 
-		$this->demo_lists = apply_filters( 'advanced_import_demo_lists',array() );
-		$demo_lists = $this->demo_lists;
+		global $pagenow;
+		$total_demo = 0;
+		if( $pagenow == 'tools.php' ){
+			$this->demo_lists = apply_filters( 'advanced_import_demo_lists',array() );
+			$demo_lists = $this->demo_lists;
 
-		$total_demo = count( $demo_lists );
-		if( $total_demo >= 1 ){
-			$this->demo_list( $demo_lists, $total_demo  );
-		}
+			$total_demo = count( $demo_lists );
+			if( $total_demo >= 1 ){
+				$this->demo_list( $demo_lists, $total_demo  );
+			}
+        }
+
+
 
 		$this->demo_import_form($total_demo);
 	}
