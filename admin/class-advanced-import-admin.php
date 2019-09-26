@@ -318,13 +318,17 @@ class Advanced_Import_Admin {
 	 * @return void
 	 */
 	public function get_header(){
+		global $pagenow;
+
 		$welcome_msg  = "<div class='ai-header'>";
 		$welcome_msg .= "<h1>".sprintf( esc_html__( 'Welcome to the Advanced Import for %s.','advanced-import' ), wp_get_theme() )."</h1>";
-		$welcome_msg .= " <p>".sprintf( esc_html__( 'Thank you for choosing the %s theme. This quick demo import setup will help you configure your new website like theme demo. It will install the required WordPress plugins, default content and tell you a little about Help &amp; Support options. It should only take less than 5 minutes.','advanced-import' ), wp_get_theme() )."</p>";
+		if( $pagenow != 'tools.php' ){
+			$welcome_msg .= " <p>".sprintf( esc_html__( 'Thank you for choosing the %s theme. This quick demo import setup will help you configure your new website like theme demo. It will install the required WordPress plugins, default content and tell you a little about Help &amp; Support options. It should only take less than 5 minutes.','advanced-import' ), wp_get_theme() )."</p>";
+		}
 		$welcome_msg  .= "</div>";
 		echo advanced_import_allowed_html( apply_filters('advanced_import_welcome_message', $welcome_msg ) );
 
-		if ( get_theme_mod( 'advanced_import_setup_complete', false ) ) {
+		if ( get_theme_mod( 'advanced_import_setup_complete', false ) && $pagenow != 'tools.php' ) {
 			?>
             <p><?php esc_html_e( 'It looks like you have already run the demo import for this theme.','advanced-import' ); ?></p>
 			<?php
@@ -781,7 +785,7 @@ class Advanced_Import_Admin {
 
 		global $pagenow;
 		$total_demo = 0;
-		if( $pagenow == 'tools.php' ){
+		if( $pagenow != 'tools.php' ){
 			$this->demo_lists = apply_filters( 'advanced_import_demo_lists',array() );
 			$demo_lists = $this->demo_lists;
 
@@ -790,8 +794,6 @@ class Advanced_Import_Admin {
 				$this->demo_list( $demo_lists, $total_demo  );
 			}
         }
-
-
 
 		$this->demo_import_form($total_demo);
 	}
