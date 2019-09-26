@@ -1,4 +1,4 @@
-=== Advanced Import : One Click Import for WorPress or  Theme Demo Data ===
+=== Advanced Import : One Click Import for WordPress or  Theme Demo Data ===
 
 Contributors: addonspress
 Donate link: https://addonspress.com/
