@@ -6,7 +6,7 @@ Tags: import, advanced import, demo import, theme import, widget import, customi
 Requires at least: 4.5
 Tested up to: 5.2.3
 Requires PHP: 5.6.20
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -54,6 +54,10 @@ There are two ways to install any Advanced Import Plugin:-
 Yes, it is free plugin.
 
 == Changelog ==
+
+= 1.0.1 - 2019-09-26 =
+* Fixed : Tools => Advanced Import
+* Fixed : Minor Changes
 
 = 1.0.0 =
 * Initial release.
