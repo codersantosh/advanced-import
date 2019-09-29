@@ -175,7 +175,7 @@ class Advanced_Import_Admin {
 	 * @since    1.0.0
 	 */
 	public function enqueue_styles( $hook_suffix ) {
-		if (!in_array( $hook_suffix, $this->hook_suffix )){
+		if ( !is_array($this->hook_suffix) || !in_array( $hook_suffix, $this->hook_suffix )){
 			return;
 		}
 		wp_enqueue_style( $this->plugin_name, ADVANCED_IMPORT_URL . 'assets/css/advanced-import-admin' . ADVANCED_IMPORT_SCRIPT_PREFIX . '.css',array( 'wp-admin', 'dashicons' ), $this->version, 'all' );
@@ -188,8 +188,7 @@ class Advanced_Import_Admin {
 	 * @since    1.0.0
 	 */
 	public function enqueue_scripts( $hook_suffix ) {
-
-		if (!in_array( $hook_suffix, $this->hook_suffix )){
+		if ( !is_array($this->hook_suffix) || !in_array( $hook_suffix, $this->hook_suffix )){
 			return;
 		}
 
@@ -2201,7 +2200,7 @@ class Advanced_Import_Admin {
 	 * @param $screen object screen
 	 * */
 	public function help_tabs($screen) {
-		if (!in_array( $screen->base, $this->hook_suffix )){
+		if ( !is_array($this->hook_suffix) || !in_array( $screen->base, $this->hook_suffix )){
 			return;
 		}
 		$current_url = advanced_import_current_url();
