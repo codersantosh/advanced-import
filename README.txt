@@ -4,9 +4,9 @@ Contributors: addonspress
 Donate link: https://addonspress.com/
 Tags: import, advanced import, demo import, theme import, widget import, customizer import
 Requires at least: 4.5
-Tested up to: 5.2.3
+Tested up to: 5.3
 Requires PHP: 5.6.20
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -59,8 +59,11 @@ Please make sure it is exported using [Advanced Export](https://wordpress.org/pl
 
 == Changelog ==
 
+= 1.0.3 - 2019-10-24 =
+* Added : Some Hooks
+
 = 1.0.2 - 2019-09-29 =
-* Update : Some Information
+* Updated : Some Information
 * Fixed : Multisite warning
 
 = 1.0.1 - 2019-09-26 =
