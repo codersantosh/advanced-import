@@ -293,6 +293,7 @@ class Advanced_Import_Admin {
 	 * @return void
 	 */
 	public function demo_import_screen() {
+	    do_action('advanced_import_before_demo_import_screen');
 
 		$this->step = isset( $_GET['step'] ) ? sanitize_key( $_GET['step'] ) : current( array_keys( $this->steps ) );
 
@@ -309,6 +310,8 @@ class Advanced_Import_Admin {
 		$this->init_demo_import();
 		echo '</div>';
 		echo '</div>';/*ai-body*/
+		do_action('advanced_import_after_demo_import_screen');
+
 	}
 
 	/**
@@ -810,6 +813,7 @@ class Advanced_Import_Admin {
 		delete_transient('widgets.json');
 		delete_transient('options.json');
 
+		do_action('advanced_import_before_plugin_screen');
 		?>
         <div class="ai-notification-title">
             <p><?php esc_html_e( 'Your website needs a few essential plugins. We are installing them...','advanced-import' ); ?></p>
@@ -833,7 +837,8 @@ class Advanced_Import_Admin {
 	        ?>
         </ul>
 		<?php
-        exit;
+		do_action('advanced_import_after_plugin_screen');
+		exit;
 	}
 
 	/**
@@ -953,6 +958,9 @@ class Advanced_Import_Admin {
 
 		$this->current_template_url = is_array( $_POST['template_url'] )? (array) $_POST['template_url'] : sanitize_text_field( $_POST['template_url'] );
 		$this->current_template_type = sanitize_text_field( $_POST['template_type'] );
+
+		do_action('advanced_import_before_content_screen');
+
 		?>
         <div class="ai-notification-title">
             <p>
@@ -996,9 +1004,10 @@ class Advanced_Import_Admin {
 			<?php } ?>
             </tbody>
         </table>
-
 		<?php
-        exit;
+		do_action('advanced_import_after_content_screen');
+
+		exit;
 	}
 
 	/*import ajax content
@@ -2071,7 +2080,9 @@ class Advanced_Import_Admin {
 
 		apply_filters('advanced_import_complete_message', $message);
 
+		do_action('advanced_import_before_complete_screen');
 		echo $message;
+		do_action('advanced_import_after_complete_screen');
 		exit;
 	}
 
