@@ -1843,6 +1843,7 @@ class Advanced_Import_Admin {
 				'page_for_posts',
 				'first_page_id',
 				'second_page_id',
+				/*woocommerce pages*/
 				'woocommerce_shop_page_id',
                 'woocommerce_cart_page_id',
                 'woocommerce_checkout_page_id',

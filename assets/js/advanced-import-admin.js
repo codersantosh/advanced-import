@@ -571,7 +571,7 @@
                 setTimeout(function(){
                     $grid.isotope();
                     updateFilterCounts();
-                }, 1);
+                }, 300);
 
             });
 
