@@ -181,12 +181,12 @@
   width: 100%;
   z-index: 3;
   margin: 0;
-  transition: all 0.5s ease-in-out 0s;
   padding: 20px;
   color: #fff;
   font-size: 16px;
   opacity: 0;
   visibility: hidden;
+  transition: opacity 0.5s ease-in-out 0s, visibility 0.9s ease-in-out 0s;
 }
 .ai-item-preview .ai-details {
   position: absolute;
@@ -281,6 +281,7 @@
   width: 98%;
   overflow: hidden;
   text-overflow: ellipsis;
+  line-height: 24px;
 }
 .ai-item-footer-actions {
   position: absolute;
@@ -293,9 +294,9 @@
   padding: 11px;
   opacity: 0;
   transition: all 0.1s ease-in-out;
+  visibility: hidden;
   background: rgba(244, 244, 244, 0.7);
   border-left: 1px solid rgba(0, 0, 0, 0.05);
-  visibility: hidden;
 }
 .ai-item-footer-actions .button {
   line-height: 32px;
