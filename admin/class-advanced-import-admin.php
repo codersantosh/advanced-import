@@ -210,7 +210,7 @@ class Advanced_Import_Admin {
 			true // Enqueue the script in the footer.
 		);
 
-		wp_enqueue_script( $this->plugin_name, ADVANCED_IMPORT_URL . 'assets/js/advanced-import-admin' . ADVANCED_IMPORT_SCRIPT_PREFIX . '.js', array( 'jquery'), $this->version, true );
+		wp_enqueue_script( $this->plugin_name, ADVANCED_IMPORT_URL . 'assets/js/advanced-import-admin' . ADVANCED_IMPORT_SCRIPT_PREFIX . '.js', array( 'jquery','masonry'), $this->version, true );
 		wp_localize_script( $this->plugin_name, 'advanced_import_object', array(
 			'ajaxurl'          => admin_url( 'admin-ajax.php' ),
 			'wpnonce'          => wp_create_nonce( 'advanced_import_nonce' ),

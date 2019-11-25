@@ -186,7 +186,14 @@ class Advanced_Import {
 		 */
 		require_once ADVANCED_IMPORT_PATH . 'admin/class-reset.php';
 
-		$this->loader = new Advanced_Import_Loader();
+		/*Theme Specific Setting*/
+        require_once ADVANCED_IMPORT_PATH . 'includes/class-theme-template-library-base.php';
+
+        require_once ADVANCED_IMPORT_PATH . 'includes/theme-template-library/cosmoswp.php'; /*cosmoswp*/
+        require_once ADVANCED_IMPORT_PATH . 'includes/theme-template-library/acmethemes.php'; /*acmethemes*/
+
+
+        $this->loader = new Advanced_Import_Loader();
 
 	}
 

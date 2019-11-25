@@ -539,6 +539,10 @@
                     return searchResult && buttonResult;
                 },
             });
+            // layout Isotope after each image loads
+            $grid.imagesLoaded().progress( function() {
+                $grid.isotope('layout');
+            });
             function updateFilterCounts()  {
                 // get filtered item elements
                 let itemElems = $grid.isotope('getFilteredItemElements');
