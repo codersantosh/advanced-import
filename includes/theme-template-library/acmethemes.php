@@ -8,7 +8,7 @@ if ( ! class_exists( 'Advanced_Import_Theme_Acmethemes' ) ) {
     /**
      * Functions related to About Block
      * @package Acmethemes
-     * @since 1.0.0
+     * @since 1.0.5
      *
      */
 
@@ -20,7 +20,7 @@ if ( ! class_exists( 'Advanced_Import_Theme_Acmethemes' ) ) {
          * This class is created for acmethemes theme
          * Check for author
          *
-         * @since    1.0.0
+         * @since 1.0.5
          * @access   private
          */
         private $theme_author = 'acmethemes';
@@ -31,7 +31,7 @@ if ( ! class_exists( 'Advanced_Import_Theme_Acmethemes' ) ) {
          *
          * @static
          * @access public
-         * @since 1.0.0
+         * @since 1.0.5
          * @return object
          */
         public static function get_instance() {
@@ -53,7 +53,7 @@ if ( ! class_exists( 'Advanced_Import_Theme_Acmethemes' ) ) {
          * Load block library
          * Used for blog template loading
          *
-         * @since      1.0.0
+         * @since 1.0.5
          * @package    Acmethemes
          * @author     Acmethemes <info@acmethemes.com>
          *

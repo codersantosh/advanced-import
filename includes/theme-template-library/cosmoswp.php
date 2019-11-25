@@ -8,7 +8,7 @@ if ( ! class_exists( 'Advanced_Import_Theme_CosmosWP' ) ) {
     /**
      * Functions related to About Block
      * @package CosmosWP
-     * @since 1.0.0
+     * @since 1.0.5
      *
      */
 
@@ -18,7 +18,7 @@ if ( ! class_exists( 'Advanced_Import_Theme_CosmosWP' ) ) {
          * Theme name
          * This class is crated for cosmoswp theme
          *
-         * @since    1.0.0
+         * @since 1.0.5
          * @access   private
          */
         private $theme = 'cosmoswp';
@@ -28,7 +28,7 @@ if ( ! class_exists( 'Advanced_Import_Theme_CosmosWP' ) ) {
          * This class is crated for cosmoswp theme
          * Double check for author
          *
-         * @since    1.0.0
+         * @since 1.0.5
          * @access   private
          */
         private $theme_author = 'cosmoswp';
@@ -39,7 +39,7 @@ if ( ! class_exists( 'Advanced_Import_Theme_CosmosWP' ) ) {
          *
          * @static
          * @access public
-         * @since 1.0.0
+         * @since 1.0.5
          * @return object
          */
         public static function get_instance() {
@@ -61,7 +61,7 @@ if ( ! class_exists( 'Advanced_Import_Theme_CosmosWP' ) ) {
          * Load block library
          * Used for blog template loading
          *
-         * @since      1.0.0
+         * @since 1.0.5
          * @package    CosmosWP
          * @author     CosmosWP <info@cosmoswp.com>
          *
