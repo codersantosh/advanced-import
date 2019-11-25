@@ -6,7 +6,7 @@ Tags: import, advanced import, demo import, theme import, widget import, customi
 Requires at least: 4.5
 Tested up to: 5.3
 Requires PHP: 5.6.20
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,6 +19,8 @@ Import Data or Demo Content which is exported by [Advanced Export](https://wordp
 Advanced Import is one of the best and powerful data importer plugin. It has number of features which make more manageable and convenient to WordPress user to import their WordPress site data from another website.
 
 It is designed specially for theme developer who want to provide demo data to their customer but it can be also use for migration purpose too.
+
+While you use Demo Import features of themes, Advanced Import may fetches screenshots, images and templates(demo) JSON files from respective theme site. This helps you to import your site with a single click. You must accept terms and privacy of the themes you are using to use Demo Import ( Starter Sites Template Library ) Features.
 
 Some listed features of Advanced Import are given below :
 
@@ -58,6 +60,11 @@ Yes, it is free plugin.
 Please make sure it is exported using [Advanced Export](https://wordpress.org/plugins/advanced-export/) plugin
 
 == Changelog ==
+
+= 1.0.5 - 2019-11-25 =
+* Added : Supports for CosmosWP and Acme Themes
+* Fixed : Isotope loading issue
+* Fixed : Author info design issue
 
 = 1.0.4 - 2019-11-10 =
 * Added : WooCommerce pages import issues
