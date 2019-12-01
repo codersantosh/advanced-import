@@ -70,7 +70,7 @@ if ( ! class_exists( 'Advanced_Import_Theme_CosmosWP' ) ) {
          */
         public function add_template_library( $current_demo_list ){
             /*common check*/
-            if( advanced_import_get_current_theme_author() != $this->theme_author){
+            if( strtolower( advanced_import_get_current_theme_author() ) != $this->theme_author){
                 return  $current_demo_list;
             }
             if( advanced_import_get_current_theme_slug() != $this->theme){
