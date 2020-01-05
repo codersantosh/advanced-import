@@ -24,7 +24,7 @@ if ( ! defined( 'WPINC' ) ) {
  */
 
 /*Define Constants for this plugin*/
-define( 'ADVANCED_IMPORT_VERSION', '1.0.6' );
+define( 'ADVANCED_IMPORT_VERSION', '1.0.7' );
 define( 'ADVANCED_IMPORT_PLUGIN_NAME', 'advanced-import' );
 define( 'ADVANCED_IMPORT_PATH',  plugin_dir_path( __FILE__ ) );
 define( 'ADVANCED_IMPORT_URL', plugin_dir_url( __FILE__ ) );

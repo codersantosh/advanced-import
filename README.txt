@@ -62,7 +62,7 @@ Please make sure it is exported using [Advanced Export](https://wordpress.org/pl
 == Changelog ==
 
 = 1.0.7 - 2020-01-05 =
-* Fixed : Script loading fixed when SCRIPT_DEBUG on
+* Fixed : Script loading when SCRIPT_DEBUG on
 
 = 1.0.6 - 2019-12-02 =
 * Fixed : Author check fixed for CosmosWP
