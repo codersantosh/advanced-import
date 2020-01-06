@@ -15,7 +15,7 @@ if ( ! defined( 'WPINC' ) ) {
  * Plugin URI:        https://addonspress.com/item/advanced-import
  * Description:       This is a short description of what the plugin does. It's displayed in the WordPress admin area.
  * Version:           1.0.7
- * Author:            Addons Press
+ * Author:            AddonsPress
  * Author URI:        https://addonspress.com/
  * License:           GPL-2.0+
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
