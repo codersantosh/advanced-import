@@ -59,6 +59,15 @@ Yes, it is free plugin.
 
 Please make sure it is exported using [Advanced Export](https://wordpress.org/plugins/advanced-export/) plugin
 
+== Screenshots ==
+
+1. Import Main Screen
+2. Import Start Popup Message
+3. Import Complete Popup Message
+4. Import Via File
+5. Frontend of CosmosWP after Import
+6. Frontend of Opus Blog after Import
+
 == Changelog ==
 
 = 1.0.7 - 2020-01-05 =
