@@ -186,6 +186,7 @@ function prefix_demo_import_lists(){
 		'demo9' =>array(
 			'title' =>esc_html__('Demo 3', 'text-domain'),
 			'is_pro' => true,/*Premium*/
+			'pro_url' => 'https://www.cosmoswp.com/pricing/',/*Premium Url*/
 			'type' => 'gutentor',/*Optional eg gutentor, elementor or other page builders*/
 			'categories' => array('education'),
 			'template_url' => get_template_directory().'/index.php',
