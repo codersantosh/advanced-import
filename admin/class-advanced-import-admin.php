@@ -76,6 +76,14 @@ class Advanced_Import_Admin {
 	 */
 	protected $demo_lists = array();
 
+    /**
+     * Demo lists
+     *
+     * @since    1.0.0
+     * @access   public
+     * @var      array    $demo_lists    Array of demo lists.
+     */
+    protected $is_pro_active = false;
 
 	/**
 	 * Array of delayed post for late process
@@ -145,8 +153,6 @@ class Advanced_Import_Admin {
 	 * Initialize the class and set its properties.
 	 *
 	 * @since    1.0.0
-	 * @param      string    $plugin_name       The name of this plugin.
-	 * @param      string    $version    The version of this plugin.
      * @return object $instance Advanced_Import_Admin Instance
 	 */
 	public static function instance() {
@@ -168,6 +174,63 @@ class Advanced_Import_Admin {
 		// Always return the instance
 		return $instance;
 	}
+
+    /**
+     * Check if template is available to import
+     *
+     * @since    1.0.8
+     * @param      array    $item    current array of demo list
+     * @return boolean
+     */
+	public function is_template_available( $item ){
+        $is_available = false;
+		if( !isset($item['is_pro'] ) ){
+            $is_available = true;
+        }
+		elseif( isset($item['is_pro'] ) && !$this->is_pro_active ){
+            $is_available = false;
+        }
+        elseif( isset($item['is_pro'] ) && $this->is_pro_active ){
+            $is_available = true;
+        }
+        return (boolean) apply_filters( 'advanced_import_is_template_available', $is_available );
+    }
+
+    /**
+     * Return Template Button
+     *
+     * @since    1.0.8
+     * @param  array    $item    current array of demo list
+     * @return string
+     */
+    public function template_button( $item ){
+        /*Start buffering*/
+        ob_start();
+
+		if( $this->is_template_available($item)){
+            $plugins = isset( $item['plugins'] ) && is_array( $item['plugins'] )?' data-plugins="'.esc_attr(json_encode($item['plugins'])).'"':'';
+            ?>
+            <a class="button ai-demo-import ai-item-import is-button is-default is-primary is-large button-primary" href="#" aria-label="<?php esc_attr_e( 'Import', 'advanced-import' )?>" <?php echo $plugins;?>>
+                <span class="dashicons dashicons-download"></span><?php esc_html_e( 'Import', 'advanced-import' );?>
+            </a>
+            <?php
+		}
+		else{
+            ?>
+            <a class="button is-button is-default is-primary is-large button-primary"
+               href="<?php echo esc_url( isset($item['pro_url'])?$item['pro_url']:'#' );?>"
+               aria-label="<?php esc_attr_e( 'View Pro', 'advanced-import' )?>">
+                <span class="dashicons dashicons-plus"></span><?php esc_html_e( 'View Pro', 'advanced-import' );?>
+            </a>
+            <?php
+		}
+		/*removes the buffer (without printing it), and returns its content.*/
+        $render_button = ob_get_clean();
+
+        $render_button = apply_filters( 'advanced_import_template_import_button', $render_button );
+        return $render_button;
+
+    }
 
 	/**
 	 * Register the stylesheets for the admin area.
@@ -670,8 +733,6 @@ class Advanced_Import_Admin {
 				        continue;
                     }
 
-					$plugins = isset( $demo_list['plugins'] ) && is_array( $demo_list['plugins'] )?' data-plugins="'.esc_attr(json_encode($demo_list['plugins'])).'"':'';
-
 				    $template_url = $demo_list['template_url'];
 				    if( is_array( $template_url )){
 					    $data_template = 'data-template_url="'.esc_attr(json_encode($template_url)).'"';
@@ -687,19 +748,25 @@ class Advanced_Import_Admin {
 	                    }
                     }
                     ?>
-                    <div aria-label="<?php echo esc_attr( $demo_list['title'])?>" class="<?php echo isset( $demo_list['categories'] )?esc_attr(implode(" ",$demo_list['categories'])):'';?> ai-item <?php echo isset( $demo_list['type'] )?esc_attr($demo_list['type']):'';?>" <?php echo $data_template.' '.$data_template_type;?>>
+                    <div aria-label="<?php echo esc_attr( $demo_list['title'])?>"
+                         class="<?php
+                         echo isset( $demo_list['categories'] )?esc_attr(implode(" ",$demo_list['categories'])):'';?>
+                          ai-item <?php echo isset( $demo_list['type'] )?esc_attr($demo_list['type']):'';?>"
+                        <?php echo $data_template.' '.$data_template_type;?>
+                        <?php echo $this->is_template_available($demo_list)?'':'ai-pro-item'?>
+                    >
 	                    <?php
 	                    wp_nonce_field( 'advanced-import' );
 	                    ?>
                         <div class="ai-item-preview">
                         	<div class="ai-item-screenshot">
                             	<img src="<?php echo esc_url( $demo_list['screenshot_url'])?>">
-                        		
+
                         	</div>
                              <h4 class="ai-author-info"><?php esc_html_e( 'Author: ', 'advanced-import' ) ?><?php echo esc_html( isset($demo_list['author'])?$demo_list['author']:wp_get_theme()->get( 'Author' ))?></h4>
                             <div class="ai-details"><?php esc_html_e( 'Details', 'advanced-import' ) ?></div>
-                            <?php 
-                            if( isset( $demo_list['is_premium'] ) && $demo_list['is_premium'] ){
+                            <?php
+                            if( isset( $demo_list['is_pro'] ) && $demo_list['is_pro'] ){
                             	?>
                             	<span class="ai-premium-label"><?php esc_html_e( 'Premium', 'advanced-import' ) ?></span>
                             	<?php
@@ -713,9 +780,9 @@ class Advanced_Import_Admin {
                                     <a class="button ai-item-demo-link" href="<?php echo esc_url( $demo_list['demo_url'])?>" target="_blank">
                                         <span class="dashicons dashicons-visibility"></span><?php esc_html_e( 'Preview', 'advanced-import' );?>
                                     </a>
-                                    <a class="button ai-demo-import ai-item-import is-button is-default is-primary is-large button-primary" href="#" aria-label="<?php esc_attr_e( 'Import', 'advanced-import' )?>" <?php echo $plugins;?>>
-                                        <span class="dashicons dashicons-download"></span><?php esc_html_e( 'Import', 'advanced-import' );?>
-                                    </a>
+                                    <?php
+                                    echo $this->template_button( $demo_list );
+                                    ?>
                                 </div>
 	                            <?php
 	                            $keywords = isset( $demo_list['keywords'] )? $demo_list['keywords']:array();
@@ -789,6 +856,7 @@ class Advanced_Import_Admin {
 		$total_demo = 0;
 		if( $pagenow != 'tools.php' ){
 			$this->demo_lists = apply_filters( 'advanced_import_demo_lists',array() );
+			$this->is_pro_active = apply_filters( 'advanced_import_is_pro_active', $this->is_pro_active);
 			$demo_lists = $this->demo_lists;
 
 			$total_demo = count( $demo_lists );
