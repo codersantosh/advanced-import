@@ -219,8 +219,9 @@ class Advanced_Import_Admin {
             ?>
             <a class="button is-button is-default is-primary is-large button-primary"
                href="<?php echo esc_url( isset($item['pro_url'])?$item['pro_url']:'#' );?>"
+               target="_blank"
                aria-label="<?php esc_attr_e( 'View Pro', 'advanced-import' )?>">
-                <span class="dashicons dashicons-plus"></span><?php esc_html_e( 'View Pro', 'advanced-import' );?>
+                <span class="dashicons dashicons-awards"></span><?php esc_html_e( 'View Pro', 'advanced-import' );?>
             </a>
             <?php
 		}
