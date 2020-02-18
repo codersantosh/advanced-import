@@ -76,6 +76,12 @@ class Advanced_Import_Reset_WordPress {
 		global $wpdb, $current_user;
 
 		if ( ! empty( $_GET['ai_reset_wordpress'] ) ) {
+            if ( ! wp_verify_nonce( wp_unslash( $_GET['ai_reset_wordpress_nonce'] ), 'ai_reset_wordpress' ) ) { // WPCS: input var ok, sanitization ok.
+                wp_die( esc_html__( 'Action failed. Please refresh the page and retry.', 'advanced-import' ) );
+            }
+            if ( ! current_user_can( 'manage_options' ) ) {
+                wp_die( esc_html__( 'No permission to reset WordPress', 'advanced-import' ) );
+            }
 			require_once ABSPATH . '/wp-admin/includes/upgrade.php';
 
 			$template     = get_option( 'template' );
@@ -154,6 +160,11 @@ class Advanced_Import_Reset_WordPress {
 			return;
 		}
 		$current_url = advanced_import_current_url();
+        $reset_url = wp_nonce_url(
+            add_query_arg( 'ai_reset_wordpress', 'true', $current_url ),
+            'ai_reset_wordpress',
+            'ai_reset_wordpress_nonce'
+        );
 
 		$demo_notice_dismiss = get_option( 'advanced_import_reset_notice' );
 
@@ -162,7 +173,7 @@ class Advanced_Import_Reset_WordPress {
 			?>
 			<div id="message" class="updated ai-import-message">
 				<p><?php _e( '<strong>WordPress Reset</strong> &#8211; If no important data on your site. You can reset the WordPress back to default again!', 'advanced-import' ); ?></p>
-				<p class="submit"><a href="<?php echo esc_url( add_query_arg( 'ai_reset_wordpress', 'true', $current_url ) ); ?>" class="button button-primary ai-wp-reset"><?php esc_html_e( 'Run the Reset Wizard', 'advanced-import' ); ?></a> <a class="button-secondary skip" href="<?php echo esc_url( wp_nonce_url( add_query_arg( 'advanced-import-hide-notice', 'reset_notice', $current_url ), 'advanced_import_hide_notice_nonce', '_advanced_import_notice_nonce' ) ); ?>"><?php esc_attr_e( 'Hide this notice', 'advanced-import' ); ?></a></p>
+				<p class="submit"><a href="<?php echo esc_url( $reset_url ); ?>" class="button button-primary ai-wp-reset"><?php esc_html_e( 'Run the Reset Wizard', 'advanced-import' ); ?></a> <a class="button-secondary skip" href="<?php echo esc_url( wp_nonce_url( add_query_arg( 'advanced-import-hide-notice', 'reset_notice', $current_url ), 'advanced_import_hide_notice_nonce', '_advanced_import_notice_nonce' ) ); ?>"><?php esc_attr_e( 'Hide this notice', 'advanced-import' ); ?></a></p>
 			</div>
 			<?php
 		} elseif ( isset( $_GET['reset'] ) && 'true' === $_GET['reset'] ) {

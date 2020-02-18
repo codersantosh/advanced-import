@@ -6,7 +6,7 @@ Tags: import, advanced import, demo import, theme import, widget import, customi
 Requires at least: 4.5
 Tested up to: 5.3.2
 Requires PHP: 5.6.20
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -69,6 +69,9 @@ Please make sure it is exported using [Advanced Export](https://wordpress.org/pl
 6. Frontend of Opus Blog after Import
 
 == Changelog ==
+
+= 1.0.8 - 2020-02-19 =
+* Fixed : Secure reset function
 
 = 1.0.7 - 2020-01-05 =
 * Fixed : Script loading when SCRIPT_DEBUG on

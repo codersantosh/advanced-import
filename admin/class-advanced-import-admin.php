@@ -2314,6 +2314,11 @@ class Advanced_Import_Admin {
 			)
 		);
 
+        $reset_url = wp_nonce_url(
+            add_query_arg( 'ai_reset_wordpress', 'true', $current_url ),
+            'ai_reset_wordpress',
+            'ai_reset_wordpress_nonce'
+        );
 		$screen->add_help_tab(
 			array(
 				'id'      => 'ai_help_tab_reset',
@@ -2321,7 +2326,7 @@ class Advanced_Import_Admin {
 				'content' =>
 				'<h2>'.__( '<strong>WordPress Reset</strong>', 'advanced-import' ).'</h2>'.
 				'<p>'.__( 'If no important data on your site. You can reset the WordPress back to default again!', 'advanced-import' ).'</p>'.
-				'<p class="submit"><a href="'.esc_url( add_query_arg( 'ai_reset_wordpress', true, $current_url ) ).'" class="button button-primary ai-wp-reset">'. __( 'Run the Reset Wizard', 'advanced-import' ).'</a></p>'			)
+				'<p class="submit"><a href="'.esc_url( $reset_url ).'" class="button button-primary ai-wp-reset">'. __( 'Run the Reset Wizard', 'advanced-import' ).'</a></p>'			)
 		);
 
 		$screen->set_help_sidebar(
