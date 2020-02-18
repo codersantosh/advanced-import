@@ -75,7 +75,7 @@ class Advanced_Import_Reset_WordPress {
 	public function reset_wizard_actions() {
 		global $wpdb, $current_user;
 
-		if ( ! empty( $_GET['ai_reset_wordpress'] ) ) {
+		if ( ! empty( $_GET['ai_reset_wordpress'] ) && !empty($_GET['ai_reset_wordpress_nonce'] )) {
             if ( ! wp_verify_nonce( wp_unslash( $_GET['ai_reset_wordpress_nonce'] ), 'ai_reset_wordpress' ) ) { // WPCS: input var ok, sanitization ok.
                 wp_die( esc_html__( 'Action failed. Please refresh the page and retry.', 'advanced-import' ) );
             }
