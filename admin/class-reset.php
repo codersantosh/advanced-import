@@ -53,7 +53,8 @@ class Advanced_Import_Reset_WordPress {
 	 */
 	public function hide_reset_notice() {
 		if ( isset( $_GET['advanced-import-hide-notice'] ) && isset( $_GET['_advanced_import_notice_nonce'] ) ) {
-			if ( ! wp_verify_nonce( $_GET['_advanced_import_notice_nonce'], 'advanced_import_hide_notice_nonce' ) ) {
+		    /*Security*/
+		    if ( ! wp_verify_nonce( $_GET['_advanced_import_notice_nonce'], 'advanced_import_hide_notice_nonce' ) ) {
 				wp_die( __( 'Action failed. Please refresh the page and retry.', 'advanced-import' ) );
 			}
 
@@ -76,12 +77,14 @@ class Advanced_Import_Reset_WordPress {
 		global $wpdb, $current_user;
 
 		if ( ! empty( $_GET['ai_reset_wordpress'] ) && !empty($_GET['ai_reset_wordpress_nonce'] )) {
+		    /*Security*/
             if ( ! wp_verify_nonce( wp_unslash( $_GET['ai_reset_wordpress_nonce'] ), 'ai_reset_wordpress' ) ) { // WPCS: input var ok, sanitization ok.
                 wp_die( esc_html__( 'Action failed. Please refresh the page and retry.', 'advanced-import' ) );
             }
             if ( ! current_user_can( 'manage_options' ) ) {
                 wp_die( esc_html__( 'No permission to reset WordPress', 'advanced-import' ) );
             }
+
 			require_once ABSPATH . '/wp-admin/includes/upgrade.php';
 
 			$template     = get_option( 'template' );
@@ -153,7 +156,6 @@ class Advanced_Import_Reset_WordPress {
 	 * Reset wizard notice.
 	 */
 	public function reset_wizard_notice() {
-
 
 		$screen = get_current_screen();
 		if (!in_array( $screen->base, advanced_import_admin()->hook_suffix )){
