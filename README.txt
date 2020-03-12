@@ -16,9 +16,9 @@ Advanced Import is a very flexible plugin which convenient user to import site d
 
 Import Data or Demo Content which is exported by [Advanced Export](https://wordpress.org/plugins/advanced-export/)
 
-Advanced Import is one of the best and powerful data importer plugin. It has a number of features which make more manageable and convenient to WordPress user to import their WordPress site data from another website.
+Advanced Import is one of the best and powerful data importer plugin. It has several features which make more manageable and convenient to WordPress user to import their WordPress site data from another website.
 
-It is designed specially for theme developer who wants to provide demo data to their customer but it can be also used for migration purpose too.
+It is designed specially for theme developer who wants to provide demo data to their customer but it can be used for migration purpose too.
 
 While you use Demo Import features of themes, Advanced Import may fetches screenshots, images and templates(demo) JSON files from a respective theme site. This helps you to import your site with a single click. You must accept the terms and privacy of the themes you are using to use Demo Import ( Starter Sites Template Library ) Features.
 
@@ -36,14 +36,14 @@ Some listed features of Advanced Import are given below :
 == Features for Theme Author ==
 
 * Code/Plugin example available
-* Support for premium version or premium plugin of free theme
+* Support for the premium version or premium plugin of the free theme
 * Install separate dependent plugin/s for each demo starter packages of the theme
 * Categorized available demo import starter packages to type and categories
 * Search filter keywords for demo starter packages
-* Sufficient hooks to customized the plugin design and functionality
-* Add demo url
-* Add pro url
-* Better experience for user
+* Sufficient hooks to customize the plugin design and functionality
+* Add demo URL
+* Add pro URL
+* Better experience for the user
 
 == Dashboard Location ==
 
@@ -168,7 +168,7 @@ add_filter('advanced_import_demo_lists','prefix_demo_import_lists');
 
 You don't need to assign them manually, they will be automatically assigned. Theme author also doesn't have to write additional code for it.
 
-= I am a theme author and I would like to customize it for my theme, Can you lists hooks available on Advanced Import plugin? =
+= I am a theme author and I would like to customize it for my theme, Can you list hooks available on Advanced Import plugin? =
 
 Here are some important list of filter hooks:
 
@@ -197,11 +197,11 @@ Here are some important list of action hooks:
 
 = I would like to develop a companion/starter sites/toolset plugin for my theme/company, Do you have any starter plugin? =
 
-We don't have any starter plugin but we have developed a plugin for [Acme Themes](https://www.acmethemes.com/). The plugin name is [Acme Demo Setup](https://wordpress.org/plugins/acme-demo-setup/), you can download and view the code of plugin and develop one for yourself.
+We don't have any starter plugin but we have developed a plugin for [Acme Themes](https://www.acmethemes.com/). The plugin name is [Acme Demo Setup](https://wordpress.org/plugins/acme-demo-setup/), you can download and view the code of the plugin and develop one for yourself.
 
 = Are there any themes using these plugin? =
 
-Yes, many themes are using this plugin, for a example you can look on [CosmosWP Theme](https://cosmoswp.com/)
+Yes, many themes are using this plugin, for an example, you can look on [CosmosWP Theme](https://cosmoswp.com/)
 
 = Can I deactivate this plugin? =
 
