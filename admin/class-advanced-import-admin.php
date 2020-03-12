@@ -731,31 +731,35 @@ class Advanced_Import_Admin {
 				foreach ( $demo_lists as $key => $demo_list ){
 
 				    /*Check for required fields*/
-				    if( !isset( $demo_list['title'] ) || !isset( $demo_list['template_url'] ) || !isset( $demo_list['screenshot_url'] ) || !isset( $demo_list['demo_url']) ){
+				    if( !isset( $demo_list['title'] ) || !isset( $demo_list['screenshot_url'] ) || !isset( $demo_list['demo_url']) ){
 				        continue;
                     }
 
-				    $template_url = $demo_list['template_url'];
+				    $template_url = isset( $demo_list['template_url'] )?$demo_list['template_url']:'';
 				    if( is_array( $template_url )){
 					    $data_template = 'data-template_url="'.esc_attr(json_encode($template_url)).'"';
 					    $data_template_type = 'data-template_type="array"';
                     }
+				    elseif ($template_url){
+                        $data_template = 'data-template_url="'.esc_attr($template_url).'"';
+                        if ( is_file( $template_url ) && filesize( $template_url ) > 0 ) {
+                            $data_template_type = 'data-template_type="file"';
+                        }
+                        else{
+                            $data_template_type = 'data-template_type="url"';
+                        }
+                    }
                     else{
-	                    $data_template = 'data-template_url="'.esc_attr($template_url).'"';
-	                    if ( is_file( $template_url ) && filesize( $template_url ) > 0 ) {
-		                    $data_template_type = 'data-template_type="file"';
-	                    }
-	                    else{
-		                    $data_template_type = 'data-template_type="url"';
-	                    }
+                        $data_template = 'data-template_url="'.esc_attr(json_encode($template_url)).'"';
+                        $data_template_type = 'data-template_type="array"';
                     }
                     ?>
                     <div aria-label="<?php echo esc_attr( $demo_list['title'])?>"
-                         class="<?php
-                         echo isset( $demo_list['categories'] )?esc_attr(implode(" ",$demo_list['categories'])):'';?>
-                          ai-item <?php echo isset( $demo_list['type'] )?esc_attr($demo_list['type']):'';?>"
-                        <?php echo $data_template.' '.$data_template_type;?>
-                        <?php echo $this->is_template_available($demo_list)?'':'ai-pro-item'?>
+                         class="ai-item <?php
+                         echo isset( $demo_list['categories'] )?esc_attr(implode(" ",$demo_list['categories'])):'';
+                         echo isset( $demo_list['type'] )?' '.esc_attr($demo_list['type']):'';
+                         echo $this->is_template_available($demo_list)?'':' ai-pro-item'?>"
+                        <?php echo $this->is_template_available($demo_list)?$data_template.' '.$data_template_type:'';?>
                     >
 	                    <?php
 	                    wp_nonce_field( 'advanced-import' );
