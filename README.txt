@@ -77,6 +77,11 @@ Please make sure it is exported using the [Advanced Export](https://wordpress.or
 Login to your WordPress dashboard, go to Appearance -> Demo Import.
 You can also find Import zip options on WordPress dashboard -> Tools -> Advanced Import.
 
+= Do I need to check to include media while Export? =
+
+If you are providing starter content- NO, but if you are migrating site - Yes. As long as the exported site is live on the internet it is not necessary but if you are migrating the site from local to live you should check it.
+Technically, if you check to include media, the zip files content media files. Huge media files may cause other issues. Generally not recommended to check but you can check media as your requirements.
+
 = I am a theme author, how can I use this plugin for my theme? =
 
 First of all, you need to Export your theme demo data from your live demo site using [Advanced Export](https://wordpress.org/plugins/advanced-export/) plugin.
