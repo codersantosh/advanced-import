@@ -184,15 +184,20 @@ class Advanced_Import_Admin {
      */
 	public function is_template_available( $item ){
         $is_available = false;
-		if( !isset($item['is_pro'] ) ){
+
+        /*if pro active everything is available*/
+        if( $this->is_pro_active ){
             $is_available = true;
         }
-		elseif( isset($item['is_pro'] ) && !$this->is_pro_active ){
-            $is_available = false;
+        /*if is_pro not set the $item is available*/
+        elseif( !isset($item['is_pro'] ) ){
+            $is_available = true;/*template available since */
         }
-        elseif( isset($item['is_pro'] ) && $this->is_pro_active ){
+        /*if is_pro not set but it is false, it will be free and avialable*/
+        elseif( isset( $item['is_pro'] ) && !$item['is_pro'] ){
             $is_available = true;
         }
+
         return (boolean) apply_filters( 'advanced_import_is_template_available', $is_available );
     }
 
