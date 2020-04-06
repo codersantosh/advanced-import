@@ -6,7 +6,7 @@ Tags: import, advanced import, demo import, theme import, widget import, customi
 Requires at least: 4.5
 Tested up to: 5.4
 Requires PHP: 5.6.20
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -86,7 +86,7 @@ Technically, if you check to include media, the zip files content media files. H
 
 First of all, you need to Export your theme demo data from your live demo site using [Advanced Export](https://wordpress.org/plugins/advanced-export/) plugin.
 Export the zip file, it should contain 3 files content.json, options.json and widgets.json.
-If you are submitting theme on WordPress dot org, you have to create a separate plugin for your theme/company. We would like to highly recommend to create a single plugin for your all themes. For other platforms, you may add code on your theme.
+If you are submitting theme on WordPress dot org, you are not allowed to include Demo files ( XML, JSON, ZIP), You have to create a separate plugin for your theme/company. We would like to highly recommend to create a single plugin for your all themes. For other platforms, you may add code on your theme.
 Code Example :
 `
 function prefix_demo_import_lists(){
@@ -222,6 +222,10 @@ Advanced Import is generally one-time use plugin, it is meant to be used for Dem
 6. The frontend of Opus Blog after Import
 
 == Changelog ==
+
+= 1.2.2 - 2020-04-06 =
+* Update : Contributors
+* Fixed : Some Design Issue
 
 = 1.2.1 - 2020-03-16 =
 * Fixed : Premium demo support
