@@ -1,6 +1,6 @@
 === Advanced Import : One Click Import for WordPress or  Theme Demo Data ===
 
-Contributors: addonspress
+Contributors: addonspress, codersantosh, acmeit
 Donate link: https://addonspress.com/
 Tags: import, advanced import, demo import, theme import, widget import, customizer import
 Requires at least: 4.5
