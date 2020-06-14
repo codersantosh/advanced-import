@@ -1,5 +1,7 @@
 <?php
-
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 /**
  * The admin-specific functionality of the plugin.
  *
@@ -1053,8 +1055,10 @@ class Advanced_Import_Admin {
         }
 		check_admin_referer( 'advanced-import' );
 
-		$this->current_template_url = is_array( $_POST['template_url'] )? (array) $_POST['template_url'] : sanitize_text_field( $_POST['template_url'] );
-		$this->current_template_type = sanitize_text_field( $_POST['template_type'] );
+        if( isset($_POST['template_url'] )){
+            $this->current_template_url = is_array( $_POST['template_url'] )? (array) $_POST['template_url'] : sanitize_text_field( $_POST['template_url'] );
+            $this->current_template_type = sanitize_text_field( $_POST['template_type'] );
+        }
 
 		do_action('advanced_import_before_content_screen');
 
@@ -1120,9 +1124,11 @@ class Advanced_Import_Admin {
                 )
             );
         }
+        if( isset($_POST['template_url'] )){
+            $this->current_template_url = is_array( $_POST['template_url'] )? (array) $_POST['template_url'] : sanitize_text_field( $_POST['template_url'] );
+            $this->current_template_type = sanitize_text_field ( $_POST['template_type'] );
+        }
 
-		$this->current_template_url = is_array( $_POST['template_url'] )? (array) $_POST['template_url'] : sanitize_text_field( $_POST['template_url'] );
-		$this->current_template_type = sanitize_text_field ( $_POST['template_type'] );
 
 		$content_slug = isset( $_POST['content'] )? sanitize_title( $_POST['content'] ): '';
 
@@ -1289,7 +1295,7 @@ class Advanced_Import_Admin {
 
 	/*set and get imported_post_ids
 	return mix*/
-	private function imported_post_id( $original_id = false, $new_id = false ) {
+	public function imported_post_id( $original_id = false, $new_id = false ) {
 		if ( is_array( $original_id ) || is_object( $original_id ) ) {
 			return false;
 		}
@@ -1346,14 +1352,6 @@ class Advanced_Import_Admin {
 		$this->delay_posts[ $post_type ][ $post_data['post_id'] ] = $post_data;
 	}
 
-
-	/*return the difference in length between two strings
-	https://www.w3schools.com/php/func_array_uksort.asp
-	used in method parse_content_for_shortcode_image_etc
-	*/
-	public function uksort_strlen( $a, $b ) {
-		return strlen( $b ) - strlen( $a );
-	}
 
 	/*Important Function
 	Import single Post/Content
@@ -1568,7 +1566,10 @@ class Advanced_Import_Admin {
 							}
 						}
 					}
-					/*todo gutenberg and page builders*/
+
+                    array_walk_recursive( $post_data['meta'], array( advanced_import_elementor(), 'elementor_id_import' ) );
+
+                    /*todo gutenberg and page builders*/
 
 					/*replace menu data
 					work out what we're replacing. a tax, page, term etc..*/
@@ -1635,8 +1636,9 @@ class Advanced_Import_Admin {
 					}
 				}
 
-				/*post content parser*/
-				$post_data['post_content'] = $this->parse_content_for_shortcode_image_etc( $post_data['post_content'] );
+				/*post content parser
+				for shortcode post id replacement*/
+				$post_data['post_content'] = $this->parse_shortcode_meta_content( $post_data['post_content'] );
 
 				$replace_tax_id_keys = array(
 					'taxonomies',
@@ -1739,6 +1741,11 @@ class Advanced_Import_Admin {
 							wp_set_post_terms( $post_id, $ids, $tax );
 						}
 					}
+                    if ( (isset( $post_data['meta']['_elementor_data'] ) && !empty($post_data['meta']['_elementor_data'])) ||
+                        (isset($post_data['meta']['_elementor_css']) && !!empty($post_data['meta']['_elementor_css']))
+                    ) {
+                        advanced_import_elementor()->elementor_post( $post_id );
+                    }
 				}
 				break;
 		}
@@ -1746,64 +1753,79 @@ class Advanced_Import_Admin {
 		return true;
 	}
 
-	/*helper function for post content
-	return modified content*/
-	private function parse_content_for_shortcode_image_etc( $content ){
-		/*we have to format the post content. rewriting images and gallery stuff*/
-		$replace = $this->imported_post_id();
+	/*Shortcode/Meta/Post Ids fixed start*/
 
-		/*filters urls for replace*/
-		$urls_replace = array();
-		foreach ( $replace as $key => $val ) {
-			if ( $key && $val && ! is_numeric( $key ) && ! is_numeric( $val ) ) {
-				$urls_replace[ $key ] = $val;
-			}
-		}
-		/*replace image/file urls*/
-		if ( $urls_replace ) {
-			uksort( $urls_replace, array( &$this, 'uksort_strlen' ) );
-			foreach ( $urls_replace as $from_url => $to_url ) {
-				$content = str_replace( $from_url, $to_url, $content );
-			}
-		}
+    /*
+     * since 1.2.3
+     *  return the difference in length between two strings
+     * */
+    public function strlen_diff( $a, $b ) {
+        return strlen( $b ) - strlen( $a );
+    }
 
-		/*gallery fixed*/
-		if ( preg_match_all( '#\[gallery[^\]]*\]#', $content, $matches ) ) {
-			foreach ( $matches[0] as $match_id => $string ) {
-				if ( preg_match( '#ids="([^"]+)"#', $string, $ids_matches ) ) {
-					$ids = explode( ',', $ids_matches[1] );
-					foreach ( $ids as $key => $val ) {
-						$new_id = $val ? $this->imported_post_id( $val ) : false;
-						if ( ! $new_id ) {
-							unset( $ids[ $key ] );
-						}
-						else {
-							$ids[ $key ] = $new_id;
-						}
-					}
-					$new_ids = implode( ',', $ids );
-					$content = str_replace( $ids_matches[0], 'ids="' . $new_ids . '"', $content );
-				}
-			}
-		}
 
-		/*contact form 7 id fixes.*/
-		if ( preg_match_all( '#\[contact-form-7[^\]]*\]#', $content, $matches ) ) {
-			foreach ( $matches[0] as $match_id => $string ) {
-				if ( preg_match( '#id="(\d+)"#', $string, $id_match ) ) {
-					$new_id = $this->imported_post_id( $id_match[1] );
-					if ( $new_id ) {
-						$content = str_replace( $id_match[0], 'id="' . $new_id . '"', $content );
-					}
-					else {
-						/*no imported ID found. remove this entry.*/
-						$content = str_replace( $matches[0], '(insert contact form here)', $content );
-					}
-				}
-			}
-		}
-		return $content;
-	}
+    /*
+    * since 1.2.3
+    * helper function to parse url, shortcode, post ids form provided content
+     * * currently uses on meta and post content
+     * */
+    public function parse_shortcode_meta_content( $content ){
+        /*we have to format the post content. rewriting images and gallery stuff*/
+        $replace = $this->imported_post_id();
+
+        /*filters urls for replace*/
+        $urls_replace = array();
+        foreach ( $replace as $key => $val ) {
+            if ( $key && $val && ! is_numeric( $key ) && ! is_numeric( $val ) ) {
+                $urls_replace[ $key ] = $val;
+            }
+        }
+        /*replace image/file urls*/
+        if ( $urls_replace ) {
+            uksort( $urls_replace, array( &$this, 'strlen_diff' ) );
+            foreach ( $urls_replace as $from_url => $to_url ) {
+                $content = str_replace( $from_url, $to_url, $content );
+            }
+        }
+
+        /*gallery fixed*/
+        if ( preg_match_all( '#\[gallery[^\]]*\]#', $content, $matches ) ) {
+            foreach ( $matches[0] as $match_id => $string ) {
+                if ( preg_match( '#ids="([^"]+)"#', $string, $ids_matches ) ) {
+                    $ids = explode( ',', $ids_matches[1] );
+                    foreach ( $ids as $key => $val ) {
+                        $new_id = $val ? $this->imported_post_id( $val ) : false;
+                        if ( ! $new_id ) {
+                            unset( $ids[ $key ] );
+                        }
+                        else {
+                            $ids[ $key ] = $new_id;
+                        }
+                    }
+                    $new_ids = implode( ',', $ids );
+                    $content = str_replace( $ids_matches[0], 'ids="' . $new_ids . '"', $content );
+                }
+            }
+        }
+
+        /*contact form 7 id fixes.*/
+        if ( preg_match_all( '#\[contact-form-7[^\]]*\]#', $content, $matches ) ) {
+            foreach ( $matches[0] as $match_id => $string ) {
+                if ( preg_match( '#id="(\d+)"#', $string, $id_match ) ) {
+                    $new_id = $this->imported_post_id( $id_match[1] );
+                    if ( $new_id ) {
+                        $content = str_replace( $id_match[0], 'id="' . $new_id . '"', $content );
+                    }
+                    else {
+                        /*no imported ID found. remove this entry.*/
+                        $content = str_replace( $matches[0], '(insert contact form here)', $content );
+                    }
+                }
+            }
+        }
+        return $content;
+    }
+	/*Shortcode/Meta/Post Ids fixed end*/
 
 	/*update parent page id for child page*/
 	private function processpost_orphans() {
