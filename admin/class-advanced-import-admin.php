@@ -1740,12 +1740,25 @@ class Advanced_Import_Admin {
 						foreach ( $terms_to_set as $tax => $ids ) {
 							wp_set_post_terms( $post_id, $ids, $tax );
 						}
+
+                        if ( (isset( $post_data['meta']['_elementor_data'] ) && !empty($post_data['meta']['_elementor_data'])) ||
+                            (isset($post_data['meta']['_elementor_css']) && !!empty($post_data['meta']['_elementor_css']))
+                        ) {
+                            advanced_import_elementor()->elementor_post( $post_id );
+                        }
+
+                        /*Gutentor*/
+                        $post = get_post( $post_id );
+                        $content = $post->post_content;
+                        if ( preg_match_all( '/data-gpid="(.*?)\" /', $content, $matches ) ) {
+                            foreach ( $matches[0] as $match_id => $string ) {
+                                $content = str_replace( $matches[0][$match_id], 'data-gpid="' . $post_id . '" ', $content );
+                            }
+                        }
+                        $post->post_content = $content;
+                        wp_update_post( $post );
 					}
-                    if ( (isset( $post_data['meta']['_elementor_data'] ) && !empty($post_data['meta']['_elementor_data'])) ||
-                        (isset($post_data['meta']['_elementor_css']) && !!empty($post_data['meta']['_elementor_css']))
-                    ) {
-                        advanced_import_elementor()->elementor_post( $post_id );
-                    }
+
 				}
 				break;
 		}
@@ -1821,6 +1834,40 @@ class Advanced_Import_Admin {
                         $content = str_replace( $matches[0], '(insert contact form here)', $content );
                     }
                 }
+            }
+        }
+
+        /*Gutentor*/
+        if ( preg_match_all( '/\"pTaxTerm"(.*?)\]/', $content, $matches ) ) {
+            foreach ( $matches[0] as $match_id => $string ) {
+                if ( preg_match_all( '/\"value":(.*?)\}/', $string, $matches1 ) ) {
+                    foreach ( $matches1[0] as $match_id1 => $string1 ) {
+                        $new_id = $this->imported_term_id( $matches1[1][$match_id1] );
+                        $content = str_replace( $string1, '"value":' . $new_id . '}', $content );
+                    }
+                }
+            }
+        }
+        if ( preg_match_all( '/\"e14TaxTerm"(.*?)\]/', $content, $matches ) ) {
+            foreach ( $matches[0] as $match_id => $string ) {
+                if ( preg_match_all( '/\"value":(.*?)\}/', $string, $matches1 ) ) {
+                    foreach ( $matches1[0] as $match_id1 => $string1 ) {
+                        $new_id = $this->imported_term_id( $matches1[1][$match_id1] );
+                        $content = str_replace( $string1, '"value":' . $new_id . '}', $content );
+                    }
+                }
+            }
+        }
+        if ( preg_match_all( '/data-gpid="(.*?)\" /', $content, $matches ) ) {
+            foreach ( $matches[0] as $match_id => $string ) {
+                $new_id = $this->imported_post_id( $matches[1][$match_id] );
+                $content = str_replace( $matches[0][$match_id], 'data-gpid="' . $new_id . '" ', $content );
+            }
+        }
+        if ( preg_match_all( '/\"p4PostId"(.*?)\,/', $content, $matches ) ) {
+            foreach ( $matches[0] as $match_id => $string ) {
+                $new_id = $this->imported_post_id( $matches[1][$match_id] );
+                $content = str_replace( $matches[0][$match_id], '"p4PostId":' . $new_id . ',', $content );
             }
         }
         return $content;
@@ -1983,7 +2030,9 @@ class Advanced_Import_Admin {
                 'woocommerce_myaccount_page_id',
                 'woocommerce_edit_address_page_id',
                 'woocommerce_view_order_page_id',
-                'woocommerce_terms_page_id'
+                'woocommerce_terms_page_id',
+                /*gutentor*/
+                'wp_block_id'
 	)
 		);
 
