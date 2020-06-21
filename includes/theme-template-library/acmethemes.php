@@ -75,7 +75,7 @@ if ( ! class_exists( 'Advanced_Import_Theme_Acmethemes' ) ) {
             /*finally fetch template library data from live*/
             $templates_list = array();
 
-            $url = 'https://www.demo.acmethemes.com/wp-json/acmethemes-demo-api/v1/fetch_templates/?theme-slug='.esc_attr(advanced_import_get_current_theme_slug());
+            $url = 'https://www.acmeit.org/wp-json/acmethemes-demo-api/v1/fetch_templates/?theme-slug='.esc_attr(advanced_import_get_current_theme_slug());
             $body_args = [
                 /*API version*/
                 'api_version' => wp_get_theme()['Version'],
