@@ -4,9 +4,9 @@ Contributors: addonspress, codersantosh, acmeit
 Donate link: https://addonspress.com/
 Tags: import, advanced import, demo import, theme import, widget import, customizer import
 Requires at least: 4.5
-Tested up to: 5.4
+Tested up to: 5.4.2
 Requires PHP: 5.6.20
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -223,8 +223,15 @@ Advanced Import is generally one-time use plugin, it is meant to be used for Dem
 
 == Changelog ==
 
+= 1.2.3 - 2020-06-22 =
+* Added : Shortcode support
+* Added : Meta post id support
+* Added : Gutentor import support
+* Added : Elementor import support
+* Added : Post type array order
+
 = 1.2.2 - 2020-04-06 =
-* Update : Contributors
+* Updated : Contributors
 * Fixed : Some Design Issue
 
 = 1.2.1 - 2020-03-16 =
