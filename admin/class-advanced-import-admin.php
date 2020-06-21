@@ -1006,6 +1006,28 @@ class Advanced_Import_Admin {
 				);
 			}
 		}
+		/*array adjustment
+		TODO : Remove it after adjustment on Advanced Import
+		*/
+        /*Put post 3nd last*/
+        $post = isset( $content['post'] ) ? $content['post'] : array();
+        if ( $post ) {
+            unset( $content['post'] );
+            $content['post'] =  $post;
+        }
+        /*Put page 2nd last*/
+        $page = isset( $content['page'] ) ? $content['page'] : array();
+        if ( $page ) {
+            unset( $content['page'] );
+            $content['page'] =  $page;
+
+        }
+        /*Put nav last*/
+        $nav = isset( $content['nav_menu_item'] ) ? $content['nav_menu_item'] : array();
+        if ( $nav ) {
+            unset( $content['nav_menu_item'] );
+            $content['nav_menu_item'] = $nav;
+        }
 		/*check if there is files*/
 		$widget_data = $this->get_widgets_json();
 		if( !empty( $widget_data ) ){
