@@ -229,6 +229,7 @@ Advanced Import is generally one-time use plugin, it is meant to be used for Dem
 * Added : Gutentor import support
 * Added : Elementor import support
 * Added : Post type array order
+* Added : Default Post and Post move to trash
 
 = 1.2.2 - 2020-04-06 =
 * Updated : Contributors

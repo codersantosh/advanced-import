@@ -1151,6 +1151,15 @@ class Advanced_Import_Admin {
             $this->current_template_type = sanitize_text_field ( $_POST['template_type'] );
         }
 
+        /*Move to Trash default page and post*/
+        $sample_page = get_page_by_title('Sample Page', OBJECT, 'page');
+        $hello_world_post = get_page_by_title('Hello world!', OBJECT, 'post');
+        if( is_object( $sample_page ) ) {
+            wp_trash_post( $sample_page->ID );
+        }
+        if( is_object( $hello_world_post ) ) {
+            wp_trash_post( $hello_world_post->ID );
+        }
 
 		$content_slug = isset( $_POST['content'] )? sanitize_title( $_POST['content'] ): '';
 
