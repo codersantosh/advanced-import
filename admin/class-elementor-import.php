@@ -24,18 +24,25 @@ if ( ! class_exists( 'Advanced_Import_Elementor' ) ) {
 		 */
 		public static function instance() {
 
-			// Store the instance locally to avoid private static replication
+			// Store the instance locally to avoid private static replication.
 			static $instance = null;
 
-			// Only run these methods if they haven't been ran previously
+			// Only run these methods if they haven't been ran previously.
 			if ( null === $instance ) {
 				$instance = new self();
 			}
 
-			// Always return the instance
+			// Always return the instance.
 			return $instance;
 		}
 
+		/**
+		 * Change post id related to elementor to new id
+		 *
+		 * @param array $item    current array of demo list.
+		 * @param string $key
+		 * @return void
+		 */
 		public function elementor_id_import( &$item, $key ) {
 			if ( $key == 'id' && ! empty( $item ) && is_numeric( $item ) ) {
 				// check if this has been imported before

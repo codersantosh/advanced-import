@@ -1,4 +1,14 @@
 <?php
+ /**
+ * Admin end hook
+ *
+ * @link       https://addonspress.com/
+ * @since      1.0.0
+ *
+ * @package    Advanced_Import
+ * @subpackage Advanced_Import/admin
+ */
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -105,7 +115,6 @@ class Advanced_Import_Admin {
 	 */
 	public $logs = array();
 
-
 	/**
 	 * Store errors
 	 *
@@ -115,9 +124,8 @@ class Advanced_Import_Admin {
 	 */
 	public $errors = array();
 
-
 	/**
-	 * current added Menu hook_suffix
+	 * Current added Menu hook_suffix
 	 *
 	 * @since    1.0.0
 	 * @access   public
@@ -159,7 +167,7 @@ class Advanced_Import_Admin {
 	 */
 	public static function instance() {
 
-		// Store the instance locally to avoid private static replication
+		// Store the instance locally to avoid private static replication.
 		static $instance = null;
 
 		// Only run these methods if they haven't been ran previously
@@ -181,7 +189,7 @@ class Advanced_Import_Admin {
 	 * Check if template is available to import
 	 *
 	 * @since    1.0.8
-	 * @param      array $item    current array of demo list
+	 * @param      array $item    current array of demo list.
 	 * @return boolean
 	 */
 	public function is_template_available( $item ) {
@@ -2104,7 +2112,7 @@ class Advanced_Import_Admin {
 
 						$new_id = $this->imported_post_id( $replace_old_value );
 						if ( ! $new_id ) {
-							/**/*/ * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * /
+							/**/*/ * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * /
 						} else {
 							$option_value[ $key ] = $new_id;
 						}
@@ -2124,7 +2132,7 @@ class Advanced_Import_Admin {
 
 				$new_id = $this->imported_post_id( $option_value );
 				if ( ! $new_id ) {
-					/**/*/ * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * /
+					/**/*/ * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * /
 				} else {
 					$option_value = $new_id;
 				}
