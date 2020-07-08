@@ -98,7 +98,7 @@ class Advanced_Import {
 
 		// Only run these methods if they haven't been ran previously
 		if ( null === $instance ) {
-			$instance = new Advanced_Import;
+			$instance = new Advanced_Import();
 
 			$instance->setup_globals();
 			$instance->load_dependencies();
@@ -128,18 +128,18 @@ class Advanced_Import {
 	 */
 	private function setup_globals() {
 
-		$this->version = defined('ADVANCED_IMPORT_VERSION')?ADVANCED_IMPORT_VERSION:'1.0.0';
+		$this->version     = defined( 'ADVANCED_IMPORT_VERSION' ) ? ADVANCED_IMPORT_VERSION : '1.0.0';
 		$this->plugin_name = ADVANCED_IMPORT_PLUGIN_NAME;
 
-		//The array of actions and filters registered with this plugins.
+		// The array of actions and filters registered with this plugins.
 		$this->actions = array();
 		$this->filters = array();
 
 		// Misc
-		$this->domain         = 'advanced-import';      // Unique identifier for retrieving translated strings
-		$this->errors         = new WP_Error(); // errors
+		$this->domain = 'advanced-import';      // Unique identifier for retrieving translated strings
+		$this->errors = new WP_Error(); // errors
 	}
-	
+
 	/**
 	 * Load the required dependencies for this plugin.
 	 *
@@ -188,13 +188,12 @@ class Advanced_Import {
 		require_once ADVANCED_IMPORT_PATH . 'admin/class-reset.php';
 
 		/*Theme Specific Setting*/
-        require_once ADVANCED_IMPORT_PATH . 'includes/class-theme-template-library-base.php';
+		require_once ADVANCED_IMPORT_PATH . 'includes/class-theme-template-library-base.php';
 
-        require_once ADVANCED_IMPORT_PATH . 'includes/theme-template-library/cosmoswp.php'; /*cosmoswp*/
-        require_once ADVANCED_IMPORT_PATH . 'includes/theme-template-library/acmethemes.php'; /*acmethemes*/
+		require_once ADVANCED_IMPORT_PATH . 'includes/theme-template-library/cosmoswp.php'; /*cosmoswp*/
+		require_once ADVANCED_IMPORT_PATH . 'includes/theme-template-library/acmethemes.php'; /*acmethemes*/
 
-
-        $this->loader = new Advanced_Import_Loader();
+		$this->loader = new Advanced_Import_Loader();
 
 	}
 
@@ -246,9 +245,9 @@ class Advanced_Import {
 		$this->loader->add_action( 'wp_ajax_complete_screen', $this->admin, 'complete_screen' );
 
 		/*Reset Process*/
-		$this->loader->add_action( 'wp_loaded', advanced_import_reset_wordpress(), 'hide_reset_notice',-1 );
+		$this->loader->add_action( 'wp_loaded', advanced_import_reset_wordpress(), 'hide_reset_notice', -1 );
 		$this->loader->add_action( 'admin_init', advanced_import_reset_wordpress(), 'reset_wizard_actions', -1 );
-		$this->loader->add_action( 'admin_notices', advanced_import_reset_wordpress(), 'reset_wizard_notice' ,-1);
+		$this->loader->add_action( 'admin_notices', advanced_import_reset_wordpress(), 'reset_wizard_notice', -1 );
 
 	}
 

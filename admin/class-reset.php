@@ -13,6 +13,7 @@
 /**
  * The admin-specific functionality of the plugin.
  * Reset WordPress
+ *
  * @package    Advanced_Import
  * @subpackage Advanced_Import/admin
  * @author     Addons Press <addonspress.com>
@@ -24,7 +25,7 @@ class Advanced_Import_Reset_WordPress {
 	 *
 	 * @since    1.0.0
 	 */
-	public function __construct( ) {}
+	public function __construct() {}
 
 	/**
 	 * Main Advanced_Import_Reset_WordPress Instance
@@ -40,7 +41,7 @@ class Advanced_Import_Reset_WordPress {
 
 		// Only run these methods if they haven't been ran previously
 		if ( null === $instance ) {
-			$instance = new Advanced_Import_Reset_WordPress;
+			$instance = new Advanced_Import_Reset_WordPress();
 
 		}
 
@@ -53,8 +54,8 @@ class Advanced_Import_Reset_WordPress {
 	 */
 	public function hide_reset_notice() {
 		if ( isset( $_GET['advanced-import-hide-notice'] ) && isset( $_GET['_advanced_import_notice_nonce'] ) ) {
-		    /*Security*/
-		    if ( ! wp_verify_nonce( $_GET['_advanced_import_notice_nonce'], 'advanced_import_hide_notice_nonce' ) ) {
+			/*Security*/
+			if ( ! wp_verify_nonce( $_GET['_advanced_import_notice_nonce'], 'advanced_import_hide_notice_nonce' ) ) {
 				wp_die( __( 'Action failed. Please refresh the page and retry.', 'advanced-import' ) );
 			}
 
@@ -76,21 +77,21 @@ class Advanced_Import_Reset_WordPress {
 	public function reset_wizard_actions() {
 		global $wpdb, $current_user;
 
-		if ( ! empty( $_GET['ai_reset_wordpress'] ) && !empty($_GET['ai_reset_wordpress_nonce'] )) {
-		    /*Security*/
-            if ( ! wp_verify_nonce( wp_unslash( $_GET['ai_reset_wordpress_nonce'] ), 'ai_reset_wordpress' ) ) { // WPCS: input var ok, sanitization ok.
-                wp_die( esc_html__( 'Action failed. Please refresh the page and retry.', 'advanced-import' ) );
-            }
-            if ( ! current_user_can( 'manage_options' ) ) {
-                wp_die( esc_html__( 'No permission to reset WordPress', 'advanced-import' ) );
-            }
+		if ( ! empty( $_GET['ai_reset_wordpress'] ) && ! empty( $_GET['ai_reset_wordpress_nonce'] ) ) {
+			/*Security*/
+			if ( ! wp_verify_nonce( wp_unslash( $_GET['ai_reset_wordpress_nonce'] ), 'ai_reset_wordpress' ) ) { // WPCS: input var ok, sanitization ok.
+				wp_die( esc_html__( 'Action failed. Please refresh the page and retry.', 'advanced-import' ) );
+			}
+			if ( ! current_user_can( 'manage_options' ) ) {
+				wp_die( esc_html__( 'No permission to reset WordPress', 'advanced-import' ) );
+			}
 
 			require_once ABSPATH . '/wp-admin/includes/upgrade.php';
 
-			$template     = get_option( 'template' );
-			$blogname     = get_option( 'blogname' );
-			$admin_email  = get_option( 'admin_email' );
-			$blog_public  = get_option( 'blog_public' );
+			$template    = get_option( 'template' );
+			$blogname    = get_option( 'blogname' );
+			$admin_email = get_option( 'admin_email' );
+			$blog_public = get_option( 'blog_public' );
 
 			$current_url = advanced_import_current_url();
 
@@ -136,8 +137,8 @@ class Advanced_Import_Reset_WordPress {
 			// Activate required plugins.
 			$required_plugins = (array) apply_filters( 'advanced_import_' . $template . '_required_plugins', array() );
 			if ( is_array( $required_plugins ) ) {
-				if ( ! in_array( plugin_basename( ADVANCED_IMPORT_PATH.'/advanced-import.php'), $required_plugins ) ) {
-					$required_plugins = array_merge( $required_plugins, array( ADVANCED_IMPORT_PATH.'/advanced-import.php') );
+				if ( ! in_array( plugin_basename( ADVANCED_IMPORT_PATH . '/advanced-import.php' ), $required_plugins ) ) {
+					$required_plugins = array_merge( $required_plugins, array( ADVANCED_IMPORT_PATH . '/advanced-import.php' ) );
 				}
 				activate_plugins( $required_plugins, '', is_network_admin(), true );
 			}
@@ -147,7 +148,7 @@ class Advanced_Import_Reset_WordPress {
 			wp_set_auth_cookie( $result['user_id'] );
 
 			// Redirect to demo importer page to display reset success notice.
-			wp_safe_redirect($current_url.'&reset=true&from=ai-reset-wp');
+			wp_safe_redirect( $current_url . '&reset=true&from=ai-reset-wp' );
 			exit();
 		}
 	}
@@ -158,15 +159,15 @@ class Advanced_Import_Reset_WordPress {
 	public function reset_wizard_notice() {
 
 		$screen = get_current_screen();
-		if (!in_array( $screen->base, advanced_import_admin()->hook_suffix )){
+		if ( ! in_array( $screen->base, advanced_import_admin()->hook_suffix ) ) {
 			return;
 		}
 		$current_url = advanced_import_current_url();
-        $reset_url = wp_nonce_url(
-            add_query_arg( 'ai_reset_wordpress', 'true', $current_url ),
-            'ai_reset_wordpress',
-            'ai_reset_wordpress_nonce'
-        );
+		$reset_url   = wp_nonce_url(
+			add_query_arg( 'ai_reset_wordpress', 'true', $current_url ),
+			'ai_reset_wordpress',
+			'ai_reset_wordpress_nonce'
+		);
 
 		$demo_notice_dismiss = get_option( 'advanced_import_reset_notice' );
 

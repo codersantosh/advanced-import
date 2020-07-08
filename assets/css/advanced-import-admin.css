@@ -251,7 +251,7 @@
 }
 @media (min-width: 1600px) {
   .ai-item {
-    max-width: calc(100% / 4 - 40px);
+	max-width: calc(100% / 4 - 40px);
   }
 }
 .ai-item:hover .ai-item-preview:after {
@@ -358,10 +358,10 @@
 /* Keyframe for spin animation */
 @keyframes dashicons-spin {
   0% {
-    transform: translate3d(-50%, -50%, 0) rotate(0deg);
+	transform: translate3d(-50%, -50%, 0) rotate(0deg);
   }
   100% {
-    transform: translate3d(-50%, -50%, 0) rotate(360deg);
+	transform: translate3d(-50%, -50%, 0) rotate(360deg);
   }
 }
 /* Swal Css override */
