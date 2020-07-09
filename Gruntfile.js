@@ -49,7 +49,7 @@ module.exports = function(grunt){
 			watch: {
 				css: {
 					files: ['assets/scss/**/*.scss'],
-					tasks: ['sass','postcss']
+					tasks: ['sass', 'postcss','cssmin']
 				}
 			},
 
