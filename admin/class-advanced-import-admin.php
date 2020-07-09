@@ -1,4 +1,4 @@
-<?php// phpcs:ignore WordPress.Files.FileName
+<?php // phpcs:ignore WordPress.Files.FileName
 /**
  * Advanced Import Admin class
  *
@@ -9,7 +9,7 @@
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
-	return;
+    exit;
 }
 
 /**
@@ -229,7 +229,7 @@ class Advanced_Import_Admin {
 			</a>
 			<?php
 		}
-		
+
 		/*removes the buffer (without printing it), and returns its content.*/
 		$render_button = ob_get_clean();
 
@@ -746,7 +746,7 @@ class Advanced_Import_Admin {
 					}
 					?>
 					<div aria-label="<?php echo esc_attr( $demo_list['title'] ); ?>"
-						 class="ai-item 
+						 class="ai-item
 						 <?php
 							echo isset( $demo_list['categories'] ) ? esc_attr( implode( ' ', $demo_list['categories'] ) ) : '';
 							echo isset( $demo_list['type'] ) ? ' ' . esc_attr( $demo_list['type'] ) : '';
@@ -798,7 +798,7 @@ class Advanced_Import_Admin {
 								?>
 
 							</div>
-							
+
 						</div>
 					</div>
 					<?php
@@ -2027,8 +2027,6 @@ class Advanced_Import_Admin {
 
 	/*
 	Replace necessary ID by Local imported ID
-	'Posts IDS : page_id','post_id','image_id','selectpage','page_on_front','page_for_posts'
-	'Terms IDS : 'cat_id','nav_menu'
 	*/
 	private function replace_old_id_to_new( $option_value, $index_key = false ) {
 
@@ -2267,7 +2265,7 @@ class Advanced_Import_Admin {
 	}
 
 	/*
-	 callback function to completed
+	    Callback function to completed
 	 * Show Completed Message
 	 * */
 	public function complete_screen() {
