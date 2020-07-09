@@ -332,7 +332,7 @@ class Advanced_Import_Admin {
 	 * @access public
 	 * @since    1.0.0
 	 * @param  array $mimes    existing mime types.
-	 * @return void
+	 * @return array
 	 */
 	public function mime_types( $mimes ) {
 		$add_mimes = array(
@@ -398,7 +398,7 @@ class Advanced_Import_Admin {
 	public function get_header() {
 		global $pagenow;
 
-		$welcome_msg  = "<div class='ai-header'>";
+		$welcome_msg = "<div class='ai-header'>";
 		/* translators: 1: current theme */
 		$welcome_msg .= '<h1>' . sprintf( esc_html__( 'Welcome to the Advanced Import for %s.', 'advanced-import' ), wp_get_theme() ) . '</h1>';
 		if ( $pagenow != 'tools.php' ) {
@@ -2274,7 +2274,7 @@ class Advanced_Import_Admin {
 	}
 
 	/*
-	    Callback function to completed
+		Callback function to completed
 	 * Show Completed Message
 	 * */
 	public function complete_screen() {
