@@ -9,7 +9,7 @@
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
-    exit;
+	exit;
 }
 
 /**
@@ -160,7 +160,7 @@ class Advanced_Import_Admin {
 		// Store the instance locally to avoid private static replication.
 		static $instance = null;
 
-		// Only run these methods if they haven't been ran previously
+		// Only run these methods if they haven't been ran previously.
 		if ( null === $instance ) {
 			$instance              = new Advanced_Import_Admin();
 			$instance->plugin_name = ADVANCED_IMPORT_PLUGIN_NAME;
@@ -171,7 +171,7 @@ class Advanced_Import_Admin {
 
 		}
 
-		// Always return the instance
+		// Always return the instance.
 		return $instance;
 	}
 
@@ -188,13 +188,9 @@ class Advanced_Import_Admin {
 		/*if pro active everything is available*/
 		if ( $this->is_pro_active ) {
 			$is_available = true;
-		}
-		/*if is_pro not set the $item is available*/
-		elseif ( ! isset( $item['is_pro'] ) ) {
+		} elseif ( ! isset( $item['is_pro'] ) ) {/*if is_pro not set the $item is available*/
 			$is_available = true;/*template available since */
-		}
-		/*if is_pro not set but it is false, it will be free and avialable*/
-		elseif ( isset( $item['is_pro'] ) && ! $item['is_pro'] ) {
+		} elseif ( isset( $item['is_pro'] ) && ! $item['is_pro'] ) {/*if is_pro not set but it is false, it will be free and avialable*/
 			$is_available = true;
 		}
 
@@ -205,7 +201,7 @@ class Advanced_Import_Admin {
 	 * Return Template Button
 	 *
 	 * @since    1.0.8
-	 * @param  array $item    current array of demo list
+	 * @param  array $item    current array of demo list.
 	 * @return string
 	 */
 	public function template_button( $item ) {
@@ -213,7 +209,7 @@ class Advanced_Import_Admin {
 		ob_start();
 
 		if ( $this->is_template_available( $item ) ) {
-			$plugins = isset( $item['plugins'] ) && is_array( $item['plugins'] ) ? ' data-plugins="' . esc_attr( json_encode( $item['plugins'] ) ) . '"' : '';
+			$plugins = isset( $item['plugins'] ) && is_array( $item['plugins'] ) ? ' data-plugins="' . esc_attr( wp_json_encode( $item['plugins'] ) ) . '"' : '';
 			?>
 			<a class="button ai-demo-import ai-item-import is-button is-default is-primary is-large button-primary" href="#" aria-label="<?php esc_attr_e( 'Import', 'advanced-import' ); ?>" <?php echo $plugins; ?>>
 				<span class="dashicons dashicons-download"></span><?php esc_html_e( 'Import', 'advanced-import' ); ?>
@@ -241,7 +237,9 @@ class Advanced_Import_Admin {
 	/**
 	 * Register the stylesheets for the admin area.
 	 *
-	 * @since    1.0.0
+	 * @since    1.0.8
+	 * @param  string $hook_suffix    current hook.
+	 * @return void
 	 */
 	public function enqueue_styles( $hook_suffix ) {
 		if ( ! is_array( $this->hook_suffix ) || ! in_array( $hook_suffix, $this->hook_suffix ) ) {
@@ -254,14 +252,16 @@ class Advanced_Import_Admin {
 	/**
 	 * Register the JavaScript for the admin area.
 	 *
-	 * @since    1.0.0
+	 * @since    1.0.8
+	 * @param  string $hook_suffix    current hook.
+	 * @return void
 	 */
 	public function enqueue_scripts( $hook_suffix ) {
 		if ( ! is_array( $this->hook_suffix ) || ! in_array( $hook_suffix, $this->hook_suffix ) ) {
 			return;
 		}
 
-		// Isotope Js
+		// Isotope Js.
 		wp_enqueue_script(
 			'isotope', // Handle.
 			ADVANCED_IMPORT_URL . '/assets/library/isotope/isotope.pkgd' . ADVANCED_IMPORT_SCRIPT_PREFIX . '.js',
@@ -270,7 +270,7 @@ class Advanced_Import_Admin {
 			true // Enqueue the script in the footer.
 		);
 
-		// Isotope Js
+		// sweetalert2 Js.
 		wp_enqueue_script(
 			'sweetalert2', // Handle.
 			ADVANCED_IMPORT_URL . '/assets/library/sweetalert2/sweetalert2.all' . ADVANCED_IMPORT_SCRIPT_PREFIX . '.js',
@@ -293,6 +293,7 @@ class Advanced_Import_Admin {
 					'confirmImport' => array(
 						'title'             => esc_html__( 'Advanced Import! Just a step away', 'advanced-import' ),
 						'html'              => sprintf(
+							/* translators: 1: message 1, 2: message 2., 3: message 3., 4: message 4. */
 							__( 'Importing demo data is the easiest way to setup your theme. It will allow you to quickly edit everything instead of creating content from scratch. Also, read following points before importing the demo: %1$s %2$s %3$s %4$s', 'advanced-import' ),
 							'<ol><li class="warning">' . __( 'It is highly recommended to import demo on fresh WordPress installation to exactly replicate the theme demo. If no important data on your site, you can reset it from Reset Wizard at the top', 'advanced-import' ) . '</li>',
 							'<li>' . __( 'No existing posts, pages, categories, images, custom post types or any other data will be deleted or modified.', 'advanced-import' ) . '</li>',
@@ -326,7 +327,12 @@ class Advanced_Import_Admin {
 	}
 
 	/**
-	 * @return array
+	 * Adding new mime types.
+	 *
+	 * @access public
+	 * @since    1.0.0
+	 * @param  array $mimes    existing mime types.
+	 * @return void
 	 */
 	public function mime_types( $mimes ) {
 		$add_mimes = array(
@@ -384,7 +390,7 @@ class Advanced_Import_Admin {
 	}
 
 	/**
-	 * get header of setup
+	 * Get header of setup
 	 *
 	 * @access public
 	 * @return void
@@ -393,8 +399,10 @@ class Advanced_Import_Admin {
 		global $pagenow;
 
 		$welcome_msg  = "<div class='ai-header'>";
+		/* translators: 1: current theme */
 		$welcome_msg .= '<h1>' . sprintf( esc_html__( 'Welcome to the Advanced Import for %s.', 'advanced-import' ), wp_get_theme() ) . '</h1>';
 		if ( $pagenow != 'tools.php' ) {
+			/* translators: 1: current theme */
 			$welcome_msg .= ' <p>' . sprintf( esc_html__( 'Thank you for choosing the %s theme. This quick demo import setup will help you configure your new website like theme demo. It will install the required WordPress plugins, default content and tell you a little about Help &amp; Support options. It should only take less than 5 minutes.', 'advanced-import' ), wp_get_theme() ) . '</p>';
 		}
 		$welcome_msg .= '</div>';
@@ -413,7 +421,7 @@ class Advanced_Import_Admin {
 	 *
 	 * @return void
 	 */
-	function upload_zip() {
+	public function upload_zip() {
 		if ( isset( $_FILES['ai-upload-zip-archive']['name'] ) && ! empty( $_FILES['ai-upload-zip-archive']['name'] ) ) {
 			/*check for security*/
 			if ( ! current_user_can( 'upload_files' ) ) {
@@ -484,7 +492,7 @@ class Advanced_Import_Admin {
 	 *
 	 * @return mixed
 	 */
-	function demo_download_and_unzip() {
+	public function demo_download_and_unzip() {
 
 		/*check for security*/
 		if ( ! current_user_can( 'upload_files' ) ) {
@@ -731,7 +739,7 @@ class Advanced_Import_Admin {
 
 					$template_url = isset( $demo_list['template_url'] ) ? $demo_list['template_url'] : '';
 					if ( is_array( $template_url ) ) {
-						$data_template      = 'data-template_url="' . esc_attr( json_encode( $template_url ) ) . '"';
+						$data_template      = 'data-template_url="' . esc_attr( wp_json_encode( $template_url ) ) . '"';
 						$data_template_type = 'data-template_type="array"';
 					} elseif ( $template_url ) {
 						$data_template = 'data-template_url="' . esc_attr( $template_url ) . '"';
@@ -741,7 +749,7 @@ class Advanced_Import_Admin {
 							$data_template_type = 'data-template_type="url"';
 						}
 					} else {
-						$data_template      = 'data-template_url="' . esc_attr( json_encode( $template_url ) ) . '"';
+						$data_template      = 'data-template_url="' . esc_attr( wp_json_encode( $template_url ) ) . '"';
 						$data_template_type = 'data-template_type="array"';
 					}
 					?>
@@ -808,6 +816,7 @@ class Advanced_Import_Admin {
 		</div>
 		<?php
 	}
+
 	/**
 	 * List Demo Form
 	 *
@@ -885,7 +894,7 @@ class Advanced_Import_Admin {
 
 		check_admin_referer( 'advanced-import' );
 
-		/*delete_transient(); for safety*/
+		/*for safety.*/
 		delete_transient( 'content.json' );
 		delete_transient( 'widgets.json' );
 		delete_transient( 'options.json' );
@@ -922,7 +931,7 @@ class Advanced_Import_Admin {
 	 * 3rd steps helper functions
 	 * Get json from json file
 	 *
-	 * @param string $file
+	 * @param string $file file url
 	 * @return mixed
 	 */
 	public function get_json_data_from_file( $file ) {
@@ -1123,7 +1132,7 @@ class Advanced_Import_Admin {
 	}
 
 	/*
-	import ajax content
+	* import ajax content
 	* return JSON
 	*/
 	public function import_content() {
@@ -2079,7 +2088,7 @@ class Advanced_Import_Admin {
 				} elseif ( $this->isJson( $replace_old_value ) && is_string( $replace_old_value ) && ! is_null( $replace_old_value ) ) {
 					$value_array = json_decode( $replace_old_value, true );
 					if ( is_array( $value_array ) ) {
-						$option_value[ $key ] = json_encode( $this->replace_old_id_to_new( $value_array ) );
+						$option_value[ $key ] = wp_json_encode( $this->replace_old_id_to_new( $value_array ) );
 					} else {
 						if ( in_array( $key, $replace_post_ids ) && $key !== 0 ) {
 							$new_id = $this->imported_post_id( $replace_old_value );
