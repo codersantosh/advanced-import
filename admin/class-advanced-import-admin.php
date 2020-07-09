@@ -2231,15 +2231,19 @@ class Advanced_Import_Admin {
 						$option = str_replace( $matches[1] . $matches[2] . '_', $matches[1] . $new_page_id . '_', $option );
 					}
 				}
-				if ( $value && ! empty( $value['custom_logo'] ) ) {
+				else if ( $value && ! empty( $value['custom_logo'] ) ) {
 					$new_logo_id = $this->imported_post_id( $value['custom_logo'] );
 					if ( $new_logo_id ) {
 						$value['custom_logo'] = $new_logo_id;
 					}
 				}
 				/** For Gutentor */
-				if ( strpos( $option, 'gutentor-cat' ) !== false ) {
-					echo 'true';
+				else if ( strpos( $option, 'gutentor-cat' ) !== false ) {
+                    $cat_id =  substr($option, strrpos($option, '-') + 1);
+                    if( 'child' !== $cat_id ){
+                        $new_cat_id = $this->imported_term_id( $cat_id );
+                        $option     = str_replace($cat_id,$new_cat_id,$option);
+                    }
 				}
 				update_option( $option, $value );
 			}
