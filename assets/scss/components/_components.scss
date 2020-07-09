@@ -8,7 +8,20 @@
 		}
 	}
 	&-header{
-		margin-bottom: 40px;
+		margin-bottom: 30px;
+		padding: 20px;
+		background: $white-color;
+		border-left-color: #46b450;
+		border-width: 0 0 0 4px;
+		border-style: solid;
+		box-shadow: 0 1px 1px rgba(0,0,0,.04);
+		h1{
+			margin-top: 0;
+		}
+		p{
+			margin-bottom: 0;
+		}
+
 	}
 
 	&-filter-header{
@@ -20,6 +33,7 @@
 		background:#fff;
 		padding: 10px 20px;
 		margin-bottom: 20px;
+		margin-top: 20px;
 		box-shadow: 0 1px 1px rgba(0,0,0,.04);
 		border: 1px solid #e5e5e5;
 		ul{
