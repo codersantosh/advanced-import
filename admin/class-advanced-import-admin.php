@@ -1,26 +1,16 @@
-<?php
- /**
- * Admin end hook
+<?php// phpcs:ignore WordPress.Files.FileName
+/**
+ * Advanced Import Admin class
  *
- * @link       https://addonspress.com/
- * @since      1.0.0
+ * Collection of admin hooks
  *
- * @package    Advanced_Import
- * @subpackage Advanced_Import/admin
+ * @package Advanced_Import
+ * @since 1.0.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
-	exit;
+	return;
 }
-/**
- * The admin-specific functionality of the plugin.
- *
- * @link       https://addonspress.com/
- * @since      1.0.0
- *
- * @package    Advanced_Import
- * @subpackage Advanced_Import/admin
- */
 
 /**
  * The admin-specific functionality of the plugin.
@@ -239,6 +229,7 @@ class Advanced_Import_Admin {
 			</a>
 			<?php
 		}
+		
 		/*removes the buffer (without printing it), and returns its content.*/
 		$render_button = ob_get_clean();
 
