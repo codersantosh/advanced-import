@@ -218,9 +218,9 @@ class Advanced_Import_Admin {
 		} else {
 			?>
 			<a class="button is-button is-default is-primary is-large button-primary"
-			   href="<?php echo esc_url( isset( $item['pro_url'] ) ? $item['pro_url'] : '#' ); ?>"
-			   target="_blank"
-			   aria-label="<?php esc_attr_e( 'View Pro', 'advanced-import' ); ?>">
+			href="<?php echo esc_url( isset( $item['pro_url'] ) ? $item['pro_url'] : '#' ); ?>"
+			target="_blank"
+			aria-label="<?php esc_attr_e( 'View Pro', 'advanced-import' ); ?>">
 				<span class="dashicons dashicons-awards"></span><?php esc_html_e( 'View Pro', 'advanced-import' ); ?>
 			</a>
 			<?php
@@ -754,14 +754,14 @@ class Advanced_Import_Admin {
 					}
 					?>
 					<div aria-label="<?php echo esc_attr( $demo_list['title'] ); ?>"
-						 class="ai-item
-						 <?php
-							echo isset( $demo_list['categories'] ) ? esc_attr( implode( ' ', $demo_list['categories'] ) ) : '';
-							echo isset( $demo_list['type'] ) ? ' ' . esc_attr( $demo_list['type'] ) : '';
-							echo $this->is_template_available( $demo_list ) ? '' : ' ai-pro-item'
-							?>
-						 "
-						<?php echo $this->is_template_available( $demo_list ) ? $data_template . ' ' . $data_template_type : ''; ?>
+					class="ai-item
+					<?php
+						echo isset( $demo_list['categories'] ) ? esc_attr( implode( ' ', $demo_list['categories'] ) ) : '';
+						echo isset( $demo_list['type'] ) ? ' ' . esc_attr( $demo_list['type'] ) : '';
+						echo $this->is_template_available( $demo_list ) ? '' : ' ai-pro-item'
+					?>
+					"
+					<?php echo $this->is_template_available( $demo_list ) ? $data_template . ' ' . $data_template_type : ''; ?>
 					>
 						<?php
 						wp_nonce_field( 'advanced-import' );
@@ -771,7 +771,7 @@ class Advanced_Import_Admin {
 								<img src="<?php echo esc_url( $demo_list['screenshot_url'] ); ?>">
 
 							</div>
-							 <h4 class="ai-author-info"><?php esc_html_e( 'Author: ', 'advanced-import' ); ?><?php echo esc_html( isset( $demo_list['author'] ) ? $demo_list['author'] : wp_get_theme()->get( 'Author' ) ); ?></h4>
+							<h4 class="ai-author-info"><?php esc_html_e( 'Author: ', 'advanced-import' ); ?><?php echo esc_html( isset( $demo_list['author'] ) ? $demo_list['author'] : wp_get_theme()->get( 'Author' ) ); ?></h4>
 							<div class="ai-details"><?php esc_html_e( 'Details', 'advanced-import' ); ?></div>
 							<?php
 							if ( isset( $demo_list['is_pro'] ) && $demo_list['is_pro'] ) {
@@ -931,7 +931,7 @@ class Advanced_Import_Admin {
 	 * 3rd steps helper functions
 	 * Get json from json file
 	 *
-	 * @param string $file file url
+	 * @param string $file file url.
 	 * @return mixed
 	 */
 	public function get_json_data_from_file( $file ) {
@@ -1304,7 +1304,7 @@ class Advanced_Import_Admin {
 	/*
 	set and get transient imported_term_ids
 	return mix*/
-	private function imported_term_id( $original_term_id, $new_term_id = false ) {
+	public function imported_term_id( $original_term_id, $new_term_id = false ) {
 		$terms = get_transient( 'imported_term_ids' );
 		if ( ! is_array( $terms ) ) {
 			$terms = array();
@@ -2236,6 +2236,10 @@ class Advanced_Import_Admin {
 					if ( $new_logo_id ) {
 						$value['custom_logo'] = $new_logo_id;
 					}
+				}
+				/** For Gutentor */
+				if ( strpos( $option, 'gutentor-cat' ) !== false ) {
+					echo 'true';
 				}
 				update_option( $option, $value );
 			}
