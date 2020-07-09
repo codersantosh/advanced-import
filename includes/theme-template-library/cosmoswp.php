@@ -8,7 +8,8 @@ if ( ! class_exists( 'Advanced_Import_Theme_CosmosWP' ) ) {
 	/**
 	 * Functions related to About Block
 	 *
-	 * @package CosmosWP
+	 * @package Advanced Import
+	 * @subpackage Advanced_Import_Theme_CosmosWP
 	 * @since 1.0.5
 	 */
 
@@ -78,7 +79,7 @@ if ( ! class_exists( 'Advanced_Import_Theme_CosmosWP' ) ) {
 			}
 
 			/*
-			for cosmoswp only
+			For cosmoswp only.
 			check if cosmoswp template library function exist*/
 			if ( function_exists( 'run_cosmoswp_template_library' ) ) {
 				return $current_demo_list;

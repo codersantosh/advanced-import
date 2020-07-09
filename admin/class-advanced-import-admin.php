@@ -2103,7 +2103,7 @@ class Advanced_Import_Admin {
 
 						$new_id = $this->imported_post_id( $replace_old_value );
 						if ( ! $new_id ) {
-							/**/*/ * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * /
+							/**/
 						} else {
 							$option_value[ $key ] = $new_id;
 						}
@@ -2123,7 +2123,7 @@ class Advanced_Import_Admin {
 
 				$new_id = $this->imported_post_id( $option_value );
 				if ( ! $new_id ) {
-					/**/*/ * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * / * /
+					/**/
 				} else {
 					$option_value = $new_id;
 				}
@@ -2139,7 +2139,7 @@ class Advanced_Import_Admin {
 	}
 
 	/*
-	 callback function to importing widgets data
+	 * Callback function to importing widgets data
 	 * all widgets data is imported from here
 	 * return mix
 	 * */

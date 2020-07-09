@@ -8,7 +8,8 @@ if ( ! class_exists( 'Advanced_Import_Theme_Acmethemes' ) ) {
 	/**
 	 * Functions related to About Block
 	 *
-	 * @package Acmethemes
+	 * @package Advanced Import
+     * @subpackage Advanced_Import_Theme_Acmethemes
 	 * @since 1.0.5
 	 */
 

@@ -9,8 +9,8 @@ if ( ! class_exists( 'Advanced_Import_Theme_Template_Library_Base' ) ) {
 	/**
 	 * Base Class For CosmosWP for common functions
 	 *
-	 * @package CosmosWP
-	 * @subpackage CosmosWP Template Library
+	 * @package Advanced Import
+	 * @subpackage  Advanced Import Template Library
 	 * @since 1.0.0
 	 */
 	class Advanced_Import_Theme_Template_Library_Base {
