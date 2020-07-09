@@ -2027,8 +2027,6 @@ class Advanced_Import_Admin {
 
 	/*
 	Replace necessary ID by Local imported ID
-	'Posts IDS : page_id','post_id','image_id','selectpage','page_on_front','page_for_posts'
-	'Terms IDS : 'cat_id','nav_menu'
 	*/
 	private function replace_old_id_to_new( $option_value, $index_key = false ) {
 
@@ -2267,7 +2265,7 @@ class Advanced_Import_Admin {
 	}
 
 	/*
-	 callback function to completed
+	    Callback function to completed
 	 * Show Completed Message
 	 * */
 	public function complete_screen() {
