@@ -2072,6 +2072,7 @@ class Advanced_Import_Admin {
 			array(
 				'cat_id',
 				'nav_menu',
+				'online-shop-feature-product-cat',
 				'online_shop_featured_cats',
 				'online_shop_wc_product_cat',
 				'online_shop_wc_product_tag',
