@@ -6,7 +6,7 @@ Tags: import, advanced import, demo import, theme import, widget import, customi
 Requires at least: 4.5
 Tested up to: 5.4.2
 Requires PHP: 5.6.20
-Stable tag: 1.2.4
+Stable tag: 1.2.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -222,6 +222,11 @@ Advanced Import is generally one-time use plugin, it is meant to be used for Dem
 6. The frontend of Opus Blog after Import
 
 == Changelog ==
+
+= 1.2.5 - 2020-07-16 =
+* Updated : Some phpcs
+* Updated : Some minor design
+* Updated : Minor changes
 
 = 1.2.4 - 2020-06-22 =
 * Updated : API Url
