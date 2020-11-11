@@ -4,9 +4,9 @@ Contributors: addonspress, codersantosh, acmeit
 Donate link: https://addonspress.com/
 Tags: import, advanced import, demo import, theme import, widget import, customizer import
 Requires at least: 4.5
-Tested up to: 5.4.2
+Tested up to: 5.5.3
 Requires PHP: 5.6.20
-Stable tag: 1.2.5
+Stable tag: 1.2.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,11 +16,14 @@ Advanced Import is a very flexible plugin which convenient user to import site d
 
 Import Data or Demo Content which is exported by [Advanced Export](https://wordpress.org/plugins/advanced-export/)
 
+
 Advanced Import is one of the best and powerful data importer plugin. It has several features which make more manageable and convenient to WordPress user to import their WordPress site data from another website.
 
 It is designed specially for theme developer who wants to provide demo data to their customer but it can be used for migration purpose too.
 
 While you use Demo Import features of themes, Advanced Import may fetches screenshots, images and templates(demo) JSON files from a respective theme site. This helps you to import your site with a single click. You must accept the terms and privacy of the themes you are using to use Demo Import ( Starter Sites Template Library ) Features.
+
+View [Advanced Import](https://www.addonspress.com/wordpress-plugins/advanced-import/) Details and Documentation
 
 Some listed features of Advanced Import are given below :
 
@@ -222,6 +225,10 @@ Advanced Import is generally one-time use plugin, it is meant to be used for Dem
 6. The frontend of Opus Blog after Import
 
 == Changelog ==
+
+= 1.2.6 - 2020-11-11 =
+* Updated : Hook attributes, control each demo import.
+Now developer can provide user template kit separately. View Example : [CosmosWP Template kits](https://www.cosmoswp.com/template-kits/)
 
 = 1.2.5 - 2020-07-16 =
 * Updated : Some phpcs
