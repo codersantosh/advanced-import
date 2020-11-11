@@ -6,7 +6,7 @@ Tags: import, advanced import, demo import, theme import, widget import, customi
 Requires at least: 4.5
 Tested up to: 5.5.3
 Requires PHP: 5.6.20
-Stable tag: 1.2.6
+Stable tag: 1.2.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,6 @@ Advanced Import is a very flexible plugin which convenient user to import site d
 == Description ==
 
 Import Data or Demo Content which is exported by [Advanced Export](https://wordpress.org/plugins/advanced-export/)
-
 
 Advanced Import is one of the best and powerful data importer plugin. It has several features which make more manageable and convenient to WordPress user to import their WordPress site data from another website.
 
@@ -226,12 +225,10 @@ Advanced Import is generally one-time use plugin, it is meant to be used for Dem
 
 == Changelog ==
 
-= 1.2.6 - 2020-11-11 =
+= 1.2.5 - 2020-11-11 =
 * Updated : Hook attributes, control each demo import.
 Now developer can provide user template kit separately. View Example : [CosmosWP Template kits](https://www.cosmoswp.com/template-kits/)
-
-= 1.2.5 - 2020-07-16 =
-* Updated : Some phpcs
+* Updated : PHPCS
 * Updated : Some minor design
 * Updated : Minor changes
 
