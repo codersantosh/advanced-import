@@ -194,7 +194,7 @@ class Advanced_Import_Admin {
 			$is_available = true;
 		}
 
-		return (bool) apply_filters( 'advanced_import_is_template_available', $is_available );
+		return (bool) apply_filters( 'advanced_import_is_template_available', $is_available, $item );
 	}
 
 	/**
@@ -229,7 +229,7 @@ class Advanced_Import_Admin {
 		/*removes the buffer (without printing it), and returns its content.*/
 		$render_button = ob_get_clean();
 
-		$render_button = apply_filters( 'advanced_import_template_import_button', $render_button );
+		$render_button = apply_filters( 'advanced_import_template_import_button', $render_button, $item );
 		return $render_button;
 
 	}
