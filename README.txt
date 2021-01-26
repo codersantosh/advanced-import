@@ -4,7 +4,7 @@ Contributors: addonspress, codersantosh, acmeit
 Donate link: https://addonspress.com/
 Tags: import, advanced import, demo import, theme import, widget import, customizer import
 Requires at least: 4.5
-Tested up to: 5.5.3
+Tested up to: 5.6
 Requires PHP: 5.6.20
 Stable tag: 1.2.5
 License: GPLv2 or later

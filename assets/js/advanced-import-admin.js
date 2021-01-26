@@ -640,12 +640,14 @@
 					'click',
 					'.ai-filter-btn',
 					function() {
-						$( this ).siblings().removeClass( 'ai-filter-btn-active' );
-						$( this ).addClass( 'ai-filter-btn-active' );
-
 						let $this    = $( this ),
-						$buttonGroup = $this.parents( '.ai-filter-group' ),
-						filterGroup  = $buttonGroup.attr( 'data-filter-group' );
+							$buttonGroup = $this.parents( '.ai-filter-group' ),
+							filterGroup  = $buttonGroup.attr( 'data-filter-group' );
+
+						$this.siblings().removeClass( 'ai-filter-btn-active' );
+						$this.addClass( 'ai-filter-btn-active' );
+
+
 
 						// set filter for group
 						buttonFilters[ filterGroup ] = $this.attr( 'data-filter' );
@@ -655,7 +657,9 @@
 						setTimeout(
 							function(){
 								$grid.isotope();
-								updateFilterCounts();
+								if( $this.hasClass('ai-fp-filter')){
+									updateFilterCounts();
+								}
 							},
 							300
 						);
