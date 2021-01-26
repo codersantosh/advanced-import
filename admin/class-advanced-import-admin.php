@@ -699,6 +699,13 @@ class Advanced_Import_Admin {
             <div class="ai-actions ai-sidebar">
                 <div class="ai-import-available-categories">
                     <h3><?php esc_html_e( 'Categories', 'advanced-import' ); ?></h3>
+                    <div class="ai-import-fp-wrap">
+                        <ul class="ai-import-fp-lists ai-filter-group" data-filter-group="pricing">
+                            <li class="ai-fp-filter ai-filter-btn ai-filter-btn-active" data-filter="*">All</li>
+                            <li class="ai-fp-filter ai-filter-btn" data-filter=".ai-fp-filter-free">Free</li>
+                            <li class="ai-fp-filter ai-filter-btn" data-filter=".ai-fp-filter-pro">Pro</li>
+                        </ul>
+                    </div>
                     <ul class="ai-import-available-categories-lists ai-filter-group" data-filter-group="primary">
                         <li class="ai-filter-btn-active ai-filter-btn" data-filter="*">
                             <?php esc_html_e( 'All Categories', 'advanced-import' ); ?>
@@ -758,6 +765,7 @@ class Advanced_Import_Admin {
 					<?php
                          echo isset( $demo_list['categories'] ) ? esc_attr( implode( ' ', $demo_list['categories'] ) ) : '';
                          echo isset( $demo_list['type'] ) ? ' ' . esc_attr( $demo_list['type'] ) : '';
+                         echo isset( $demo_list['is_pro'] ) ? ' ai-fp-filter-pro' : ' ai-fp-filter-free';
                          echo $this->is_template_available( $demo_list ) ? '' : ' ai-pro-item'
                          ?>
 					"
