@@ -655,7 +655,6 @@
 						setTimeout(
 							function(){
 								$grid.isotope();
-								updateFilterCounts();
 							},
 							300
 						);
