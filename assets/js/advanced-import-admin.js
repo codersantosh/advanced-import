@@ -657,7 +657,7 @@
 						setTimeout(
 							function(){
 								$grid.isotope();
-								if( $this.hasClass('ai-fp-filter')){
+								if( $this.hasClass('ai-fp-filter') || $this.hasClass('ai-type-filter')){
 									updateFilterCounts();
 								}
 							},

@@ -667,7 +667,7 @@ class Advanced_Import_Admin {
 		<div class="ai-filter-header">
 			<div class="ai-filter-tabs">
 				<ul class="ai-types ai-filter-group" data-filter-group="secondary">
-					<li class="ai-filter-btn-active ai-filter-btn" data-filter="*">
+					<li class="ai-filter-btn-active ai-filter-btn ai-type-filter" data-filter="*">
 						<?php esc_html_e( 'All', 'advanced-import' ); ?>
 						<span class="ai-count"></span>
 					</li>
@@ -676,7 +676,7 @@ class Advanced_Import_Admin {
 					$unique_types = array_unique( $types );
 					foreach ( $unique_types as $cat_index => $single_type ) {
 						?>
-						<li class="ai-filter-btn" data-filter=".<?php echo strtolower( esc_attr( $single_type ) ); ?>">
+						<li class="ai-filter-btn ai-type-filter" data-filter=".<?php echo strtolower( esc_attr( $single_type ) ); ?>">
 							<?php echo ucfirst( esc_html( $single_type ) ); ?>
 							<span class="ai-count"></span>
 
