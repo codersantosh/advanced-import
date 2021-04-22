@@ -4,9 +4,9 @@ Contributors: addonspress, codersantosh, acmeit
 Donate link: https://addonspress.com/
 Tags: import, advanced import, demo import, theme import, widget import, customizer import
 Requires at least: 5.0
-Tested up to: 5.6
+Tested up to: 5.7.1
 Requires PHP: 5.6.20
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -224,6 +224,9 @@ Advanced Import is generally one-time use plugin, it is meant to be used for Dem
 6. The frontend of Opus Blog after Import
 
 == Changelog ==
+
+= 1.3.2 - 2021-04-22 =
+* Updated : Latest version test
 
 = 1.3.1 - 2021-01-27 =
 * Added : Filter list tab active design
