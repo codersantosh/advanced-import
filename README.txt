@@ -184,12 +184,12 @@ Here are some important list of filter hooks:
 - advanced_import_welcome_message
 - advanced_import_demo_lists
 - advanced_import_is_pro_active
-- 'advanced_import_post_data'
-- 'advanced_import_replace_post_ids'
-- 'advanced_import_replace_term_ids'
-- 'advanced_import_new_options'
-- 'advanced_import_sidebars_widgets'
-- 'advanced_import_complete_message'
+- advanced_import_post_data
+- advanced_import_replace_post_ids
+- advanced_import_replace_term_ids
+- advanced_import_new_options
+- advanced_import_sidebars_widgets
+- advanced_import_complete_message
 
 Here are some important list of action hooks:
 
