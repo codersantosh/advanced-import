@@ -932,7 +932,7 @@ class Advanced_Import_Admin {
 		</div>
 		<ul class="ai-plugins-wrap hidden">
 			<?php
-			$recommended_plugins = (array) $_POST['recommendedPlugins'];
+			$recommended_plugins = isset( $_POST['recommendedPlugins'] ) ? (array) $_POST['recommendedPlugins'] : array();
 			if ( count( $recommended_plugins ) ) {
 				foreach ( $recommended_plugins as $index => $recommended_plugin ) {
 					?>
