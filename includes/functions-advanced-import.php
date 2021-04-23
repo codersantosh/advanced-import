@@ -27,3 +27,9 @@ function advanced_import_get_theme_name() {
 	$current_theme = wp_get_theme();
 	return $current_theme->get( 'Name' );
 }
+
+function advanced_import_update_option( $option, $value = '' ) {
+	$option = apply_filters( 'advanced_import_update_option_' . $option, $option, $value );
+	$value  = apply_filters( 'advanced_import_update_value_' . $option, $value, $option );
+	update_option( $option, $value );
+}

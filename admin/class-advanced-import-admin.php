@@ -2202,12 +2202,12 @@ class Advanced_Import_Admin {
 
 			$new_options = apply_filters( 'advanced_import_new_options', $new_options );
 
-			update_option( 'widget_' . $widget_name, $new_options );
+            advanced_import_update_option( 'widget_' . $widget_name, $new_options );
 		}
 
 		$sidebars_widgets = array_merge( $widget_positions, $import_widget_positions );
 		$sidebars_widgets = apply_filters( 'advanced_import_sidebars_widgets', $sidebars_widgets, $this );
-		update_option( 'sidebars_widgets', $sidebars_widgets );
+        advanced_import_update_option( 'sidebars_widgets', $sidebars_widgets );
 
 		return true;
 
@@ -2271,7 +2271,7 @@ class Advanced_Import_Admin {
 						$option     = str_replace( $cat_id, $new_cat_id, $option );
 					}
 				}
-				update_option( $option, $value );
+                advanced_import_update_option( $option, $value );
 			}
 		}
 
@@ -2292,7 +2292,7 @@ class Advanced_Import_Admin {
 
 		global $wp_rewrite;
 		$wp_rewrite->set_permalink_structure( '/%year%/%monthnum%/%day%/%postname%/' );
-		update_option( 'rewrite_rules', false );
+        advanced_import_update_option( 'rewrite_rules', false );
 		$wp_rewrite->flush_rules( true );
 
 		return true;
