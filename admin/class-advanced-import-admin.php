@@ -197,21 +197,21 @@ class Advanced_Import_Admin {
 		return (bool) apply_filters( 'advanced_import_is_template_available', $is_available, $item );
 	}
 
-    /**
-     * Check if template is available to import
-     *
-     * @since    1.0.8
-     * @param      array $item    current array of demo list.
-     * @return boolean
-     */
-    public function is_pro( $item ) {
-        $is_pro = false;
-        if ( isset( $item['is_pro'] ) && $item['is_pro'] ) {
-            $is_pro = true;
-        }
+	/**
+	 * Check if template is available to import
+	 *
+	 * @since    1.0.8
+	 * @param      array $item    current array of demo list.
+	 * @return boolean
+	 */
+	public function is_pro( $item ) {
+		$is_pro = false;
+		if ( isset( $item['is_pro'] ) && $item['is_pro'] ) {
+			$is_pro = true;
+		}
 
-        return (bool) apply_filters( 'advanced_import_is_pro', $is_pro, $item );
-    }
+		return (bool) apply_filters( 'advanced_import_is_pro', $is_pro, $item );
+	}
 
 	/**
 	 * Return Template Button
@@ -314,10 +314,12 @@ class Advanced_Import_Admin {
 							'<ol><li class="warning">' . __( 'It is highly recommended to import demo on fresh WordPress installation to exactly replicate the theme demo. If no important data on your site, you can reset it from Reset Wizard at the top', 'advanced-import' ) . '</li>',
 							'<li>' . __( 'No existing posts, pages, categories, images, custom post types or any other data will be deleted or modified.', 'advanced-import' ) . '</li>',
 							'<li>' . __( 'It will install the plugins required for demo and activate them. Also posts, pages, images, widgets, & other data will get imported.', 'advanced-import' ) . '</li>',
+							'<li class="ai-plugin-info">' . __( 'The demo will install following plugin/s:', 'advanced-import' ) . 'ai_replace_plugins' . '</li>' .
 							'<li>' . __( 'Please click on the Import button and wait, it will take some time to import the data.', 'advanced-import' ) . '</li></ol>'
 						),
 						'confirmButtonText' => esc_html__( 'Yes, Import Demo!', 'advanced-import' ),
 						'cancelButtonText'  => esc_html__( 'Cancel', 'advanced-import' ),
+						'no_plugins'        => esc_html__( 'No plugins will be installed.', 'advanced-import' ),
 					),
 					'confirmReset'  => array(
 						'title'             => esc_html__( 'Are you sure?', 'advanced-import' ),
@@ -781,7 +783,7 @@ class Advanced_Import_Admin {
 					<?php
 						 echo isset( $demo_list['categories'] ) ? esc_attr( implode( ' ', $demo_list['categories'] ) ) : '';
 						 echo isset( $demo_list['type'] ) ? ' ' . esc_attr( $demo_list['type'] ) : '';
-						 echo $this->is_pro($demo_list) ? ' ai-fp-filter-pro' : ' ai-fp-filter-free';
+						 echo $this->is_pro( $demo_list ) ? ' ai-fp-filter-pro' : ' ai-fp-filter-free';
 						 echo $this->is_template_available( $demo_list ) ? '' : ' ai-pro-item'
 					?>
 					"
@@ -798,7 +800,7 @@ class Advanced_Import_Admin {
 							<h4 class="ai-author-info"><?php esc_html_e( 'Author: ', 'advanced-import' ); ?><?php echo esc_html( isset( $demo_list['author'] ) ? $demo_list['author'] : wp_get_theme()->get( 'Author' ) ); ?></h4>
 							<div class="ai-details"><?php esc_html_e( 'Details', 'advanced-import' ); ?></div>
 							<?php
-							if ( $this->is_pro($demo_list)) {
+							if ( $this->is_pro( $demo_list ) ) {
 								?>
 								<span class="ai-premium-label"><?php esc_html_e( 'Premium', 'advanced-import' ); ?></span>
 								<?php

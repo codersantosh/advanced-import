@@ -512,12 +512,29 @@
 					return false;
 				}
 				let thisImportButton = $( this ),
-				recommendedPlugins   = $( this ).data( 'plugins' );
+					recommendedPlugins   = $( this ).data( 'plugins' ),
+					plugin_info = '',
+					info_html = advanced_import_object.text.confirmImport.html;
+
+				if( recommendedPlugins ){
+					recommendedPlugins.forEach(function(rPlugin, rIndex){
+						if( rPlugin.name){
+							plugin_info += ' '+rPlugin.name;
+							if( rIndex < (recommendedPlugins.length-1)){
+								plugin_info += ',';
+							}
+						}
+					})
+					info_html = info_html.replace("ai_replace_plugins",plugin_info);
+				}
+				else{
+					info_html = info_html.replace("ai_replace_plugins",advanced_import_object.text.confirmImport.no_plugins);
+				}
 
 				Swal.fire(
 					{
 						title: advanced_import_object.text.confirmImport.title,
-						html: advanced_import_object.text.confirmImport.html,
+						html: info_html,
 						width: '64rem',
 						customClass: {
 							content: 'ai-confirm-import-content',
