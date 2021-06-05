@@ -576,7 +576,7 @@ class Advanced_Import_Admin {
 			/*finally fetch the file from remote*/
 			$response = wp_remote_get( $demo_file );
 
-			if ( is_array( $response ) && ! empty( $response['body'] ) && $response['response']['code'] == '200' ) {
+			if ( is_array( $response ) && ! is_wp_error( $response ) ) {
 				require_once ABSPATH . 'wp-admin/includes/file.php';
 				WP_Filesystem();
 				global $wp_filesystem;
@@ -2016,7 +2016,7 @@ class Advanced_Import_Admin {
 
 			/*finally fetch the file from remote*/
 			$response = wp_remote_get( $url );
-			if ( is_array( $response ) && ! empty( $response['body'] ) && $response['response']['code'] == '200' ) {
+			if ( is_array( $response ) && ! is_wp_error( $response ) ) {
 				require_once ABSPATH . 'wp-admin/includes/file.php';
 				$headers = $response['headers'];
 				WP_Filesystem();
@@ -2202,12 +2202,12 @@ class Advanced_Import_Admin {
 
 			$new_options = apply_filters( 'advanced_import_new_options', $new_options );
 
-            advanced_import_update_option( 'widget_' . $widget_name, $new_options );
+			advanced_import_update_option( 'widget_' . $widget_name, $new_options );
 		}
 
 		$sidebars_widgets = array_merge( $widget_positions, $import_widget_positions );
 		$sidebars_widgets = apply_filters( 'advanced_import_sidebars_widgets', $sidebars_widgets, $this );
-        advanced_import_update_option( 'sidebars_widgets', $sidebars_widgets );
+		advanced_import_update_option( 'sidebars_widgets', $sidebars_widgets );
 
 		return true;
 
@@ -2271,7 +2271,7 @@ class Advanced_Import_Admin {
 						$option     = str_replace( $cat_id, $new_cat_id, $option );
 					}
 				}
-                advanced_import_update_option( $option, $value );
+				advanced_import_update_option( $option, $value );
 			}
 		}
 
@@ -2292,7 +2292,7 @@ class Advanced_Import_Admin {
 
 		global $wp_rewrite;
 		$wp_rewrite->set_permalink_structure( '/%year%/%monthnum%/%day%/%postname%/' );
-        advanced_import_update_option( 'rewrite_rules', false );
+		advanced_import_update_option( 'rewrite_rules', false );
 		$wp_rewrite->flush_rules( true );
 
 		return true;
