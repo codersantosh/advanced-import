@@ -142,6 +142,16 @@ class Advanced_Import_Admin {
 	private $current_template_url;
 
 	/**
+	 * Total requests
+	 *
+	 * @since    1.3.3
+	 * @access   public
+	 * @var      int    $total_request    Store total request for progress bar.
+	 */
+	private $total_request;
+	private $current_request = 0;
+
+	/**
 	 * Initialize the class and set its properties.
 	 *
 	 * @since    1.0.0
@@ -1008,12 +1018,15 @@ class Advanced_Import_Admin {
 	 */
 	private function advanced_import_setup_content_steps() {
 
+		$total_content = 0;
+
 		$content = array();
 
 		/*check if there is files*/
 		$content_data = $this->get_main_content_json();
 		foreach ( $content_data as $post_type => $post_data ) {
 			if ( count( $post_data ) ) {
+				$total_content        += count( $post_data );
 				$first                 = current( $post_data );
 				$post_type_title       = ! empty( $first['type_title'] ) ? $first['type_title'] : ucwords( $post_type ) . 's';
 				$content[ $post_type ] = array(
@@ -1054,6 +1067,8 @@ class Advanced_Import_Admin {
 		/*check if there is files*/
 		$widget_data = $this->get_widgets_json();
 		if ( ! empty( $widget_data ) ) {
+			$total_content += 1;
+
 			$content['widgets'] = array(
 				'title'            => esc_html__( 'Widgets', 'advanced-import' ),
 				'description'      => esc_html__( 'Insert default sidebar widgets as seen in the demo.', 'advanced-import' ),
@@ -1067,6 +1082,7 @@ class Advanced_Import_Admin {
 		}
 		$options_data = $this->get_theme_options_json();
 		if ( ! empty( $options_data ) ) {
+			$total_content      += 1;
 			$content['settings'] = array(
 				'title'            => esc_html__( 'Settings', 'advanced-import' ),
 				'description'      => esc_html__( 'Configure default settings.', 'advanced-import' ),
@@ -1080,6 +1096,7 @@ class Advanced_Import_Admin {
 		}
 		$content = apply_filters( $this->theme_name . '_theme_view_setup_step_content', $content );
 
+		$this->total_request = $total_content;
 		return $content;
 
 	}
@@ -1412,6 +1429,8 @@ class Advanced_Import_Admin {
 	Import single Post/Content
 	*/
 	private function process_import_single_post( $post_type, $post_data, $delayed = 0 ) {
+
+		$this->current_request = $this->current_request + 1;
 
 		$this->log( esc_html__( 'Processing ', 'advanced-import' ) . $post_type . ' ' . $post_data['post_id'] );
 		$original_post_data = $post_data;
@@ -2178,6 +2197,8 @@ class Advanced_Import_Admin {
 	 * return mix
 	 * */
 	private function import_content_widgets_data() {
+		$this->current_request = $this->current_request + 1;
+
 		$import_widget_data      = $this->get_widgets_json();
 		$import_widget_positions = $import_widget_data['widget_positions'];
 		$import_widget_options   = $import_widget_data['widget_options'];
@@ -2228,6 +2249,7 @@ class Advanced_Import_Admin {
 	 * return mix
 	 * */
 	public function import_menu_and_options() {
+		$this->current_request = $this->current_request + 1;
 
 		/*final wrap up of delayed posts.*/
 		$this->process_delayed_posts( true );

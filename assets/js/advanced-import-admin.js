@@ -33,6 +33,8 @@
 		}
 	);
 
+	let aiProgressBar = '<div class="ait-progressbar-wrap"><span class="at-progressbar" style="width: 1%;"></span></div>';
+
 	const aiDone      = function (data) {
 		$( '#ai-demo-popup' ).html( data );
 		aiToast.fire(
