@@ -33,17 +33,21 @@
 		}
 	);
 
-	let aiProgressBar = '<div class="ait-progressbar-wrap"><span class="at-progressbar" style="width: 1%;"></span></div>';
 
 	const aiDone      = function (data) {
-		$( '#ai-demo-popup' ).html( data );
-		aiToast.fire(
-			{
-				type: 'info',
-				html: $( '#ai-demo-popup .ai-notification-title' ).html()
-			}
-		);
-		aiToast.showLoading();
+		if( typeof data === 'object' && data !== null && !data.success){
+			aiFail( data.data.message );
+		}
+		else{
+			$( '#ai-demo-popup' ).html( data );
+			aiToast.fire(
+				{
+					type: 'info',
+					html: $( '#ai-demo-popup .ai-notification-title' ).html()
+				}
+			);
+			aiToast.showLoading();
+		}
 	};
 	const aiFail      = function (msg = null, jqXHR = null, textStatus = null, errorThrown = null) {
 		let message = advanced_import_object.text.failedImport.text;
@@ -183,9 +187,14 @@
 			}
 		).done(
 			function ( data ) {
-				aiDone( data );
-				let content_process = new Advanced_Import_Content_Process();
-				content_process.init();
+				if( typeof data === 'object' && data !== null && !data.success){
+					aiFail( data.data.errorMessage? data.data.errorMessage:data.data.message);
+				}
+				else{
+					aiDone( data );
+					let content_process = new Advanced_Import_Content_Process();
+					content_process.init();
+				}
 			}
 		).fail(
 			function (jqXHR, textStatus, errorThrown) {
@@ -217,13 +226,19 @@
 		).done(
 			function ( data ) {
 				if ( typeof data === 'object' && typeof data.success !== 'undefined') {
-					thisPlugin.attr( 'data-completed',1 );
-					if ( thisPlugin.next( 'li' ).length ) {
-						setTimeout( installActivateSinglePlugin( thisPlugin.next( 'li' ) ), 1000 );
-					} else {
-						contentScreen();
-						return false;
+					if( !data.success){
+						aiFail( data.data.errorMessage? data.data.errorMessage:data.data.message);
 					}
+					else{
+						thisPlugin.attr( 'data-completed',1 );
+						if ( thisPlugin.next( 'li' ).length ) {
+							setTimeout( installActivateSinglePlugin( thisPlugin.next( 'li' ) ), 1000 );
+						} else {
+							contentScreen();
+							return false;
+						}
+					}
+
 				} else {
 					setTimeout( installActivateSinglePlugin( thisPlugin ), 1000 );
 				}
@@ -361,9 +376,15 @@
 					find_next();
 				}
 			} else {
-				/*error - try again with next content*/
-				current_content_li.find( 'span' ).text( advanced_import_object.text.error );
-				find_next();
+				if( typeof response === 'object' && response !== null && !response.success){
+					aiFail( response.data.errorMessage? response.data.errorMessage:response.data.message);
+				}
+				else{
+					/*error - try again with next content*/
+					current_content_li.find( 'span' ).text( advanced_import_object.text.error );
+					find_next();
+				}
+
 			}
 		}
 
