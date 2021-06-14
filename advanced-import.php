@@ -1,8 +1,8 @@
 <?php
 // If this file is called directly, abort.
 if ( ! defined( 'WPINC' ) ) {
-    echo 'Hi there!  I\'m just a plugin, not much I can do when called directly.';
-    exit;
+	echo 'Hi there!  I\'m just a plugin, not much I can do when called directly.';
+	exit;
 }
 /**
  *
@@ -44,8 +44,8 @@ define( 'ADVANCED_IMPORT_TEMP_UPLOADS', $advanced_import_temp_uploads );
  * This action is documented in includes/class-advanced-import-activator.php
  */
 function activate_advanced_import() {
-    require_once ADVANCED_IMPORT_PATH . 'includes/class-advanced-import-activator.php';
-    Advanced_Import_Activator::activate();
+	require_once ADVANCED_IMPORT_PATH . 'includes/class-advanced-import-activator.php';
+	Advanced_Import_Activator::activate();
 }
 
 /**
@@ -53,8 +53,8 @@ function activate_advanced_import() {
  * This action is documented in includes/class-advanced-import-deactivator.php
  */
 function deactivate_advanced_import() {
-    require_once ADVANCED_IMPORT_PATH . 'includes/class-advanced-import-deactivator.php';
-    Advanced_Import_Deactivator::deactivate();
+	require_once ADVANCED_IMPORT_PATH . 'includes/class-advanced-import-deactivator.php';
+	Advanced_Import_Deactivator::deactivate();
 }
 
 register_activation_hook( __FILE__, 'activate_advanced_import' );
@@ -76,6 +76,6 @@ require ADVANCED_IMPORT_PATH . 'includes/class-advanced-import.php';
  * @since    1.0.0
  */
 function advanced_import() {
-    return Advanced_Import::instance();
+	return Advanced_Import::instance();
 }
 advanced_import();

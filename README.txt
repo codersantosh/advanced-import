@@ -4,7 +4,7 @@ Contributors: addonspress, codersantosh, acmeit
 Donate link: https://addonspress.com/
 Tags: import, advanced import, demo import, theme import, widget import, customizer import
 Requires at least: 5.0
-Tested up to: 5.7.1
+Tested up to: 5.7.2
 Requires PHP: 5.6.20
 Stable tag: 1.3.3
 License: GPLv2 or later
@@ -192,6 +192,7 @@ Here are some important list of filter hooks:
 - advanced_import_complete_message
 - advanced_import_update_option_['option-name']
 - advanced_import_update_value_['option-name']
+- advanced_import_menu_hook_suffix
 
 Here are some important list of action hooks:
 
@@ -227,9 +228,10 @@ Advanced Import is generally one-time use plugin, it is meant to be used for Dem
 
 == Changelog ==
 
-= 1.3.3 - 2021-04-23 =
+= 1.3.3 - 2021-06-15 =
 * Added : Plugin info user consent
-* Added : 2 new hooks: advanced_import_update_option_['option-name'] and advanced_import_update_value_['option-name']
+* Added : 4 new hooks: advanced_import_update_option_['option-name'], advanced_import_update_value_['option-name'] , advanced_import_menu_hook_suffix and advanced_import_current_url
+* Updated : Error handling and Error Message
 * Updated : recommendedPlugins check if isset
 
 = 1.3.2 - 2021-04-22 =
