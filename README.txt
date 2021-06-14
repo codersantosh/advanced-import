@@ -233,6 +233,7 @@ Advanced Import is generally one-time use plugin, it is meant to be used for Dem
 * Added : 4 new hooks: advanced_import_update_option_['option-name'], advanced_import_update_value_['option-name'] , advanced_import_menu_hook_suffix and advanced_import_current_url
 * Updated : Error handling and Error Message
 * Updated : recommendedPlugins check if isset
+* Fixed : Reset Message
 
 = 1.3.2 - 2021-04-22 =
 * Updated : Latest version test

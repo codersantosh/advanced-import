@@ -766,4 +766,19 @@
 		aiResetSuccess();
 	}
 	ai_document.ready( init );
+
+	/*remove reset from URL*/
+	setTimeout(function() {
+		let key = 'reset',
+			url = window.location.href,
+			reExp = new RegExp("[\?|\&]"+key + "=[0-9a-zA-Z\_\+\-\|\.\,\;]*");
+
+		if(reExp.test(url)) {
+			let t_data_url = new URL(location);
+			t_data_url.searchParams.delete('reset');
+			t_data_url.searchParams.delete('from');
+
+			history.replaceState(null, null, t_data_url);
+		}
+	}, 1500);
 })( jQuery );
