@@ -213,10 +213,6 @@ We don't have any starter plugin but we have developed a plugin for [Acme Themes
 
 Yes, many themes are using this plugin, for an example, you can look on [CosmosWP Theme](https://cosmoswp.com/)
 
-= Can I deactivate this plugin? =
-
-Advanced Import is generally one-time use plugin, it is meant to be used for Demo Import or Site Migrate, once you complete your task you can safely deactivate it.
-
 == Screenshots ==
 
 1. Import Main Screen
