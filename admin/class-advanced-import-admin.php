@@ -387,7 +387,7 @@ class Advanced_Import_Admin {
 	public function import_menu() {
 		$this->hook_suffix[] = add_theme_page( esc_html__( 'Demo Import ', 'advanced-import' ), esc_html__( 'Demo Import' ), 'manage_options', 'advanced-import', array( $this, 'demo_import_screen' ) );
 		$this->hook_suffix[] = add_management_page( esc_html__( 'Advanced Import', 'advanced-import' ), esc_html__( 'Advanced Import', 'advanced-import' ), 'manage_options', 'advanced-import-tool', array( $this, 'demo_import_screen' ) );
-		$this->hook_suffix = apply_filters( 'advanced_import_menu_hook_suffix', $this->hook_suffix );
+		$this->hook_suffix   = apply_filters( 'advanced_import_menu_hook_suffix', $this->hook_suffix );
 	}
 
 	/**
@@ -904,7 +904,7 @@ class Advanced_Import_Admin {
 			$this->is_pro_active = apply_filters( 'advanced_import_is_pro_active', $this->is_pro_active );
 			$demo_lists          = $this->demo_lists;
 
-			$total_demo = count( $demo_lists );
+			$total_demo = is_array( $demo_lists ) ? count( $demo_lists ) : 0;
 			if ( $total_demo >= 1 ) {
 				$this->demo_list( $demo_lists, $total_demo );
 			}

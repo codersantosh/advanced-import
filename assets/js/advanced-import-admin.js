@@ -320,7 +320,7 @@
 		).done(
 			function ( data ) {
 				if ( ! data.success ) {
-					aiFail( '',jqXHR, textStatus, errorThrown );
+					aiFail( data.data.errorMessage? data.data.errorMessage:data.data.message,jqXHR, textStatus, errorThrown );
 					return false;
 				}
 				pluginScreen( recommendedPlugins );
