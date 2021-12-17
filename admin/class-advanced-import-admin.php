@@ -1532,9 +1532,13 @@ class Advanced_Import_Admin {
 			}
 
 			/*if we have found id by post_name and post_title, imported_post_id and return*/
-			if ( $foundid ) {
+			$elementor_library_id = '';
+			if ( $foundid && 'elementor_library' != $post_type ) {
 				$this->imported_post_id( $post_data['post_id'], $foundid );
 				return true;
+			}
+			if ( $foundid && 'elementor_library' == $post_type ) {
+				$elementor_library_id = $foundid;
 			}
 		}
 
@@ -1633,6 +1637,65 @@ class Advanced_Import_Admin {
 						}
 						$this->imported_post_id( $post_data['post_id'], $attach_id );
 					}
+				}
+				break;
+
+			case 'elementor_library':
+				if ( empty( $elementor_library_id ) ) {
+					break;
+				}
+				if ( ! empty( $post_data['meta'] ) && is_array( $post_data['meta'] ) ) {
+
+					/*fix for double json encoded stuff*/
+					foreach ( $post_data['meta'] as $meta_key => $meta_val ) {
+						if ( is_string( $meta_val ) && strlen( $meta_val ) && $meta_val[0] == '[' ) {
+							$test_json = @json_decode( $meta_val, true );
+							if ( is_array( $test_json ) ) {
+								$post_data['meta'][ $meta_key ] = $test_json;
+							}
+						}
+					}
+
+					array_walk_recursive( $post_data['meta'], array(
+						advanced_import_elementor(),
+						'elementor_id_import'
+					) );
+				}
+				/*do further filter if you need*/
+				$post_data['post_id'] = apply_filters( 'advanced_import_post_data', $post_data );
+				$post_data['ID'] = $elementor_library_id;
+
+				/*finally insert post data*/
+				$post_id = wp_update_post( $post_data, true );
+				if ( ! is_wp_error( $post_id ) ) {
+
+					/*set id on imported_post_id*/
+					$this->imported_post_id( $post_data['post_id'], $post_id );
+
+					/*add/update post meta*/
+					if ( ! empty( $post_data['meta'] ) ) {
+						foreach ( $post_data['meta'] as $meta_key => $meta_val ) {
+							/*if the post has a featured image, take note of this in case of remap*/
+							if ( '_thumbnail_id' == $meta_key ) {
+								/*find this inserted id and use that instead.*/
+								$inserted_id = $this->imported_post_id( intval( $meta_val ) );
+								if ( $inserted_id ) {
+									$meta_val = $inserted_id;
+								}
+							}
+							/*update meta*/
+							update_post_meta( $post_id, $meta_key, $meta_val );
+						}
+					}
+				}
+				//not needed
+				//update_option('elementor_active_kit', $post_id);
+				if (
+					defined( 'ELEMENTOR_VERSION' )
+					||
+					defined( 'ELEMENTOR_PRO_VERSION' )
+				) {
+					\Elementor\Plugin::$instance->files_manager->clear_cache();
 				}
 				break;
 
