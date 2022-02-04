@@ -50,6 +50,41 @@ class Advanced_Import_Reset_WordPress {
 	}
 
 	/**
+	 * Check if user can reset
+	 */
+	private function can_reset() {
+		if ( ! empty( $_GET['ai_reset_wordpress'] ) && ! empty( $_GET['ai_reset_wordpress_nonce'] ) ) {
+			/*Security*/
+			if ( ! wp_verify_nonce( wp_unslash( $_GET['ai_reset_wordpress_nonce'] ), 'ai_reset_wordpress' ) ) { // WPCS: input var ok, sanitization ok.
+				return false;
+			}
+			if ( ! current_user_can( 'manage_options' ) ) {
+				return false;
+			}
+			return true;
+		}
+		return false;
+	}
+
+	/**
+	 * Attempt to deactivate the plugins which gives errors while reseting.
+	 * We may add other plugins after testing/reported
+	 */
+	private function deactivate_plugins() {
+		if ( $this->can_reset() ) {
+			include_once ABSPATH . 'wp-admin/includes/plugin.php';
+			if ( ! function_exists( 'deactivate_plugins' ) ) {
+				return;
+			}
+
+			if ( is_plugin_active( 'elementor/elementor.php' ) ) {
+				deactivate_plugins( 'elementor/elementor.php' );
+			}
+		}
+
+	}
+
+	/**
 	 * Hide a notice if the GET variable is set.
 	 */
 	public function hide_reset_notice() {
@@ -66,8 +101,12 @@ class Advanced_Import_Reset_WordPress {
 			$hide_notice = sanitize_text_field( $_GET['advanced-import-hide-notice'] );
 
 			if ( ! empty( $hide_notice ) && 'reset_notice' == $hide_notice ) {
-                advanced_import_update_option( 'advanced_import_reset_notice', 1 );
+				advanced_import_update_option( 'advanced_import_reset_notice', 1 );
 			}
+		}
+		/*Deactivate troubleshoot plugins before reset*/
+		if ( $this->can_reset() ) {
+			$this->deactivate_plugins();
 		}
 	}
 
@@ -77,7 +116,7 @@ class Advanced_Import_Reset_WordPress {
 	public function reset_wizard_actions() {
 		global $wpdb, $current_user;
 
-		if ( ! empty( $_GET['ai_reset_wordpress'] ) && ! empty( $_GET['ai_reset_wordpress_nonce'] ) ) {
+		if ( ! empty( $_GET['ai_reset_wordpress'] ) && ! empty( $_GET['ai_reset_wordpress_nonce'] ) && $this->can_reset() ) {
 			/*Security*/
 			if ( ! wp_verify_nonce( wp_unslash( $_GET['ai_reset_wordpress_nonce'] ), 'ai_reset_wordpress' ) ) { // WPCS: input var ok, sanitization ok.
 				wp_die( esc_html__( 'Action failed. Please refresh the page and retry.', 'advanced-import' ) );
