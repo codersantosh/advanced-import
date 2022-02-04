@@ -230,7 +230,7 @@
 						let errorMsg = '';
 						if( data.data.errorMessage ){
 							errorMsg = data.data.errorMessage+"<br/>";
-							errorMsg+= advanced_import_object.text.failedImport.details+"<br/>";
+							errorMsg+= advanced_import_object.text.failedImport.pluginError+"<br/>";
 							if( data.data.plugin ){
 								errorMsg+= advanced_import_object.text.failedImport.plugin+data.data.plugin+"<br/>";
 							}

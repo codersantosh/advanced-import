@@ -342,11 +342,11 @@ class Advanced_Import_Admin {
 						'confirmButtonText' => esc_html__( 'Ok', 'advanced-import' ),
 					),
 					'failedImport'  => array(
-						'code'    => __( 'Error Code:', 'advanced-import' ),
-						'text'    => __( 'Contact theme author or try again', 'advanced-import' ),
-						'details' => __( 'Your WordPress could not install the plugin correctly. You have to install the following plugin manually:', 'advanced-import' ),
-						'plugin'  => __( 'Plugin:', 'advanced-import' ),
-						'slug'    => __( 'Slug:', 'advanced-import' ),
+						'code'        => __( 'Error Code:', 'advanced-import' ),
+						'text'        => __( 'Contact theme author or try again', 'advanced-import' ),
+						'pluginError' => __( 'Your WordPress could not install the plugin correctly. You have to install the following plugin manually:', 'advanced-import' ),
+						'plugin'      => __( 'Plugin:', 'advanced-import' ),
+						'slug'        => __( 'Slug:', 'advanced-import' ),
 					),
 					'successImport' => array(
 						'confirmButtonText' => esc_html__( 'Visit My Site', 'advanced-import' ),
