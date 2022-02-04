@@ -227,7 +227,18 @@
 			function ( data ) {
 				if ( typeof data === 'object' && typeof data.success !== 'undefined') {
 					if( !data.success){
-						aiFail( data.data.errorMessage? data.data.errorMessage:data.data.message);
+						let errorMsg = '';
+						if( data.data.errorMessage ){
+							errorMsg = data.data.errorMessage+"<br/>";
+							errorMsg+= advanced_import_object.text.failedImport.details+"<br/>";
+							if( data.data.plugin ){
+								errorMsg+= advanced_import_object.text.failedImport.plugin+data.data.plugin+"<br/>";
+							}
+							if( data.data.slug ){
+								errorMsg+= advanced_import_object.text.failedImport.slug+data.data.slug+"<br/>";
+							}
+						}
+						aiFail( errorMsg? errorMsg:data.data.message);
 					}
 					else{
 						thisPlugin.attr( 'data-completed',1 );

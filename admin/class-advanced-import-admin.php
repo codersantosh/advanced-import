@@ -342,8 +342,11 @@ class Advanced_Import_Admin {
 						'confirmButtonText' => esc_html__( 'Ok', 'advanced-import' ),
 					),
 					'failedImport'  => array(
-						'code' => __( 'Error Code:', 'advanced-import' ),
-						'text' => __( 'Contact theme author or try again', 'advanced-import' ),
+						'code'    => __( 'Error Code:', 'advanced-import' ),
+						'text'    => __( 'Contact theme author or try again', 'advanced-import' ),
+						'details' => __( 'Your WordPress could not install the plugin correctly. You have to install the following plugin manually:', 'advanced-import' ),
+						'plugin'  => __( 'Plugin:', 'advanced-import' ),
+						'slug'    => __( 'Slug:', 'advanced-import' ),
 					),
 					'successImport' => array(
 						'confirmButtonText' => esc_html__( 'Visit My Site', 'advanced-import' ),
@@ -1656,14 +1659,17 @@ class Advanced_Import_Admin {
 						}
 					}
 
-					array_walk_recursive( $post_data['meta'], array(
-						advanced_import_elementor(),
-						'elementor_id_import'
-					) );
+					array_walk_recursive(
+						$post_data['meta'],
+						array(
+							advanced_import_elementor(),
+							'elementor_id_import',
+						)
+					);
 				}
 				/*do further filter if you need*/
 				$post_data['post_id'] = apply_filters( 'advanced_import_post_data', $post_data );
-				$post_data['ID'] = $elementor_library_id;
+				$post_data['ID']      = $elementor_library_id;
 
 				/*finally insert post data*/
 				$post_id = wp_update_post( $post_data, true );
