@@ -934,10 +934,8 @@ class Advanced_Import_Admin {
 
 		check_admin_referer( 'advanced-import' );
 
-		/*for safety.*/
-		delete_transient( 'content.json' );
-		delete_transient( 'widgets.json' );
-		delete_transient( 'options.json' );
+		/*for safety: delete_transient();*/
+		$this->reset_transient();
 
 		do_action( 'advanced_import_before_plugin_screen' );
 		?>
@@ -1835,6 +1833,8 @@ class Advanced_Import_Admin {
 								if ( $inserted_id ) {
 									$meta_val = $inserted_id;
 								}
+							} elseif ( '_elementor_data' == $meta_key ) {
+								advanced_import_elementor()->elementor_data_posts( $post_id, $meta_val );
 							}
 							/*update meta*/
 							update_post_meta( $post_id, $meta_key, $meta_val );
@@ -2324,6 +2324,9 @@ class Advanced_Import_Admin {
 		/*final wrap up of delayed posts.*/
 		$this->process_delayed_posts( true );
 
+		/*Elementor posts*/
+		advanced_import_elementor()->process_elementor_posts();
+
 		/*it includes options and menu data*/
 		$theme_options = $this->get_theme_options_json();
 
@@ -2399,6 +2402,17 @@ class Advanced_Import_Admin {
 		$this->logs[] = esc_html__( 'ERROR!!!! ', 'advanced-import' ) . $message;
 	}
 
+	public function reset_transient() {
+		delete_transient( 'content.json' );
+		delete_transient( 'widgets.json' );
+		delete_transient( 'options.json' );
+		delete_transient( 'delayed_posts' );
+		delete_transient( 'imported_term_ids' );
+		delete_transient( 'imported_post_ids' );
+		delete_transient( 'post_orphans' );
+		delete_transient( 'adi_elementor_data_posts' );
+	}
+
 	/*
 		Callback function to completed
 	 * Show Completed Message
@@ -2420,10 +2434,9 @@ class Advanced_Import_Admin {
 		$wp_filesystem->rmdir( ADVANCED_IMPORT_TEMP, true );
 
 		set_theme_mod( 'advanced_import_setup_complete', time() );
+
 		/*delete_transient();*/
-		delete_transient( 'content.json' );
-		delete_transient( 'widgets.json' );
-		delete_transient( 'options.json' );
+		$this->reset_transient();
 
 		$message  = '<div class="ai-notification-title">';
 		$message .= '<p>' . esc_html__( 'Your Website is Ready!', 'advanced-import' ) . '</p>';
