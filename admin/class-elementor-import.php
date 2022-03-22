@@ -106,8 +106,8 @@ if ( ! class_exists( 'Advanced_Import_Elementor' ) ) {
 			if ( ! is_array( $el_posts ) ) {
 				$el_posts = array();
 			}
-			if ( $el_post_id && $meta_val) {
-				$el_posts[$el_post_id] = $meta_val;
+			if ( $el_post_id && $meta_val ) {
+				$el_posts[ $el_post_id ] = $meta_val;
 				set_transient( 'adi_elementor_data_posts', $el_posts, 60 * 60 * 24 );
 			}
 			return $el_posts;
@@ -141,8 +141,10 @@ if ( ! class_exists( 'Advanced_Import_Elementor' ) ) {
 
 			/*Terms IDS*/
 			$replace_post_ids = apply_filters(
-				'advanced_import_elementor_data_replace_post_ids',
+				'advanced_import_replace_post_ids',
 				array(
+					'image_id',
+					'thumbnail_id',
 					'page_id',
 					'post_id',
 				)
@@ -150,7 +152,7 @@ if ( ! class_exists( 'Advanced_Import_Elementor' ) ) {
 
 			/*Terms IDS*/
 			$replace_term_ids = apply_filters(
-				'advanced_import_elementor_data_replace_term_ids',
+				'advanced_import_replace_term_ids',
 				array(
 					'acm_authors_list',
 					'categories_selected',
@@ -208,22 +210,22 @@ if ( ! class_exists( 'Advanced_Import_Elementor' ) ) {
 			return wp_json_encode( $elementor_data );
 		}
 
-        /**
-         * Change post and term id related to elementor meta to new id
-         *
-         * @param array $item    current array of demo list.
-         * @param string $key
-         * @return string
-         */
-        public function process_elementor_posts(){
-            $el_posts = $this->elementor_data_posts();
-            if( is_array($el_posts) && !empty( $el_posts)){
-                foreach ( $el_posts as $el_post=>$el_data){
-                    $el_data = $this->elementor_data($el_data);
-                    update_post_meta( $el_post, '_elementor_data', $el_data );
-                }
-            }
-        }
+		/**
+		 * Change post and term id related to elementor meta to new id
+		 *
+		 * @param array $item    current array of demo list.
+		 * @param string $key
+		 * @return string
+		 */
+		public function process_elementor_posts() {
+			$el_posts = $this->elementor_data_posts();
+			if ( is_array( $el_posts ) && ! empty( $el_posts ) ) {
+				foreach ( $el_posts as $el_post => $el_data ) {
+					$el_data = $this->elementor_data( $el_data );
+					update_post_meta( $el_post, '_elementor_data', $el_data );
+				}
+			}
+		}
 	}
 }
 

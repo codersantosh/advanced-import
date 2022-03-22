@@ -1718,7 +1718,7 @@ class Advanced_Import_Admin {
 						}
 					}
 
-					array_walk_recursive( $post_data['meta'], array( advanced_import_elementor(), 'elementor_id_import' ) );
+					//                  array_walk_recursive( $post_data['meta'], array( advanced_import_elementor(), 'elementor_id_import' ) );
 
 					/*todo gutenberg and page builders*/
 
@@ -1867,16 +1867,25 @@ class Advanced_Import_Admin {
 
 									/*add the term meta.*/
 									if ( $term_id && ! empty( $term['meta'] ) && is_array( $term['meta'] ) ) {
+
+										$replace_post_ids = apply_filters(
+											'advanced_import_replace_post_ids',
+											array(
+												'image_id',
+												'thumbnail_id',
+												'author_picture',
+											)
+										);
 										foreach ( $term['meta'] as $meta_key => $meta_val ) {
 											// we have to replace certain meta_key/meta_val
 											// e.g. thumbnail id from woocommerce product categories.
-											switch ( $meta_key ) {
-												case 'thumbnail_id':
-													if ( $new_meta_val = $this->imported_post_id( $meta_val ) ) {
-														/*use this new id.*/
-														$meta_val = $new_meta_val;
-													}
-													break;
+
+											if ( in_array( $meta_key, $replace_post_ids ) ) {
+
+												if ( $new_meta_val = $this->imported_post_id( $meta_val ) ) {
+													/*use this new id.*/
+													$meta_val = $new_meta_val;
+												}
 											}
 											update_term_meta( $term_id, $meta_key, $meta_val );
 										}
