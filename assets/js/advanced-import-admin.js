@@ -597,7 +597,7 @@
 			'.ai-wp-reset',
 			function(e) {
 				e.preventDefault();
-
+				let $this    = $( this );
 				Swal.fire(
 					{
 						title: advanced_import_object.text.confirmReset.title,
@@ -613,7 +613,40 @@
 				).then(
 					(result) => {
 						if (result.value) {
-							window.location.href = $( '.ai-wp-reset' ).attr( 'href' );
+							$.ajax(
+								{
+									type: 'POST',
+									url: advanced_import_object.ajaxurl,
+									data: {
+										action: 'before_reset',
+										_wpnonce: $this.siblings( 'input[name=advanced-import-reset]' ).val(),
+										_wp_http_referer: $this.siblings( 'input[name=_wp_http_referer]' ).val(),
+									},
+									beforeSend: function(xhr) {
+
+										aiToast.fire(
+											{
+												type: 'info',
+												html: advanced_import_object.text.confirmReset.resetting
+											}
+										);
+										aiToast.showLoading();
+									},
+								}
+							).done(
+								function ( data ) {
+									if ( ! data.success ) {
+										aiFail( data.data.message );
+										return false
+									} else{
+										window.location.href = $( '.ai-wp-reset' ).attr( 'href' );
+									}
+								}
+							).fail(
+								function (jqXHR, textStatus, errorThrown) {
+									aiFail( '', jqXHR, textStatus, errorThrown );
+								}
+							);
 						}
 					}
 				)

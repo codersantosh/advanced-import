@@ -71,15 +71,13 @@ class Advanced_Import_Reset_WordPress {
 	 * We may add other plugins after testing/reported
 	 */
 	private function deactivate_plugins() {
-		if ( $this->can_reset() ) {
-			include_once ABSPATH . 'wp-admin/includes/plugin.php';
-			if ( ! function_exists( 'deactivate_plugins' ) ) {
-				return;
-			}
+		include_once ABSPATH . 'wp-admin/includes/plugin.php';
+		if ( ! function_exists( 'deactivate_plugins' ) ) {
+			return;
+		}
 
-			if ( is_plugin_active( 'elementor/elementor.php' ) ) {
-				deactivate_plugins( 'elementor/elementor.php' );
-			}
+		if ( is_plugin_active( 'elementor/elementor.php' ) ) {
+			deactivate_plugins( 'elementor/elementor.php' );
 		}
 
 	}
@@ -103,10 +101,6 @@ class Advanced_Import_Reset_WordPress {
 			if ( ! empty( $hide_notice ) && 'reset_notice' == $hide_notice ) {
 				advanced_import_update_option( 'advanced_import_reset_notice', 1 );
 			}
-		}
-		/*Deactivate troubleshoot plugins before reset*/
-		if ( $this->can_reset() ) {
-			$this->deactivate_plugins();
 		}
 	}
 
@@ -215,7 +209,7 @@ class Advanced_Import_Reset_WordPress {
 			?>
 			<div id="message" class="updated ai-import-message">
 				<p><?php _e( '<strong>WordPress Reset</strong> &#8211; If no important data on your site. You can reset the WordPress back to default again!', 'advanced-import' ); ?></p>
-				<p class="submit"><a href="<?php echo esc_url( $reset_url ); ?>" class="button button-primary ai-wp-reset"><?php esc_html_e( 'Run the Reset Wizard', 'advanced-import' ); ?></a> <a class="button-secondary skip" href="<?php echo esc_url( wp_nonce_url( add_query_arg( 'advanced-import-hide-notice', 'reset_notice', $current_url ), 'advanced_import_hide_notice_nonce', '_advanced_import_notice_nonce' ) ); ?>"><?php esc_attr_e( 'Hide this notice', 'advanced-import' ); ?></a></p>
+				<p class="submit"><?php wp_nonce_field( 'advanced-import-reset', 'advanced-import-reset' ); ?><a href="<?php echo esc_url( $reset_url ); ?>" class="button button-primary ai-wp-reset"><?php esc_html_e( 'Run the Reset Wizard', 'advanced-import' ); ?></a> <a class="button-secondary skip" href="<?php echo esc_url( wp_nonce_url( add_query_arg( 'advanced-import-hide-notice', 'reset_notice', $current_url ), 'advanced_import_hide_notice_nonce', '_advanced_import_notice_nonce' ) ); ?>"><?php esc_attr_e( 'Hide this notice', 'advanced-import' ); ?></a></p>
 			</div>
 			<?php
 		} elseif ( isset( $_GET['reset'] ) && 'true' === $_GET['reset'] ) {
@@ -226,6 +220,31 @@ class Advanced_Import_Reset_WordPress {
 			</div>
 			<?php
 		}
+	}
+
+	/**
+	 * Before Reset Ajax callback
+	 */
+	public function before_reset() {
+		/*check for security*/
+		if ( ! current_user_can( 'upload_files' ) ) {
+			wp_send_json_error(
+				array(
+					'message' => esc_html__( 'Sorry, you are not allowed to install demo on this site.', 'advanced-import' ),
+				)
+			);
+		}
+		check_admin_referer( 'advanced-import-reset' );
+
+		/*Deactivate troubleshoot plugins before reset*/
+		$this->deactivate_plugins();
+
+		do_action( 'advanced_import_before_reset' );
+		wp_send_json_success(
+			array(
+				'message' => esc_html__( 'Success', 'advanced-import' ),
+			)
+		);
 	}
 
 

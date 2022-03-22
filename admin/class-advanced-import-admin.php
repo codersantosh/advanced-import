@@ -336,6 +336,7 @@ class Advanced_Import_Admin {
 						'text'              => __( "You won't be able to revert this!", 'advanced-import' ),
 						'confirmButtonText' => esc_html__( 'Yes, Reset', 'advanced-import' ),
 						'cancelButtonText'  => esc_html__( 'Cancel', 'advanced-import' ),
+						'resetting'         => esc_html__( 'Resetting! Starting WordPress in Default Mode.', 'advanced-import' ),
 					),
 					'resetSuccess'  => array(
 						'title'             => esc_html__( 'Reset Successful', 'advanced-import' ),
@@ -2605,7 +2606,7 @@ class Advanced_Import_Admin {
 				'content' =>
 					'<h2>' . __( '<strong>WordPress Reset</strong>', 'advanced-import' ) . '</h2>' .
 					'<p>' . __( 'If no important data on your site. You can reset the WordPress back to default again!', 'advanced-import' ) . '</p>' .
-					'<p class="submit"><a href="' . esc_url( $reset_url ) . '" class="button button-primary ai-wp-reset">' . __( 'Run the Reset Wizard', 'advanced-import' ) . '</a></p>',
+					'<p class="submit">' . wp_nonce_field( 'advanced-import-reset', 'advanced-import-reset', true, false ) . '<a href="' . esc_url( $reset_url ) . '" class="button button-primary ai-wp-reset">' . __( 'Run the Reset Wizard', 'advanced-import' ) . '</a></p>',
 			)
 		);
 
