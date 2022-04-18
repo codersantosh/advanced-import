@@ -2637,6 +2637,23 @@ class Advanced_Import_Admin {
 			'<p><a href="' . 'https://wordpress.org/plugins/advanced-export/' . '" target="_blank">' . __( 'Advanced Export', 'advanced-import' ) . '</a></p>' .
 			'<p><a href="' . 'https://wordpress.org/plugins/advanced-import/' . '" target="_blank">' . __( 'Advanced Import', 'advanced-import' ) . '</a></p>'
 		);
+
+		global $advanced_import_tracking;
+		ob_start();
+		$advanced_import_tracking->admin_notice( true );
+		$has_admin_notice = ob_get_contents();
+		ob_end_clean();
+		if ( $has_admin_notice ) {
+			$has_admin_notice = '<h2>' . __( '<strong>Allow Track</strong>', 'advanced-import' ) . '</h2>' . $has_admin_notice;
+			$screen->add_help_tab(
+				array(
+					'id'      => 'ai_help_tab_track',
+					'title'   => __( 'Allow Track', 'advanced-import' ),
+					'content' => $has_admin_notice,
+				)
+			);
+		}
+
 	}
 }
 

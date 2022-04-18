@@ -179,6 +179,7 @@ class Advanced_Import {
 		/**
 		 * The class responsible for defining all actions that occur in the admin area.
 		 */
+		require_once ADVANCED_IMPORT_PATH . 'admin/class-advanced-import-tracking.php';
 		require_once ADVANCED_IMPORT_PATH . 'admin/class-advanced-import-admin.php';
 		require_once ADVANCED_IMPORT_PATH . 'admin/class-elementor-import.php';
 
