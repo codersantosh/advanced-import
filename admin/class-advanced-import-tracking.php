@@ -4,7 +4,7 @@
  *
  * @package     Advanced Import
  * @subpackage  Admin
- * @since       3.2.1
+ * @since       1.3.6
  */
 
 // Exit if accessed directly
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Agent Usage tracking
  *
- * @since  3.2.1
+ * @since  1.3.6
  * @return void
  */
 class Advanced_Import_Tracking {
@@ -39,7 +39,7 @@ class Advanced_Import_Tracking {
 	 * allow-tracking is set from $this->get_opt_data()
 	 * Other from opt key
 	 *
-	 * @since  3.2.1
+	 * @since  1.3.6
 	 * @return void
 	 */
 	public function __construct() {
@@ -64,7 +64,7 @@ class Advanced_Import_Tracking {
 	/**
 	 * Set up WordPress hooks.
 	 *
-	 * @since  3.2.1
+	 * @since  1.3.6
 	 * @return void
 	 */
 	public function init() {
@@ -80,7 +80,7 @@ class Advanced_Import_Tracking {
 	 * Update agents.
      * Run once in the lifetime.
 	 *
-	 * @since  3.2.1
+	 * @since  1.3.6
 	 * @return void
 	 */
 	public function do_agents() {
@@ -120,11 +120,11 @@ class Advanced_Import_Tracking {
 	/**
 	 * Is this active agent
 	 *
-	 * @since  3.2.1
+	 * @since  1.3.6
 	 * @return boolean
 	 */
 	private function is_active_agent() {
-		if ( $this->slug == $this->get_opt_data( $this->agent_active_opt_key, $this->slug ) ) {
+		if ( $this->slug == $this->get_opt_data( $this->agent_active_opt_key ) ) {
 			return true;
 		}
 		return false;
@@ -134,7 +134,7 @@ class Advanced_Import_Tracking {
 	/**
 	 * Update secret keyy
 	 *
-	 * @since  3.2.1
+	 * @since  1.3.6
 	 * @return void
 	 */
 	private function update_secret_key( $res ) {
@@ -152,7 +152,7 @@ class Advanced_Import_Tracking {
 	 * get secret key from engine
 	 * run on agent activation.
 	 *
-	 * @since  3.2.1
+	 * @since  1.3.6
 	 * @return void
 	 */
 	public function do_handshake() {
@@ -174,25 +174,23 @@ class Advanced_Import_Tracking {
 	}
 
 	/**
-	 *  Customize Default Options
+	 * Default Options
 	 *
 	 * @param null
 	 * @return array $advanced_import_default_options
 	 *
-	 * @since Advanced 1.2.0
+	 * @since  1.3.6
 	 */
 	private function default_options() {
-		$default_theme_options = array(
+		return array(
 			'allow-tracking' => false,
 		);
-
-		return apply_filters( 'advanced_import_default_options', $default_theme_options );
 	}
 
 	/**
 	 * Get option.
 	 *
-	 * @since  3.2.1
+	 * @since  1.3.6
 	 * @return array
 	 */
 	private function get_opt_data( $key = '' ) {
@@ -215,14 +213,15 @@ class Advanced_Import_Tracking {
 	/**
 	 * Update options.
 	 *
-	 * @since  3.2.1
+	 * @since  1.3.6
 	 * @return array
 	 */
 	private function update_opt_data( $key, $val ) {
 		$helper_options = json_decode( get_option( 'advanced_import_settings_options' ), true );
-		if ( ! isset( $helper_options[ $key ] ) || ! $helper_options[ $key ] ) {
-			$helper_options[ $key ] = $val;
-		}
+        if ( !is_array($helper_options)) {
+            $helper_options = array();
+        }
+        $helper_options[ $key ] = $val;
 		update_option(
 			'advanced_import_settings_options',
 			wp_json_encode( $helper_options )
@@ -232,7 +231,7 @@ class Advanced_Import_Tracking {
 	/**
 	 * Gather data to send to engine.
 	 *
-	 * @since  3.2.1
+	 * @since  1.3.6
 	 * @return array
 	 */
 	private function get_data() {
@@ -264,7 +263,7 @@ class Advanced_Import_Tracking {
 	 *
 	 * @access private
 	 *
-	 * @since  3.2.1
+	 * @since  1.3.6
 	 * @return void
 	 */
 	private function setup_data() {
@@ -284,7 +283,7 @@ class Advanced_Import_Tracking {
 	 * @param  bool $override If we should override the tracking setting.
 	 * @param  bool $is_handshake If it is just handshake to get secret key.
 	 *
-	 * @since  3.2.1
+	 * @since  1.3.6
 	 * @return bool
 	 */
 	public function do_post( $override = false, $is_handshake = false ) {
@@ -368,7 +367,7 @@ class Advanced_Import_Tracking {
 	/**
 	 * Schedule a weekly tracking
 	 *
-	 * @since  3.2.1
+	 * @since  1.3.6
 	 * @return void
 	 */
 	public function schedule_send() {
@@ -380,7 +379,7 @@ class Advanced_Import_Tracking {
 	/**
 	 * Update last send
 	 *
-	 * @since  3.2.1
+	 * @since  1.3.6
 	 * @return void
 	 */
 	public function update_last_send() {
@@ -391,7 +390,7 @@ class Advanced_Import_Tracking {
 	/**
 	 * Get last send
 	 *
-	 * @since  3.2.1
+	 * @since  1.3.6
 	 * @return string
 	 */
 	public function get_last_send() {
@@ -402,7 +401,7 @@ class Advanced_Import_Tracking {
 	/**
 	 * Update hide notice
 	 *
-	 * @since  3.2.1
+	 * @since  1.3.6
 	 * @return void
 	 */
 	public function update_hide_tracking_notice( $val = false ) {
@@ -412,7 +411,7 @@ class Advanced_Import_Tracking {
 	/**
 	 * Get hide notice
 	 *
-	 * @since  3.2.1
+	 * @since  1.3.6
 	 * @return boolean
 	 */
 	public function get_hide_tracking_notice() {
@@ -423,7 +422,7 @@ class Advanced_Import_Tracking {
 	/**
 	 * Check if we can show tracking notice to user.
 	 *
-	 * @since  3.2.1
+	 * @since  1.3.6
 	 * @return boolean
 	 */
 	public function can_show_notice() {
@@ -454,7 +453,7 @@ class Advanced_Import_Tracking {
 	 *
 	 * Returns an empty string if it cannot generate a URL.
 	 *
-	 * @since 3.2.1
+	 * @since 1.3.6
 	 * @return string
 	 */
 	private function get_current_admin_url() {
@@ -472,7 +471,7 @@ class Advanced_Import_Tracking {
 	 * Display the admin notice to users.
 	 *
 	 * @return void
-	 *@since  3.2.1
+	 * @since  1.3.6
 	 */
 	public function admin_notice( $is_help = false ) {
 
