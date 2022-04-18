@@ -36,7 +36,7 @@ class Advanced_Import_Tracking {
 
 	/**
 	 * Get things going
-	 * allow-tracking is set from advanced_import_get_options
+	 * allow-tracking is set from $this->get_opt_data()
 	 * Other from opt key
 	 *
 	 * @since  3.2.1
@@ -50,11 +50,12 @@ class Advanced_Import_Tracking {
 		$this->version    = '1.0.0';
 		/*Changed with the plugin end*/
 
-		$this->secret_opt_key       = $this->slug . '_agent_secret_key';
-		$this->last_send_opt_key    = $this->slug . '_agent_last_send';
-		$this->hide_notice_opt_key  = $this->slug . '_agent_hide_notice';
-		$this->agents_opt_key       = 'agent_' . md5( $this->remote_url );
-		$this->agent_active_opt_key = $this->agents_opt_key . '_active';
+		$this->secret_opt_key       = 'agent_secret_key';
+		$this->last_send_opt_key    = 'agent_last_send';
+		$this->hide_notice_opt_key  = 'agent_hide_notice';
+		$this->agent_active_opt_key = 'is_active_this_track';
+
+		$this->agents_opt_key = 'agent_' . md5( $this->remote_url );/*unique per remote url*/
 
 		$this->init();
 
@@ -76,7 +77,8 @@ class Advanced_Import_Tracking {
 	}
 
 	/**
-	 * Update agents
+	 * Update agents.
+     * Run once in the lifetime.
 	 *
 	 * @since  3.2.1
 	 * @return void
@@ -90,7 +92,7 @@ class Advanced_Import_Tracking {
 
 		$installed_agents[ $this->slug ] = $this->version;
 
-		$active_agent = get_option( $this->agent_active_opt_key, '' );
+		$active_agent = $this->get_opt_data( $this->agent_active_opt_key, '' );
 
 		if ( ! $active_agent ) {
 			$active_agent = $this->slug;
@@ -106,8 +108,12 @@ class Advanced_Import_Tracking {
 			}
 		}
 
+		advanced_import_add_installed_time();
+
 		// register this agent locally.
-		update_option( $this->agent_active_opt_key, $active_agent );
+		$this->update_opt_data( $this->agent_active_opt_key, $active_agent );
+
+		// register agent data globally.
 		update_option( $this->agents_opt_key, $installed_agents );
 	}
 
@@ -118,7 +124,7 @@ class Advanced_Import_Tracking {
 	 * @return boolean
 	 */
 	private function is_active_agent() {
-		if ( $this->slug == get_option( $this->agent_active_opt_key, $this->slug ) ) {
+		if ( $this->slug == $this->get_opt_data( $this->agent_active_opt_key, $this->slug ) ) {
 			return true;
 		}
 		return false;
@@ -138,7 +144,7 @@ class Advanced_Import_Tracking {
 		if ( $get_secret_key && is_array( $get_secret_key ) && isset( $get_secret_key['secret_key'] ) ) {
 			$secret_key = $get_secret_key['secret_key'];
 		}
-		update_option( $this->secret_opt_key, sanitize_text_field( $secret_key ) );
+		$this->update_opt_data( $this->secret_opt_key, sanitize_text_field( $secret_key ) );
 	}
 
 	/**
@@ -150,7 +156,7 @@ class Advanced_Import_Tracking {
 	 * @return void
 	 */
 	public function do_handshake() {
-		$secret_key = get_option( $this->secret_opt_key );
+		$secret_key = $this->get_opt_data( $this->secret_opt_key );
 
 		if ( ! empty( $secret_key ) ) {
 			// secret_key already exists.
@@ -165,6 +171,62 @@ class Advanced_Import_Tracking {
 
 		$this->update_secret_key( $get_secret_key );
 
+	}
+
+	/**
+	 *  Customize Default Options
+	 *
+	 * @param null
+	 * @return array $advanced_import_default_options
+	 *
+	 * @since Advanced 1.2.0
+	 */
+	private function default_options() {
+		$default_theme_options = array(
+			'allow-tracking' => false,
+		);
+
+		return apply_filters( 'advanced_import_default_options', $default_theme_options );
+	}
+
+	/**
+	 * Get option.
+	 *
+	 * @since  3.2.1
+	 * @return array
+	 */
+	private function get_opt_data( $key = '' ) {
+		$advanced_import_options = json_decode( get_option( 'advanced_import_settings_options' ), true );
+
+		$advanced_import_default_options = $this->default_options();
+		if ( ! empty( $key ) ) {
+			if ( isset( $advanced_import_options[ $key ] ) ) {
+				return $advanced_import_options[ $key ];
+			}
+			return isset( $advanced_import_default_options[ $key ] ) ? $advanced_import_default_options[ $key ] : '';
+		} else {
+			if ( ! is_array( $advanced_import_options ) ) {
+				$advanced_import_options = array();
+			}
+			return array_merge( $advanced_import_default_options, $advanced_import_options );
+		}
+	}
+
+	/**
+	 * Update options.
+	 *
+	 * @since  3.2.1
+	 * @return array
+	 */
+	private function update_opt_data( $key, $val ) {
+		$helper_options = json_decode( get_option( 'advanced_import_settings_options' ), true );
+		if ( ! isset( $helper_options[ $key ] ) || ! $helper_options[ $key ] ) {
+			$helper_options[ $key ] = $val;
+		}
+		update_option(
+			'advanced_import_settings_options',
+			wp_json_encode( $helper_options )
+		);
 	}
 
 	/**
@@ -209,7 +271,7 @@ class Advanced_Import_Tracking {
 		$data = array();
 
 		$data['agent_data'] = maybe_serialize( $this->get_data() );
-		$data['secret_key'] = get_option( $this->secret_opt_key );
+		$data['secret_key'] = $this->get_opt_data( $this->secret_opt_key );
 
 		$this->data = $data;
 	}
@@ -227,7 +289,7 @@ class Advanced_Import_Tracking {
 	 */
 	public function do_post( $override = false, $is_handshake = false ) {
 
-		if ( ! advanced_import_get_options( 'allow-tracking' ) && ! $override ) {
+		if ( ! $this->get_opt_data( 'allow-tracking' ) && ! $override ) {
 			return false;
 		}
 
@@ -293,16 +355,12 @@ class Advanced_Import_Tracking {
 		/*Security check*/
 		check_admin_referer( $this->slug );
 
-		$g_options = advanced_import_get_options();
-
 		if ( 1 == $_GET[ esc_attr( $this->slug ) . '_tracking' ] ) {
-			$g_options['allow-tracking'] = true;
+			$this->update_opt_data( 'allow-tracking', true );
 			$this->do_post( true );
 		} else {
-			$g_options['allow-tracking'] = false;
+			$this->update_opt_data( 'allow-tracking', false );
 		}
-
-		update_option( 'advanced_import_settings_options', $g_options );
 
 		$this->update_hide_tracking_notice( true );
 	}
@@ -326,7 +384,8 @@ class Advanced_Import_Tracking {
 	 * @return void
 	 */
 	public function update_last_send() {
-		update_option( $this->last_send_opt_key, time() );
+
+		$this->update_opt_data( $this->last_send_opt_key, time() );
 	}
 
 	/**
@@ -336,7 +395,7 @@ class Advanced_Import_Tracking {
 	 * @return string
 	 */
 	public function get_last_send() {
-		return get_option( $this->last_send_opt_key );
+		return $this->get_opt_data( $this->last_send_opt_key );
 
 	}
 
@@ -347,7 +406,7 @@ class Advanced_Import_Tracking {
 	 * @return void
 	 */
 	public function update_hide_tracking_notice( $val = false ) {
-		update_option( $this->hide_notice_opt_key, $val );
+		$this->update_opt_data( $this->hide_notice_opt_key, $val );
 	}
 
 	/**
@@ -357,7 +416,7 @@ class Advanced_Import_Tracking {
 	 * @return boolean
 	 */
 	public function get_hide_tracking_notice() {
-		return get_option( $this->last_send_opt_key );
+		return $this->get_opt_data( $this->last_send_opt_key );
 
 	}
 
@@ -368,10 +427,15 @@ class Advanced_Import_Tracking {
 	 * @return boolean
 	 */
 	public function can_show_notice() {
+
+		if ( $this->get_opt_data( 'installed_time' ) > strtotime( '-3 day' ) ) {
+			return false;
+		}
+
 		if ( $this->get_hide_tracking_notice() ) {
 			return false;
 		}
-		if ( advanced_import_get_options( 'allow-tracking' ) ) {
+		if ( $this->get_opt_data( 'allow-tracking' ) ) {
 			return false;
 		}
 		if ( ! current_user_can( 'manage_options' ) ) {
@@ -409,11 +473,11 @@ class Advanced_Import_Tracking {
 	 *
 	 * @return void
 	 *@since  3.2.1
-     */
+	 */
 	public function admin_notice( $is_help = false ) {
 
 		if ( ! $this->can_show_notice() ) {
-			           return;
+			return;
 		}
 		global $current_user;
 
