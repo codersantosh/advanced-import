@@ -6,7 +6,7 @@ Tags: import, advanced import, demo import, theme import, widget import, customi
 Requires at least: 5.0
 Tested up to: 5.9
 Requires PHP: 5.6.20
-Stable tag: 1.3.5
+Stable tag: 1.3.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -223,6 +223,10 @@ Yes, many themes are using this plugin, for an example, you can look on [CosmosW
 6. The frontend of Opus Blog after Import
 
 == Changelog ==
+
+= 1.3.6 - 2022-04-27 =
+* Updated : Reset plugin via ajax
+* Updated : Elementor imports in some cases
 
 = 1.3.5 - 2022-02-04 =
 * Added :  Plugin Errors Details
