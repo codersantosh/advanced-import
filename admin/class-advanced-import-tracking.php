@@ -415,7 +415,7 @@ class Advanced_Import_Tracking {
 	 * @return boolean
 	 */
 	public function get_hide_tracking_notice() {
-		return $this->get_opt_data( $this->last_send_opt_key );
+		return $this->get_opt_data( $this->hide_notice_opt_key );
 
 	}
 
