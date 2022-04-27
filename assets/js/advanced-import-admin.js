@@ -618,7 +618,7 @@
 									type: 'POST',
 									url: advanced_import_object.ajaxurl,
 									data: {
-										action: 'before_reset',
+										action: 'advanced_import_before_reset',
 										_wpnonce: $this.siblings( 'input[name=advanced-import-reset]' ).val(),
 										_wp_http_referer: $this.siblings( 'input[name=_wp_http_referer]' ).val(),
 									},

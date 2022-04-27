@@ -249,7 +249,7 @@ class Advanced_Import {
 		$this->loader->add_action( 'wp_loaded', advanced_import_reset_wordpress(), 'hide_reset_notice', -1 );
 		$this->loader->add_action( 'admin_init', advanced_import_reset_wordpress(), 'reset_wizard_actions', -1 );
 		$this->loader->add_action( 'admin_notices', advanced_import_reset_wordpress(), 'reset_wizard_notice', -1 );
-		$this->loader->add_action( 'wp_ajax_before_reset', advanced_import_reset_wordpress(), 'before_reset' );
+		$this->loader->add_action( 'wp_ajax_advanced_import_before_reset', advanced_import_reset_wordpress(), 'before_reset' );
 
 	}
 
