@@ -175,6 +175,7 @@ class Advanced_Import {
 		 * of the plugin.
 		 */
 		require_once ADVANCED_IMPORT_PATH . 'includes/functions-advanced-import.php';
+		require_once ADVANCED_IMPORT_PATH . 'includes/class-advanced-import-cron.php';
 
 		/**
 		 * The class responsible for defining all actions that occur in the admin area.
