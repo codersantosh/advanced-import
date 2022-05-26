@@ -224,9 +224,10 @@ Yes, many themes are using this plugin, for an example, you can look on [CosmosW
 
 == Changelog ==
 
-= 1.3.7 - 2022-05-25 =
+= 1.3.7 - 2022-05-26 =
 * Added :  Cron job
 * Updated : Tested up WordPress 6
+* Fixed : Elementor imports in some cases
 
 = 1.3.6 - 2022-04-27 =
 * Updated : Reset plugin via ajax
