@@ -207,7 +207,7 @@ if ( ! class_exists( 'Advanced_Import_Elementor' ) ) {
 				}
 			}
 
-			return wp_json_encode( $elementor_data );
+			return $elementor_data;
 		}
 
 		/**

@@ -65,7 +65,7 @@ function advanced_import_add_log( $entry, $file = 'advanced-import.log', $mode =
 	}
 
 	$file  = fopen( $file, $mode );
-	$bytes = fwrite( $file, current_time( 'mysql' ) . '::' . $entry . "\n" );
+	$bytes = fwrite( $file, $entry . "\n" );
 	fclose( $file );
 	return $bytes;
 }

@@ -1468,81 +1468,47 @@ class Advanced_Import_Admin {
 			}
 		}
 
-		/*check if already exists by post_name*/
-		if ( empty( $post_data['post_title'] ) && ! empty( $post_data['post_name'] ) ) {
-			global $wpdb;
-			$sql   = "
-					SELECT ID, post_name, post_parent, post_type
-					FROM $wpdb->posts
-					WHERE post_name = %s
-					AND post_type = %s
-				";
-			$pages = $wpdb->get_results(
-				$wpdb->prepare(
-					$sql,
-					array(
-						$post_data['post_name'],
-						$post_type,
-					)
-				),
-				OBJECT_K
-			);
-
-			$foundid = 0;
-			foreach ( (array) $pages as $page ) {
-				if ( $page->post_name == $post_data['post_name'] && empty( $page->post_title ) ) {
-					$foundid = $page->ID;
-				}
-			}
-
-			/*if we have found id by post_name, imported_post_id and return*/
-			if ( $foundid ) {
-				$this->imported_post_id( $post_data['post_id'], $foundid );
-				return true;
-			}
-		}
-
 		/*
 		check if already exists by post_name and post_title*/
 		/*don't use post_exists because it will dupe up on media with same name but different slug*/
-		if ( ! empty( $post_data['post_title'] ) && ! empty( $post_data['post_name'] ) ) {
-			global $wpdb;
-			$sql   = "
-                        SELECT ID, post_name, post_parent, post_type
-                        FROM $wpdb->posts
-                        WHERE post_name = %s
-                        AND post_title = %s
-                        AND post_type = %s
-					";
-			$pages = $wpdb->get_results(
-				$wpdb->prepare(
-					$sql,
-					array(
-						$post_data['post_name'],
-						$post_data['post_title'],
-						$post_type,
-					)
-				),
-				OBJECT_K
-			);
-
-			$foundid = 0;
-			foreach ( (array) $pages as $page ) {
-				if ( $page->post_name == $post_data['post_name'] ) {
-					$foundid = $page->ID;
-				}
-			}
-
-			/*if we have found id by post_name and post_title, imported_post_id and return*/
-			$elementor_library_id = '';
-			if ( $foundid && 'elementor_library' != $post_type ) {
-				$this->imported_post_id( $post_data['post_id'], $foundid );
-				return true;
-			}
-			if ( $foundid && 'elementor_library' == $post_type ) {
-				$elementor_library_id = $foundid;
-			}
-		}
+//		if ( ! empty( $post_data['post_title'] ) && ! empty( $post_data['post_name'] ) ) {
+//			global $wpdb;
+//			$sql   = "
+//                        SELECT ID, post_name, post_parent, post_type
+//                        FROM $wpdb->posts
+//                        WHERE post_name = %s
+//                        AND post_title = %s
+//                        AND post_type = %s
+//					";
+//			$pages = $wpdb->get_results(
+//				$wpdb->prepare(
+//					$sql,
+//					array(
+//						$post_data['post_name'],
+//						$post_data['post_title'],
+//						$post_type,
+//					)
+//				),
+//				OBJECT_K
+//			);
+//
+//			$foundid = 0;
+//			foreach ( (array) $pages as $page ) {
+//				if ( $page->post_name == $post_data['post_name'] ) {
+//					$foundid = $page->ID;
+//				}
+//			}
+//
+//			/*if we have found id by post_name and post_title, imported_post_id and return*/
+//			$elementor_library_id = '';
+//			if ( $foundid && 'elementor_library' != $post_type ) {
+//				$this->imported_post_id( $post_data['post_id'], $foundid );
+//				return true;
+//			}
+//			if ( $foundid && 'elementor_library' == $post_type ) {
+//				$elementor_library_id = $foundid;
+//			}
+//		}
 
 		/*
 		 * todo it may not required
