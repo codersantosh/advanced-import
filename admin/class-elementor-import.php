@@ -118,7 +118,7 @@ if ( ! class_exists( 'Advanced_Import_Elementor' ) ) {
 		 *
 		 * @param array $item    current array of demo list.
 		 * @param string $key
-		 * @return string
+		 * @return array
 		 */
 		public function elementor_data( $elementor_data ) {
 
@@ -215,7 +215,7 @@ if ( ! class_exists( 'Advanced_Import_Elementor' ) ) {
 		 *
 		 * @param array $item    current array of demo list.
 		 * @param string $key
-		 * @return string
+		 * @return void
 		 */
 		public function process_elementor_posts() {
 			$el_posts = $this->elementor_data_posts();

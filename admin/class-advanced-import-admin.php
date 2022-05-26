@@ -1468,47 +1468,38 @@ class Advanced_Import_Admin {
 			}
 		}
 
-		/*
-		check if already exists by post_name and post_title*/
+        $foundid = 0;
+
+        /*
+        check if already exists by post_name and post_title*/
 		/*don't use post_exists because it will dupe up on media with same name but different slug*/
-//		if ( ! empty( $post_data['post_title'] ) && ! empty( $post_data['post_name'] ) ) {
-//			global $wpdb;
-//			$sql   = "
-//                        SELECT ID, post_name, post_parent, post_type
-//                        FROM $wpdb->posts
-//                        WHERE post_name = %s
-//                        AND post_title = %s
-//                        AND post_type = %s
-//					";
-//			$pages = $wpdb->get_results(
-//				$wpdb->prepare(
-//					$sql,
-//					array(
-//						$post_data['post_name'],
-//						$post_data['post_title'],
-//						$post_type,
-//					)
-//				),
-//				OBJECT_K
-//			);
-//
-//			$foundid = 0;
-//			foreach ( (array) $pages as $page ) {
-//				if ( $page->post_name == $post_data['post_name'] ) {
-//					$foundid = $page->ID;
-//				}
-//			}
-//
-//			/*if we have found id by post_name and post_title, imported_post_id and return*/
-//			$elementor_library_id = '';
-//			if ( $foundid && 'elementor_library' != $post_type ) {
-//				$this->imported_post_id( $post_data['post_id'], $foundid );
-//				return true;
-//			}
-//			if ( $foundid && 'elementor_library' == $post_type ) {
-//				$elementor_library_id = $foundid;
-//			}
-//		}
+		if ( ! empty( $post_data['post_title'] ) && ! empty( $post_data['post_name'] ) ) {
+			global $wpdb;
+			$sql   = "
+                        SELECT ID, post_name, post_parent, post_type
+                        FROM $wpdb->posts
+                        WHERE post_name = %s
+                        AND post_title = %s
+                        AND post_type = %s
+					";
+			$pages = $wpdb->get_results(
+				$wpdb->prepare(
+					$sql,
+					array(
+						$post_data['post_name'],
+						$post_data['post_title'],
+						$post_type,
+					)
+				),
+				OBJECT_K
+			);
+
+			foreach ( (array) $pages as $page ) {
+				if ( $page->post_name == $post_data['post_name'] ) {
+					$foundid = $page->ID;
+				}
+			}
+		}
 
 		/*
 		 * todo it may not required
@@ -1608,6 +1599,7 @@ class Advanced_Import_Admin {
 				}
 				break;
 
+            /*TODO*/
 			case 'elementor_library':
 				if ( empty( $elementor_library_id ) ) {
 					break;
@@ -1783,7 +1775,15 @@ class Advanced_Import_Admin {
 				$post_data = apply_filters( 'advanced_import_post_data', $post_data );
 
 				/*finally insert post data*/
-				$post_id = wp_insert_post( $post_data, true );
+
+				if( $foundid > 0 ){
+                    $post_data['ID']      = $foundid;
+                    /*finally insert post data*/
+                    $post_id = wp_update_post( $post_data, true );
+                }
+				else{
+                    $post_id = wp_insert_post( $post_data, true );
+                }
 				if ( ! is_wp_error( $post_id ) ) {
 
 					/*set id on imported_post_id*/
