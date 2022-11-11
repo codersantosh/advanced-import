@@ -1183,6 +1183,8 @@ class Advanced_Import_Admin {
 	public function import_content() {
 
 		/*check for security*/
+		check_admin_referer( 'advanced_import_nonce' );
+
 		if ( ! current_user_can( 'upload_files' ) ) {
 			wp_send_json_error(
 				array(
@@ -1468,10 +1470,10 @@ class Advanced_Import_Admin {
 			}
 		}
 
-        $foundid = 0;
+		$foundid = 0;
 
-        /*
-        check if already exists by post_name and post_title*/
+		/*
+		check if already exists by post_name and post_title*/
 		/*don't use post_exists because it will dupe up on media with same name but different slug*/
 		if ( ! empty( $post_data['post_title'] ) && ! empty( $post_data['post_name'] ) ) {
 			global $wpdb;
@@ -1599,7 +1601,7 @@ class Advanced_Import_Admin {
 				}
 				break;
 
-            /*TODO*/
+			/*TODO*/
 			case 'elementor_library':
 				if ( empty( $elementor_library_id ) ) {
 					break;
@@ -1776,14 +1778,13 @@ class Advanced_Import_Admin {
 
 				/*finally insert post data*/
 
-				if( $foundid > 0 ){
-                    $post_data['ID']      = $foundid;
-                    /*finally insert post data*/
-                    $post_id = wp_update_post( $post_data, true );
-                }
-				else{
-                    $post_id = wp_insert_post( $post_data, true );
-                }
+				if ( $foundid > 0 ) {
+					$post_data['ID'] = $foundid;
+					/*finally insert post data*/
+					$post_id = wp_update_post( $post_data, true );
+				} else {
+					$post_id = wp_insert_post( $post_data, true );
+				}
 				if ( ! is_wp_error( $post_id ) ) {
 
 					/*set id on imported_post_id*/
@@ -2395,6 +2396,8 @@ class Advanced_Import_Admin {
 	public function complete_screen() {
 
 		/*check for security*/
+		check_admin_referer( 'advanced_import_nonce' );
+
 		if ( ! current_user_can( 'upload_files' ) ) {
 			wp_send_json_error(
 				array(
@@ -2435,6 +2438,8 @@ class Advanced_Import_Admin {
 	function install_plugin() {
 
 		/*check for security*/
+		check_admin_referer( 'advanced-import' );
+
 		if ( ! current_user_can( 'install_plugins' ) ) {
 			$status['errorMessage'] = __( 'Sorry, you are not allowed to install plugins on this site.', 'advanced-import' );
 			wp_send_json_error( $status );

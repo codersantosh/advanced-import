@@ -413,7 +413,7 @@
 							url: advanced_import_object.ajaxurl,
 							data: {
 								action: 'import_content',
-								wpnonce: advanced_import_object.wpnonce,
+								_wpnonce: advanced_import_object.wpnonce,
 								content: current_content_slug,
 								template_url: template_url,
 								template_type: template_type,
@@ -476,7 +476,8 @@
 							type: 'POST',
 							url: advanced_import_object.ajaxurl,
 							data: {
-								action: 'complete_screen'
+								action: 'complete_screen',
+								_wpnonce: advanced_import_object.wpnonce,
 							},
 						}
 					).done(

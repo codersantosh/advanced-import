@@ -166,7 +166,7 @@ if ( ! class_exists( 'Advanced_Import_Elementor' ) ) {
 						if ( ! empty( $el_data['elements'] ) ) {
 							foreach ( $el_data['elements'] as $el_child_key => $child_el_data ) {
 								if ( 'widget' === $child_el_data['elType'] ) {
-									$settings = $child_el_data['settings'] ?? array();
+									$settings = isset( $child_el_data['settings'] ) ? $child_el_data['settings'] : array();
 
 									if ( ! empty( $settings ) ) {
 										foreach ( $settings as $el_set_key => $el_set_data ) {
