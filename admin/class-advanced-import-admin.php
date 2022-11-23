@@ -1120,7 +1120,7 @@ class Advanced_Import_Admin {
 		check_admin_referer( 'advanced-import' );
 
 		if ( isset( $_POST['template_url'] ) ) {
-			$this->current_template_url  = is_array( $_POST['template_url'] ) ? (array) $_POST['template_url'] : sanitize_text_field( $_POST['template_url'] );
+			$this->current_template_url  = is_array( $_POST['template_url'] ) ? (array) $_POST['template_url'] : sanitize_url( $_POST['template_url'] );
 			$this->current_template_type = sanitize_text_field( $_POST['template_type'] );
 		}
 
@@ -1193,7 +1193,7 @@ class Advanced_Import_Admin {
 			);
 		}
 		if ( isset( $_POST['template_url'] ) ) {
-			$this->current_template_url  = is_array( $_POST['template_url'] ) ? (array) $_POST['template_url'] : sanitize_text_field( $_POST['template_url'] );
+			$this->current_template_url  = is_array( $_POST['template_url'] ) ? (array) $_POST['template_url'] : sanitize_url( $_POST['template_url'] );
 			$this->current_template_type = sanitize_text_field( $_POST['template_type'] );
 		}
 
@@ -1322,7 +1322,7 @@ class Advanced_Import_Admin {
 		}
 
 		/*Import 10 posts at a time*/
-		$limit = 10 + ( isset( $_REQUEST['retry_count'] ) ? (int) $_REQUEST['retry_count'] : 0 );
+		$limit = 10 + ( isset( $_REQUEST['retry_count'] ) ? absint($_REQUEST['retry_count']) : 0 );
 
 		$limit = apply_filters( 'advanced_import_limit_at_time', $limit );
 		$x     = 0;
@@ -2425,7 +2425,7 @@ class Advanced_Import_Admin {
 		apply_filters( 'advanced_import_complete_message', $message );
 
 		do_action( 'advanced_import_before_complete_screen' );
-		echo $message;
+		echo advanced_import_allowed_html( $message );
 		do_action( 'advanced_import_after_complete_screen' );
 		exit;
 	}

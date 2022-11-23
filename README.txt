@@ -6,7 +6,7 @@ Tags: import, advanced import, demo import, theme import, widget import, customi
 Requires at least: 5.0
 Tested up to: 6.1
 Requires PHP: 5.6.20
-Stable tag: 1.3.8
+Stable tag: 1.3.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -223,6 +223,10 @@ Yes, many themes are using this plugin, for an example, you can look on [CosmosW
 6. The frontend of Opus Blog after Import
 
 == Changelog ==
+
+= 1.3.9 - 2022-11-23 =
+* Added : Missing check_admin_referer in one place
+* Updated: Uses proper sanitization and escaping functions in some places
 
 = 1.3.8 - 2022-11-11 =
 * Updated : Tested up WordPress 6.1
