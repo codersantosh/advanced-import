@@ -1322,7 +1322,7 @@ class Advanced_Import_Admin {
 		}
 
 		/*Import 10 posts at a time*/
-		$limit = 10 + ( isset( $_REQUEST['retry_count'] ) ? absint($_REQUEST['retry_count']) : 0 );
+		$limit = 10 + ( isset( $_REQUEST['retry_count'] ) ? absint( $_REQUEST['retry_count'] ) : 0 );
 
 		$limit = apply_filters( 'advanced_import_limit_at_time', $limit );
 		$x     = 0;
@@ -2422,7 +2422,7 @@ class Advanced_Import_Admin {
 		$message .= '<p>' . sprintf( esc_html__( 'Congratulations! All Data is imported successfully. From %1$s WordPress dashboard%2$s you can make changes and modify any of the default content to suit your needs.', 'advanced-import' ), '<a href="' . esc_url( admin_url() ) . '">', '</a>' ) . '</p>';
 		$message .= '</div>';
 
-		apply_filters( 'advanced_import_complete_message', $message );
+		$message = apply_filters( 'advanced_import_complete_message', $message );
 
 		do_action( 'advanced_import_before_complete_screen' );
 		echo advanced_import_allowed_html( $message );
