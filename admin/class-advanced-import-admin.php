@@ -1224,7 +1224,7 @@ class Advanced_Import_Admin {
 		$json         = false;
 		$this_content = $content[ $content_slug ];
 
-		if ( isset( $_POST['proceed'] ) ) {
+		if ( isset( $_POST['proceed'] ) || apply_filters( 'advanced_import_force_proceed', false ) ) {
 
 			/*install the content*/
 			$this->log( esc_html__( 'Starting import for ', 'advanced-import' ) . $content_slug );
@@ -1242,7 +1242,8 @@ class Advanced_Import_Admin {
 				 * import_content_widgets_data
 				 * import_menu_and_options
 				 * */
-				if ( $result = call_user_func( $this_content['install_callback'] ) ) {
+				if ( call_user_func( $this_content['install_callback'] ) ) {
+                     $result = call_user_func( $this_content['install_callback'] );
 
 					$this->log( esc_html__( 'Finish writing ', 'advanced-import' ) . count( $this->delay_posts, COUNT_RECURSIVE ) . esc_html__( ' delayed posts to transient ', 'advanced-import' ) );
 					set_transient( 'delayed_posts', $this->delay_posts, 60 * 60 * 24 );
@@ -2280,9 +2281,20 @@ class Advanced_Import_Admin {
 
 	}
 
-	/*check if string is json*/
+    /**
+     * Check if string is json.
+     *
+     * @since 1.0.0
+     * @access public
+     * 
+     * @param string $string ceck if valid JSON.
+     * @return boolean
+     */
 	function isJson( $string ) {
-		$test_json = @json_decode( $string, true );
+        $test_json = $string;
+        if ( !is_string($string) ) {
+            $test_json = json_decode( $string, true );
+        }		
 		if ( is_array( $test_json ) ) {
 			return true;
 		}
