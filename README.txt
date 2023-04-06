@@ -226,6 +226,7 @@ Yes, many themes are using this plugin, for an example, you can look on [CosmosW
 
 = 1.4.0 - 2023-04-06 =
 * Added: New hook `advanced_import_force_proceed`
+* Updated : Tested up WordPress 6.2
 * Fixed : [isJson](https://wordpress.org/support/topic/function-isjson-string-causes-fatal-error/)
 
 = 1.3.9 - 2022-11-23 =
