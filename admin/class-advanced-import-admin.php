@@ -1198,8 +1198,8 @@ class Advanced_Import_Admin {
 		}
 
 		/*Move to Trash default page and post*/
-		$sample_page      = get_page_by_title( 'Sample Page', OBJECT, 'page' );
-		$hello_world_post = get_page_by_title( 'Hello world!', OBJECT, 'post' );
+		$sample_page      = advanced_import_get_post_by_title( 'Sample Page', 'page' );
+		$hello_world_post = advanced_import_get_post_by_title( 'Hello world!', 'post' );
 		if ( is_object( $sample_page ) ) {
 			wp_trash_post( $sample_page->ID );
 		}
@@ -2292,7 +2292,7 @@ class Advanced_Import_Admin {
      */
 	function isJson( $string ) {
         $test_json = $string;
-        if ( !is_string($string) ) {
+        if ( is_string($string) ) {
             $test_json = json_decode( $string, true );
         }		
 		if ( is_array( $test_json ) ) {

@@ -69,3 +69,20 @@ function advanced_import_add_log( $entry, $file = 'advanced-import.log', $mode =
 	fclose( $file );
 	return $bytes;
 }
+
+function advanced_import_get_post_by_title( $title, $post_type = 'page' ) {
+	$args  = array(
+		'post_type'      => $post_type,
+		'post_status'    => 'publish',
+		'posts_per_page' => 1,
+		'title'          => $title,
+	);
+	$query = new WP_Query( $args );
+	if ( $query->have_posts() ) {
+		$query->the_post();
+		$post = get_post();
+		wp_reset_postdata();
+		return $post;
+	}
+	return false;
+}
