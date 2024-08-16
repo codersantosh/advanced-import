@@ -239,7 +239,7 @@ if ( ! function_exists( 'advanced_import_install_plugin' ) ) {
 					),
 				);
 			}
-			$name          = !$name?$api->name:$name;
+			$name          = ! $name ? $api->name : $name;
 			$download_link = $api->download_link;
 		}
 
