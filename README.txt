@@ -225,7 +225,8 @@ Yes, many themes are using this plugin, for an example, you can look on [CosmosW
 == Changelog ==
 
 = 1.4.2 - 2024-08-16 =
-* Added : Now plugin can instaled from url on demo.
+* Added: Developers can now enable plugin installation from a URL by including source in the demo list array. This is ideal for plugins hosted outside of WordPress.org. Important: If a recommended plugin is already available on WordPress.org, there's no need to use the "source" option.
+
 `
         'plugins' => array(
             array(
