@@ -50,6 +50,18 @@ if ( ! class_exists( 'Advanced_Import_Theme_PatternsWP' ) ) {
 		}
 
 		/**
+		 * Run Block
+		 *
+		 * @access public
+		 * @since 1.4.5
+		 * @return void
+		 */
+		public function run() {
+			parent::run();
+			add_filter( 'advanced_import_replace_content_string', array( $this, 'replace_url' ) );
+		}
+
+		/**
 		 * Load block library
 		 * Used for blog template loading
 		 *
@@ -101,6 +113,28 @@ if ( ! class_exists( 'Advanced_Import_Theme_PatternsWP' ) ) {
 			}
 
 			return array_merge( $current_demo_list, $templates_list );
+		}
+
+		/**
+		 * Replace the URL of the demo with the site's home URL for all subpaths.
+		 * Replace "demo.patternswp.com/{any-path}" with home_url().
+		 * We have subdomain for each demo
+		 *
+		 * @access public
+		 * @since 1.4.5
+		 * @param string $content Content to replace.
+		 * @return string Updated content.
+		 */
+		public function replace_url( $content ) {
+			$home_url = home_url();
+			if ( preg_match_all( '/"url":"https:\/\/demo\.patternswp\.com\/(.*?)"/', $content, $matches ) ) {
+				foreach ( $matches[0] as $match_id => $string ) {
+					$path    = $matches[1][ $match_id ];
+					$new_url = $home_url . '/' . $path;
+					$content = str_replace( $string, '"url":"' . esc_url_raw( $new_url ) . '"', $content );
+				}
+			}
+			return $content;
 		}
 	}
 }
