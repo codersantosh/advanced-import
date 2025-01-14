@@ -13,7 +13,7 @@ if ( ! defined( 'WPINC' ) ) {
  * @wordpress-plugin
  * Plugin Name:       Advanced Import
  * Plugin URI:        https://addonspress.com/item/advanced-import
- * Description:       Easily import demo data starter site packages or Migrate your site data
+ * Description:       Easily import demo data for WordPress sites, including posts, pages, media, widgets, customizer settings, and Gutenberg Blocks with ease.
  * Version:           1.4.5
  * Author:            AddonsPress
  * Author URI:        https://addonspress.com/
