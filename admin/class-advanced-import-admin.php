@@ -2014,6 +2014,17 @@ class Advanced_Import_Admin {
 				$content = str_replace( $matches[0][ $match_id ], '"p4PostId":' . $new_id . ',', $content );
 			}
 		}
+
+		/*Gutenberg ref id changed*/
+		if ( preg_match_all( '/\{"ref":(\d+)\}/', $content, $matches ) ) {
+			foreach ( $matches[0] as $match_id => $string ) {
+				$new_id = $this->imported_post_id( $matches[1][ $match_id ] );
+				if ( $new_id ) {
+					$content = str_replace( $string, '{"ref":' . $new_id . '}', $content );
+				}
+			}
+		}
+
 		return $content;
 	}
 	/*Shortcode/Meta/Post Ids fixed end*/
@@ -2338,7 +2349,7 @@ class Advanced_Import_Admin {
 		$custom_options = $theme_options['options'];
 
 		/*menu data*/
-		$menu_ids = $theme_options['menu'];
+		$menu_ids = isset( $theme_options['menu'] ) ? $theme_options['menu'] : array();
 
 		/*we also want to update the widget area manager options.*/
 		if ( is_array( $custom_options ) ) {
@@ -2378,10 +2389,12 @@ class Advanced_Import_Admin {
 		Options completed
 		Menu Start*/
 		$save = array();
-		foreach ( $menu_ids as $menu_id => $term_id ) {
-			$new_term_id = $this->imported_term_id( $term_id );
-			if ( $new_term_id ) {
-				$save[ $menu_id ] = $new_term_id;
+		if ( $menu_ids ) {
+			foreach ( $menu_ids as $menu_id => $term_id ) {
+				$new_term_id = $this->imported_term_id( $term_id );
+				if ( $new_term_id ) {
+					$save[ $menu_id ] = $new_term_id;
+				}
 			}
 		}
 
