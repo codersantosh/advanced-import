@@ -263,10 +263,13 @@
                 return false;
             }
         );
+        return false;
     }
 
     /*Plugin Screen*/
-    function pluginScreen(recommendedPlugins) {
+    function pluginScreen(thisImportButton) {
+        let recommendedPlugins = thisImportButton.data('plugins');
+
         /*Load Plugin Screen on Success*/
         $.ajax(
             {
@@ -303,8 +306,82 @@
         return false;
     }
 
+    /*Install and activate theme*/
+    function installActivateTheme(thisImportButton, requiredTheme) {
+        if (!requiredTheme) {
+            pluginScreen(thisImportButton);
+            return false;
+        }
+        $.ajax(
+            {
+                type: 'POST',
+                url: advanced_import_object.ajaxurl,
+                data: {
+                    action: 'install_theme',
+                    _wpnonce: _wpnonce.val(),
+                    _wp_http_referer: _wp_http_referer.val(),
+                    themeInfo: requiredTheme,
+                },
+            }
+        ).done(
+            function (data) {
+                if (!data.success) {
+                    let errorMsg = '';
+                    if (data.data.errorMessage) {
+                        errorMsg = data.data.errorMessage;
+                    }
+                    aiFail(errorMsg ? errorMsg : data.data.message);
+                }
+                else {
+                    aiDone(data.data.message);
+                    aiToast.showLoading();
+                    pluginScreen(thisImportButton)
+                }
+                return false;
+            }
+        ).fail(
+            function (jqXHR, textStatus, errorThrown) {
+                aiFail('', jqXHR, textStatus, errorThrown);
+                return false;
+            }
+        );
+        return false;
+    }
+    /*Theme Process*/
+    function themeScreen(thisImportButton, requiredTheme) {
+        if (!requiredTheme) {
+            pluginScreen(thisImportButton);
+            return false;
+        }
+        /*Load Theme Screen on Success*/
+        $.ajax(
+            {
+                type: 'POST',
+                url: advanced_import_object.ajaxurl,
+                data: {
+                    action: 'theme_screen',
+                    _wpnonce: _wpnonce.val(),
+                    _wp_http_referer: _wp_http_referer.val(),
+                    themeInfo: requiredTheme,
+                },
+            }
+        ).done(
+            function (data) {
+                aiDone(data);
+                aiToast.showLoading();
+                installActivateTheme(thisImportButton, requiredTheme)
+            }
+        ).fail(
+            function (jqXHR, textStatus, errorThrown) {
+                aiFail('', jqXHR, textStatus, errorThrown);
+                return false
+            }
+        );
+        return false;
+    }
+
     /*import demo from Demo List*/
-    function demoImportFromList(thisImportButton, recommendedPlugins) {
+    function demoImportFromList(thisImportButton, requiredTheme) {
         let this_list = thisImportButton.closest('.ai-item');
 
         template_type = this_list.data('template_type');
@@ -313,8 +390,8 @@
         _wpnonce = this_list.find('input[name=_wpnonce]');
         _wp_http_referer = this_list.find('input[name=_wp_http_referer]');
 
-        if (template_type === 'array') {
-            pluginScreen(recommendedPlugins);
+        if (requiredTheme || template_type === 'array') {
+            themeScreen(thisImportButton, requiredTheme);
             return false;
         }
 
@@ -336,7 +413,7 @@
                     aiFail(data.data.errorMessage ? data.data.errorMessage : data.data.message, jqXHR, textStatus, errorThrown);
                     return false;
                 }
-                pluginScreen(recommendedPlugins);
+                pluginScreen(thisImportButton);
                 return false;
             }
         ).fail(
@@ -550,8 +627,16 @@
                 }
                 let thisImportButton = $(this),
                     recommendedPlugins = $(this).data('plugins'),
+                    requiredTheme = $(this).data('theme'),
                     plugin_info = '',
                     info_html = advanced_import_object.text.confirmImport.html;
+
+                if (requiredTheme) {
+                    info_html = info_html.replace("ai_replace_theme", ' ' + requiredTheme.title);
+                }
+                else {
+                    info_html = info_html.replace(/<li class="ai-theme-info">.*?<\/li>/, '');
+                }
 
                 if (recommendedPlugins) {
                     recommendedPlugins.forEach(function (rPlugin, rIndex) {
@@ -587,7 +672,7 @@
                     (result) => {
                         if (result.value) {
                             aiLetsStart(thisImportButton);
-                            demoImportFromList(thisImportButton, recommendedPlugins);
+                            demoImportFromList(thisImportButton, requiredTheme);
                         }
                     }
                 )

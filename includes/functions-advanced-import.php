@@ -87,8 +87,6 @@ function advanced_import_get_post_by_title( $title, $post_type = 'page' ) {
 	return false;
 }
 
-
-
 if ( ! function_exists( 'advanced_import_is_plugin_active' ) ) {
 	/**
 	 * Checks if a given plugin is active.
@@ -130,6 +128,7 @@ if ( ! function_exists( 'advanced_import_install_plugin' ) ) {
 		$plugin = sanitize_text_field( $plugin_info['plugin'] );
 		$source = isset( $plugin_info['source'] ) ? esc_url_raw( $plugin_info['source'] ) : '';
 
+		include_once ABSPATH . 'wp-admin/includes/file.php';
 		include_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
 		include_once ABSPATH . 'wp-admin/includes/plugin-install.php';
 		include_once ABSPATH . 'wp-admin/includes/plugin.php';
@@ -281,7 +280,6 @@ if ( ! function_exists( 'advanced_import_install_plugin' ) ) {
 				),
 			);
 		} elseif ( is_null( $result ) ) {
-			require_once ABSPATH . 'wp-admin/includes/file.php';
 			WP_Filesystem();
 			global $wp_filesystem;
 
@@ -354,3 +352,188 @@ if ( ! function_exists( 'advanced_import_install_plugin' ) ) {
 		);
 	}
 }
+
+if ( ! function_exists( 'advanced_import_install_theme' ) ) {
+	/**
+	 * Install and activate a WordPress theme.
+	 *
+	 * @param array $theme_info Theme information array containing 'title', 'slug', and 'source' (optional).
+	 * @return array Associative array with 'success' boolean and 'message' string.
+	 */
+	function advanced_import_install_theme( $theme_info ) {
+		if ( ! isset( $theme_info['name'], $theme_info['slug'] ) ) {
+			return array(
+				'code'    => 203,
+				'success' => false,
+				'message' => sprintf(
+				/* translators: %s is the JSON-encoded theme info. */
+					esc_html__( 'Not enough information about theme. Theme info: %s', 'advanced-import' ),
+					esc_html( wp_json_encode( $theme_info ) )
+				),
+			);
+		}
+
+		if ( ! current_user_can( 'install_themes' ) ) {
+			return array(
+				'code'    => 401,
+				'success' => false,
+				'message' => esc_html__( 'You don\'t have permission to install the theme".', 'advanced-import' ),
+			);
+		}
+
+		$name   = sanitize_text_field( $theme_info['name'] );
+		$slug   = sanitize_key( $theme_info['slug'] );
+		$source = isset( $theme_info['source'] ) ? esc_url_raw( $theme_info['source'] ) : '';
+
+		include_once ABSPATH . 'wp-admin/includes/file.php';
+		include_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
+		include_once ABSPATH . 'wp-admin/includes/theme.php';
+
+		if ( wp_get_theme()->get_stylesheet() === $slug ) {
+			return array(
+			'code'    => 200,
+				'success' => true,
+				'message' => sprintf(
+				/* translators: %s is the theme name. */
+					esc_html__( 'Theme "%s" is already active.', 'advanced-import' ),
+					esc_html( $name )
+				),
+			);
+		}
+
+		if ( wp_get_theme( $slug )->exists() ) {
+			switch_theme( $slug );
+			return array(
+			'code'    => 200,
+				'success' => true,
+				'message' => sprintf(
+				/* translators: %s is the theme name. */
+					esc_html__( 'Theme "%s" activated successfully.', 'advanced-import' ),
+					esc_html( $name )
+				),
+			);
+		}
+
+		// Fetch the download link from WordPress.org API if source is not provided.
+		if ( empty( $source ) ) {
+			$request_url = 'https://api.wordpress.org/themes/info/1.1/?action=theme_information&request[slug]=' . $slug;
+			$response    = wp_remote_get( $request_url );
+
+			if ( is_wp_error( $response ) ) {
+				return array(
+			'code'    => 200,
+					'success' => false,
+					'message' => sprintf(
+					/* translators: %s is the theme name. */
+						esc_html__( 'Failed to fetch download link for theme "%s".', 'advanced-import' ),
+						esc_html( $name )
+					),
+				);
+			}
+
+			$body = wp_remote_retrieve_body( $response );
+			$data = json_decode( $body, true );
+
+			if ( empty( $data['download_link'] ) ) {
+				return array(
+				'code'    => 501,
+					'success' => false,
+					'message' => sprintf(
+					/* translators: %s is the theme name. */
+						esc_html__( 'Could not find a valid download link for theme "%s".', 'advanced-import' ),
+						esc_html( $name )
+					),
+				);
+			}
+
+			$download_link = esc_url_raw( $data['download_link'] );
+		} else {
+			$download_link = $source;
+		}
+
+		// Proceed with installation.
+		$skin     = new WP_Ajax_Upgrader_Skin();
+		$upgrader = new Theme_Upgrader( $skin );
+		$result   = $upgrader->install( $download_link );
+
+		if ( is_wp_error( $result ) || is_wp_error( $skin->result ) ) {
+			return array(
+				'code'    => 501,
+				'success' => false,
+				'message' => sprintf(
+				/* translators: %s is the theme name. */
+					esc_html__( 'Error installing theme "%s".', 'advanced-import' ),
+					esc_html( $name )
+				),
+			);
+		}
+
+		if ( wp_get_theme( $slug )->exists() ) {
+			switch_theme( $slug );
+			return array(
+				'code'    => 200,
+				'success' => true,
+				'message' => sprintf(
+				/* translators: %s is the theme name. */
+					esc_html__( 'Theme "%s" installed and activated successfully.', 'advanced-import' ),
+					esc_html( $name )
+				),
+			);
+		}
+
+		return array(
+            'code'    => 401,
+			'success' => false,
+			'message' => sprintf(
+			/* translators: %s is the theme name. */
+				esc_html__( 'Unknown error installing theme "%s".', 'advanced-import' ),
+				esc_html( $name )
+			),
+		);
+	}
+}
+
+
+if ( ! function_exists( 'advanced_import_get_api_data' ) ) :
+	/**
+	 * Get api data with caching.
+	 *
+	 * @param string $url API URL.
+	 * @return array List of demo templates.
+	 */
+	function advanced_import_get_api_data( $url ) {
+
+		$cache_key   = 'advanced_import_api_data_' . md5( $url );
+		$cached_data = get_transient( $cache_key );
+
+		if ( false !== $cached_data ) {
+			return $cached_data;
+		}
+
+		$templates_list = array();
+
+		$body_args = array(
+			/* API version */
+			'api_version' => wp_get_theme()->get( 'Version' ),
+			/* Language */
+			'site_lang'   => get_bloginfo( 'language' ),
+		);
+		$raw_json  = wp_safe_remote_get(
+			$url,
+			array(
+				'timeout' => 100,
+				'body'    => $body_args,
+			)
+		);
+
+		if ( ! is_wp_error( $raw_json ) ) {
+			$demo_server = json_decode( wp_remote_retrieve_body( $raw_json ), true );
+			if ( json_last_error() === JSON_ERROR_NONE && is_array( $demo_server ) ) {
+				$templates_list = $demo_server;
+				set_transient( $cache_key, $templates_list, DAY_IN_SECONDS );
+			}
+		}
+
+		return $templates_list;
+	}
+endif;

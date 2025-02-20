@@ -76,7 +76,7 @@ class Advanced_Import_Admin {
 	 * @access   public
 	 * @var      array    $demo_lists    Array of demo lists.
 	 */
-	protected $demo_lists = array();
+	public $demo_lists = array();
 
 	/**
 	 * Demo lists
@@ -85,7 +85,7 @@ class Advanced_Import_Admin {
 	 * @access   public
 	 * @var      array    $demo_lists    Array of demo lists.
 	 */
-	protected $is_pro_active = false;
+	public $is_pro_active = false;
 
 	/**
 	 * Array of delayed post for late process
@@ -258,9 +258,10 @@ class Advanced_Import_Admin {
 		ob_start();
 
 		if ( $this->is_template_available( $item ) ) {
-			$plugins = isset( $item['plugins'] ) && is_array( $item['plugins'] ) ? ' data-plugins="' . esc_attr( wp_json_encode( $item['plugins'] ) ) . '"' : '';
+			$data_theme = isset( $item['theme'] ) ? 'data-theme="' . esc_attr( wp_json_encode( $item['theme'] ) ) . '"' : '';
+			$plugins    = isset( $item['plugins'] ) && is_array( $item['plugins'] ) ? ' data-plugins="' . esc_attr( wp_json_encode( $item['plugins'] ) ) . '"' : '';
 			?>
-			<a class="button ai-demo-import ai-item-import is-button is-default is-primary is-large button-primary" href="#" aria-label="<?php esc_attr_e( 'Import', 'advanced-import' ); ?>" <?php echo $plugins; ?>>
+			<a class="button ai-demo-import ai-item-import is-button is-default is-primary is-large button-primary" href="#" aria-label="<?php esc_attr_e( 'Import', 'advanced-import' ); ?>" <?php echo $plugins; ?> <?php echo $data_theme; ?>>
 				<span class="dashicons dashicons-download"></span><?php esc_html_e( 'Import', 'advanced-import' ); ?>
 			</a>
 			<?php
@@ -283,32 +284,23 @@ class Advanced_Import_Admin {
 	}
 
 	/**
-	 * Register the stylesheets for the admin area.
+	 * Enquee styles
 	 *
-	 * @since    1.0.8
-	 * @param  string $hook_suffix    current hook.
+	 * @since    1.4.6
 	 * @return void
 	 */
-	public function enqueue_styles( $hook_suffix ) {
-		if ( ! is_array( $this->hook_suffix ) || ! in_array( $hook_suffix, $this->hook_suffix ) ) {
-			return;
-		}
+	public function wp_enqueue_styles() {
 		wp_enqueue_style( $this->plugin_name, ADVANCED_IMPORT_URL . 'assets/css/advanced-import-admin' . ADVANCED_IMPORT_SCRIPT_PREFIX . '.css', array( 'wp-admin', 'dashicons' ), $this->version, 'all' );
 		wp_enqueue_media();
 	}
 
 	/**
-	 * Register the JavaScript for the admin area.
+	 * Enquee scripts
 	 *
-	 * @since    1.0.8
-	 * @param  string $hook_suffix    current hook.
+	 * @since    1.4.6
 	 * @return void
 	 */
-	public function enqueue_scripts( $hook_suffix ) {
-		if ( ! is_array( $this->hook_suffix ) || ! in_array( $hook_suffix, $this->hook_suffix ) ) {
-			return;
-		}
-
+	public function wp_enqueue_scripts() {
 		// Isotope Js.
 		wp_enqueue_script(
 			'isotope', // Handle.
@@ -346,6 +338,7 @@ class Advanced_Import_Admin {
 							'<ol><li class="warning">' . __( 'It is highly recommended to import demo on fresh WordPress installation to exactly replicate the theme demo. If no important data on your site, you can reset it from Reset Wizard at the top', 'advanced-import' ) . '</li>',
 							'<li>' . __( 'No existing posts, pages, categories, images, custom post types or any other data will be deleted or modified.', 'advanced-import' ) . '</li>',
 							'<li>' . __( 'It will install the plugins required for demo and activate them. Also posts, pages, images, widgets, & other data will get imported.', 'advanced-import' ) . '</li>',
+							'<li class="ai-theme-info">' . __( 'The demo will install following theme:', 'advanced-import' ) . 'ai_replace_theme' . '</li>' .
 							'<li class="ai-plugin-info">' . __( 'The demo will install following plugin/s:', 'advanced-import' ) . 'ai_replace_plugins' . '</li>' .
 							'<li>' . __( 'Please click on the Import button and wait, it will take some time to import the data.', 'advanced-import' ) . '</li></ol>'
 						),
@@ -378,6 +371,34 @@ class Advanced_Import_Admin {
 				),
 			)
 		);
+	}
+
+	/**
+	 * Register the stylesheets for the admin area.
+	 *
+	 * @since    1.0.8
+	 * @param  string $hook_suffix    current hook.
+	 * @return void
+	 */
+	public function enqueue_styles( $hook_suffix ) {
+		if ( ! is_array( $this->hook_suffix ) || ! in_array( $hook_suffix, $this->hook_suffix ) ) {
+			return;
+		}
+		$this->wp_enqueue_styles();
+	}
+
+	/**
+	 * Register the JavaScript for the admin area.
+	 *
+	 * @since    1.0.8
+	 * @param  string $hook_suffix    current hook.
+	 * @return void
+	 */
+	public function enqueue_scripts( $hook_suffix ) {
+		if ( ! is_array( $this->hook_suffix ) || ! in_array( $hook_suffix, $this->hook_suffix ) ) {
+			return;
+		}
+		$this->wp_enqueue_scripts();
 	}
 
 	/**
@@ -715,7 +736,7 @@ class Advanced_Import_Admin {
 	 *
 	 * @return void
 	 */
-	public function demo_list( $demo_lists, $total_demo ) {
+	public function demo_list( $demo_lists, $total_demo, $zip_form = true ) {
 		?>
 		<div class="ai-filter-header">
 			<div class="ai-filter-tabs">
@@ -741,11 +762,17 @@ class Advanced_Import_Admin {
 				<div class="ai-search-control">
 					<input id="ai-filter-search-input" class="ai-search-filter" type="text" placeholder="<?php esc_attr_e( 'Search...', 'advanced-import' ); ?>">
 				</div>
-				<ul class="ai-form-type">
-					<li class="ai-form-file-import">
-						<?php esc_html_e( 'Upload zip', 'advanced-import' ); ?>
-					</li>
-				</ul>
+				<?php
+				if ( $zip_form ) {
+					?>
+					<ul class="ai-form-type">
+						<li class="ai-form-file-import">
+							<?php esc_html_e( 'Upload zip', 'advanced-import' ); ?>
+						</li>
+					</ul>
+					<?php
+				}
+				?>
 			</div>
 		</div>
 		<div class="ai-filter-content" id="ai-filter-content">
@@ -822,7 +849,9 @@ class Advanced_Import_Admin {
 						echo $this->is_template_available( $demo_list ) ? '' : ' ai-pro-item'
 					?>
 					"
-						<?php echo $this->is_template_available( $demo_list ) ? $data_template . ' ' . $data_template_type : ''; ?>
+						<?php
+						echo $this->is_template_available( $demo_list ) ? $data_template . ' ' . $data_template_type : '';
+						?>
 					>
 						<?php
 						wp_nonce_field( 'advanced-import' );
@@ -830,10 +859,17 @@ class Advanced_Import_Admin {
 						<div class="ai-item-preview">
 							<div class="ai-item-screenshot">
 								<img src="<?php echo esc_url( $demo_list['screenshot_url'] ); ?>">
-
 							</div>
 							<h4 class="ai-author-info"><?php esc_html_e( 'Author: ', 'advanced-import' ); ?><?php echo esc_html( isset( $demo_list['author'] ) ? $demo_list['author'] : wp_get_theme()->get( 'Author' ) ); ?></h4>
-							<div class="ai-details"><?php esc_html_e( 'Details', 'advanced-import' ); ?></div>
+							<div class="ai-details">
+								<?php
+								if ( isset( $demo_list['theme']['title'] ) ) {
+									echo esc_html( $demo_list['theme']['title'] );
+								} else {
+									esc_html_e( 'Details', 'advanced-import' );
+								}
+								?>
+							</div>
 							<?php
 							if ( $this->is_pro( $demo_list ) ) {
 								?>
@@ -935,6 +971,66 @@ class Advanced_Import_Admin {
 		}
 
 		$this->demo_import_form( $total_demo );
+	}
+
+	/**
+	 * 1.5 step Before Plugin Installation step View
+	 * return void || boolean
+	 */
+	public function theme_screen() {
+
+		/*check for security*/
+		check_admin_referer( 'advanced-import' );
+		$theme_info = isset( $_POST['themeInfo'] ) ? $_POST['themeInfo'] : array();
+		if ( ! current_user_can( 'install_themes' ) || ! $theme_info ) {
+			wp_send_json_error(
+				array(
+					'message' => esc_html__( 'Sorry, you are not allowed to install demo on this site.', 'advanced-import' ),
+				)
+			);
+		}
+
+		/*for safety: delete_transient();*/
+		$this->reset_transient();
+
+		do_action( 'advanced_import_before_theme_screen' );
+		?>
+		<div class="ai-notification-title">
+			<p><?php printf( esc_html__( 'We are installing the %s theme...', 'advanced-import' ), esc_html( $theme_info['title'] ) ); ?></p>
+		</div>
+
+		<?php
+		do_action( 'advanced_import_after_theme_screen' );
+		exit;
+	}
+
+	/*
+	callback function for wp_ajax_install_theme
+	* Install and activate theme
+	* */
+	function install_theme() {
+
+		/*check for security*/
+		check_admin_referer( 'advanced-import' );
+		$theme_info = isset( $_POST['themeInfo'] ) ? $_POST['themeInfo'] : array();
+		if ( ! current_user_can( 'install_themes' ) || ! $theme_info ) {
+			wp_send_json_error(
+				array(
+					'message' => esc_html__( 'Sorry, you are not allowed to install demo on this site.', 'advanced-import' ),
+				)
+			);
+		}
+
+		$theme_info['name'] = $theme_info['title'];
+		$result             = advanced_import_install_theme( $theme_info );
+
+		if ( ! $result['success'] ) {
+			$response['errorCode']    = $result['code'];
+			$response['errorMessage'] = $result['message'];
+
+			wp_send_json_error( $result );
+		}
+		wp_send_json_success( $result );
 	}
 
 	/**
