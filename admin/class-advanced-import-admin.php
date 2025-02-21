@@ -260,7 +260,7 @@ class Advanced_Import_Admin {
 		ob_start();
 
 		if ( $this->is_template_available( $item ) ) {
-			$data_theme = isset( $item['theme'] ) ? 'data-theme="' . esc_attr( wp_json_encode( $item['theme'] ) ) . '"' : '';
+			$data_theme = isset( $item['theme']['slug'] ) && advanced_import_get_current_theme_slug() !== $item['theme']['slug'] ? 'data-theme="' . esc_attr( wp_json_encode( $item['theme'] ) ) . '"' : '';
 			$plugins    = isset( $item['plugins'] ) && is_array( $item['plugins'] ) ? ' data-plugins="' . esc_attr( wp_json_encode( $item['plugins'] ) ) . '"' : '';
 			?>
 			<a class="button ai-demo-import ai-item-import is-button is-default is-primary is-large button-primary" href="#" aria-label="<?php esc_attr_e( 'Import', 'advanced-import' ); ?>" <?php echo $plugins; ?> <?php echo $data_theme; ?>>
