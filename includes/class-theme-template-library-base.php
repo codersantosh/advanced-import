@@ -33,7 +33,7 @@ if ( ! class_exists( 'Advanced_Import_Theme_Template_Library_Base' ) ) {
 		 * @since 1.4.6
 		 * @access   protected
 		 */
-		protected $api_url;
+		protected $api_url = 'https://demo.patternswp.com/wp-json/patternswp-demo-setup/v1/acmeit-demos';
 
 		/**
 		 * Run Block
@@ -44,6 +44,8 @@ if ( ! class_exists( 'Advanced_Import_Theme_Template_Library_Base' ) ) {
 		 */
 		public function run() {
 			add_filter( 'advanced_import_demo_lists', array( $this, 'add_template_library' ) );
+			add_filter( 'advanced_import_template_api_args', array( $this, 'add_args' ) );
+			add_filter( 'advanced_import_theme_api_args', array( $this, 'add_args' ) );
 		}
 
 		/**
@@ -68,7 +70,6 @@ if ( ! class_exists( 'Advanced_Import_Theme_Template_Library_Base' ) ) {
 			);
 			$args = apply_filters( 'advanced_import_theme_api_args', $args );
 			$url  = add_query_arg( $args, $this->api_url );
-
 			/* Fetch cached or fresh API data */
 			$templates_list = advanced_import_get_api_data( $url );
 
@@ -77,6 +78,36 @@ if ( ! class_exists( 'Advanced_Import_Theme_Template_Library_Base' ) ) {
 			}
 
 			return $current_demo_list;
+		}
+
+		/**
+		 * Load template library
+		 *
+		 * @since 1.4.6
+		 * @package    Acmethemes
+		 * @author     Acmethemes <info@acmethemes.com>
+		 *
+		 * @param array $args Existing args.
+		 * @return array
+		 */
+		public function add_args( $args ) {
+			/* Common check */
+			if ( advanced_import_get_current_theme_author() !== $this->theme_author ) {
+				return $args;
+			}
+
+			$current_theme_slug = advanced_import_get_current_theme_slug();
+			$license            = trim( get_option( $current_theme_slug . '_license_key' ) );
+			if ( $license ) {
+				$args['license-info'][ $current_theme_slug ] = array(
+					'author'      => $this->theme_author,
+					'license'     => $license,
+					'url'         => home_url(),
+					'environment' => function_exists( 'wp_get_environment_type' ) ? wp_get_environment_type() : 'production',
+				);
+			}
+
+			return $args;
 		}
 	}
 }

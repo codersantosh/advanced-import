@@ -219,7 +219,9 @@ class Advanced_Import_Admin {
 		$is_available = false;
 
 		/*if pro active everything is available*/
-		if ( $this->is_pro_active ) {
+		if ( isset( $item['has_access'] ) && $item['has_access'] ) {
+			$is_available = true;
+		} elseif ( $this->is_pro_active ) {
 			$is_available = true;
 		} elseif ( ! isset( $item['is_pro'] ) ) {/*if is_pro not set the $item is available*/
 			$is_available = true;/*template available since */

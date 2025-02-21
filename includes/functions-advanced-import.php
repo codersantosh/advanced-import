@@ -391,7 +391,7 @@ if ( ! function_exists( 'advanced_import_install_theme' ) ) {
 
 		if ( wp_get_theme()->get_stylesheet() === $slug ) {
 			return array(
-			'code'    => 200,
+				'code'    => 200,
 				'success' => true,
 				'message' => sprintf(
 				/* translators: %s is the theme name. */
@@ -404,7 +404,7 @@ if ( ! function_exists( 'advanced_import_install_theme' ) ) {
 		if ( wp_get_theme( $slug )->exists() ) {
 			switch_theme( $slug );
 			return array(
-			'code'    => 200,
+				'code'    => 200,
 				'success' => true,
 				'message' => sprintf(
 				/* translators: %s is the theme name. */
@@ -421,7 +421,7 @@ if ( ! function_exists( 'advanced_import_install_theme' ) ) {
 
 			if ( is_wp_error( $response ) ) {
 				return array(
-			'code'    => 200,
+					'code'    => 200,
 					'success' => false,
 					'message' => sprintf(
 					/* translators: %s is the theme name. */
@@ -436,7 +436,7 @@ if ( ! function_exists( 'advanced_import_install_theme' ) ) {
 
 			if ( empty( $data['download_link'] ) ) {
 				return array(
-				'code'    => 501,
+					'code'    => 501,
 					'success' => false,
 					'message' => sprintf(
 					/* translators: %s is the theme name. */
@@ -482,7 +482,7 @@ if ( ! function_exists( 'advanced_import_install_theme' ) ) {
 		}
 
 		return array(
-            'code'    => 401,
+			'code'    => 401,
 			'success' => false,
 			'message' => sprintf(
 			/* translators: %s is the theme name. */

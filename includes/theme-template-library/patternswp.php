@@ -26,16 +26,6 @@ if ( ! class_exists( 'Advanced_Import_Theme_PatternsWP' ) ) {
 		protected $theme_author = 'patternswp';
 
 		/**
-		 * Theme author
-		 * This class is created for acmethemes theme
-		 * Check for author
-		 *
-		 * @since 1.4.6
-		 * @access   protected
-		 */
-		protected $api_url = 'https://demo.patternswp.com/wp-json/patternswp-demo-setup/v1/demo-data';
-
-		/**
 		 * Gets an instance of this object.
 		 * Prevents duplicate instances which avoid artefacts and improves performance.
 		 *

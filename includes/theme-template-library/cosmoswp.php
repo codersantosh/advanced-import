@@ -26,17 +26,6 @@ if ( ! class_exists( 'Advanced_Import_Theme_CosmosWP' ) ) {
 		protected $theme_author = 'cosmoswp';
 
 		/**
-		 * Theme author
-		 * This class is created for acmethemes theme
-		 * Check for author
-		 *
-		 * @since 1.4.6
-		 * @access   protected
-		 */
-		protected $api_url = 'https://www.demo.cosmoswp.com/wp-json/cosmoswp-demo-api/v1/fetch_templates/';
-
-
-		/**
 		 * Gets an instance of this object.
 		 * Prevents duplicate instances which avoid artefacts and improves performance.
 		 *

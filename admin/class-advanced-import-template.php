@@ -46,7 +46,7 @@ class Advanced_Import_Admin_Template {
 	 * @since 1.4.6
 	 * @access   protected
 	 */
-	protected $api_url = 'http://localhost/patternswp/wp-json/patternswp-demo-setup/v1/acmeit-demos';
+	protected $api_url = 'https://demo.patternswp.com/wp-json/patternswp-demo-setup/v1/acmeit-demos';
 
 	/**
 	 * Empty Constructor
@@ -154,8 +154,9 @@ class Advanced_Import_Admin_Template {
 		$args                  = array(
 			'theme-slug' => esc_attr( advanced_import_get_current_theme_slug() ),
 		);
-		$args                  = apply_filters( 'advanced_import_theme_api_args', $args );
+		$args                  = apply_filters( 'advanced_import_template_api_args', $args );
 		$url                   = add_query_arg( $args, $this->api_url );
+
 		$acmeit_template_lists = advanced_import_get_api_data( $url );
 
 		advanced_import_admin()->demo_lists = array_merge( $author_template_lists, $acmeit_template_lists );
