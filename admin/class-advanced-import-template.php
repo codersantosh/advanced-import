@@ -41,6 +41,14 @@ class Advanced_Import_Admin_Template {
 	private $id = 'advanced-import-template';
 
 	/**
+	 * API url.
+	 *
+	 * @since 1.4.6
+	 * @access   protected
+	 */
+	protected $api_url = 'http://localhost/patternswp/wp-json/patternswp-demo-setup/v1/acmeit-demos';
+
+	/**
 	 * Empty Constructor
 	 */
 	private function __construct() {}
@@ -143,7 +151,12 @@ class Advanced_Import_Admin_Template {
 	public function init_demo_import() {
 
 		$author_template_lists = apply_filters( 'advanced_import_template_lists', array() );
-		$acmeit_template_lists = advanced_import_get_api_data( 'http://localhost/patternswp/wp-json/patternswp-demo-setup/v1/acmeit-demos' );
+		$args                  = array(
+			'theme-slug' => esc_attr( advanced_import_get_current_theme_slug() ),
+		);
+		$args                  = apply_filters( 'advanced_import_theme_api_args', $args );
+		$url                   = add_query_arg( $args, $this->api_url );
+		$acmeit_template_lists = advanced_import_get_api_data( $url );
 
 		advanced_import_admin()->demo_lists = array_merge( $author_template_lists, $acmeit_template_lists );
 		$demo_lists                         = advanced_import_admin()->demo_lists;
