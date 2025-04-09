@@ -1720,12 +1720,21 @@ class Advanced_Import_Admin {
 							}
 						}
 						/* Update metadata for an attachment.*/
-						wp_update_attachment_metadata( $attach_id, wp_generate_attachment_metadata( $attach_id, $upload['file'] ) );
+						$file_path = $upload['file'];
+
+						if ( file_exists( $file_path ) && is_readable( $file_path ) ) {
+							$metadata = wp_generate_attachment_metadata( $attach_id, $file_path );
+							if ( ! is_wp_error( $metadata ) ) {
+								wp_update_attachment_metadata( $attach_id, $metadata );
+							}
+						} else {
+							error_log( "Attachment file missing or unreadable: $file_path" );
+						}
 
 						/*remap resized image URLs, works by stripping the extension and remapping the URL stub.*/
 						if ( preg_match( '!^image/!', $info['type'] ) ) {
 							$parts = pathinfo( $remote_url );
-							$name  = basename( $parts['basename'], ".{$parts['extension']}" ); // PATHINFO_FILENAME in PHP 5.2
+							$name  = basename( $parts['basename'], ".{$parts['extension']}" ); // PATHINFO_FILENAME in PHP 5.2.
 
 							$parts_new = pathinfo( $upload['url'] );
 							$name_new  = basename( $parts_new['basename'], ".{$parts_new['extension']}" );
