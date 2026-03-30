@@ -581,8 +581,12 @@ class Advanced_Import_Admin {
 		check_admin_referer( 'advanced-import' );
 
 		/*get file and what should do*/
-		$demo_file      = is_array( $_POST['demo_file'] ) ? (array) $_POST['demo_file'] : sanitize_text_field( $_POST['demo_file'] );
-		$demo_file_type = sanitize_text_field( $_POST['demo_file_type'] );
+		$demo_file      = isset( $_POST['demo_file'] )
+			? ( is_array( $_POST['demo_file'] )
+				? array_map( 'sanitize_text_field', wp_unslash( $_POST['demo_file'] ) )
+				: sanitize_text_field( wp_unslash( $_POST['demo_file'] ) ) )
+			: '';
+		$demo_file_type = isset( $_POST['demo_file_type'] ) ? sanitize_text_field( wp_unslash( $_POST['demo_file_type'] ) ) : '';
 
 		/*from file*/
 		if ( $demo_file_type == 'file' ) {
@@ -631,19 +635,83 @@ class Advanced_Import_Admin {
 			);
 		} elseif ( $demo_file_type == 'url' ) {
 
-			/*finally fetch the file from remote*/
-			$response = wp_remote_get( $demo_file );
+			if ( is_array( $demo_file ) ) {
+				wp_send_json_error(
+					array(
+						'error'   => 1,
+						'message' => esc_html__( 'Invalid demo file URL.', 'advanced-import' ),
+					)
+				);
+			}
 
-			if ( is_array( $response ) && ! is_wp_error( $response ) ) {
+			$demo_file = esc_url_raw( $demo_file, array( 'http', 'https' ) );
+			if ( empty( $demo_file ) || ! wp_http_validate_url( $demo_file ) ) {
+				wp_send_json_error(
+					array(
+						'error'   => 1,
+						'message' => esc_html__( 'Invalid demo file URL.', 'advanced-import' ),
+					)
+				);
+			}
+
+			$demo_file_host = wp_parse_url( $demo_file, PHP_URL_HOST );
+			if ( empty( $demo_file_host ) ) {
+				wp_send_json_error(
+					array(
+						'error'   => 1,
+						'message' => esc_html__( 'Invalid demo file URL host.', 'advanced-import' ),
+					)
+				);
+			}
+
+			$allowed_hosts = (array) apply_filters( 'advanced_import_allowed_demo_hosts', array() );
+			if ( ! empty( $allowed_hosts ) ) {
+				$allowed_hosts = array_map( 'strtolower', array_map( 'trim', $allowed_hosts ) );
+				if ( ! in_array( strtolower( $demo_file_host ), $allowed_hosts, true ) ) {
+					wp_send_json_error(
+						array(
+							'error'   => 1,
+							'message' => esc_html__( 'Demo URL host is not allowed.', 'advanced-import' ),
+						)
+					);
+				}
+			}
+
+			$max_size     = (int) apply_filters( 'import_attachment_size_limit', 0 );
+			$request_args = array(
+				'timeout'            => 30,
+				'redirection'        => 3,
+				'reject_unsafe_urls' => true,
+			);
+			if ( ! empty( $max_size ) ) {
+				$request_args['limit_response_size'] = $max_size;
+			}
+
+			/*finally fetch the file from remote*/
+			$response = wp_safe_remote_get( $demo_file, $request_args );
+
+			if ( ! is_wp_error( $response ) ) {
+				$response_code = (int) wp_remote_retrieve_response_code( $response );
+				$response_body = wp_remote_retrieve_body( $response );
+				if ( 200 !== $response_code || empty( $response_body ) ) {
+					wp_send_json_error(
+						array(
+							'error'   => 1,
+							'message' => esc_html__( 'Remote file could not be downloaded.', 'advanced-import' ),
+						)
+					);
+				}
+
 				require_once ABSPATH . 'wp-admin/includes/file.php';
 				WP_Filesystem();
 				global $wp_filesystem;
-				$file_permission = 0777;
+				$file_permission = defined( 'FS_CHMOD_DIR' ) ? FS_CHMOD_DIR : 0755;
 				if ( ! file_exists( ADVANCED_IMPORT_TEMP_ZIP ) ) {
 					$wp_filesystem->mkdir( ADVANCED_IMPORT_TEMP_ZIP, $file_permission, true );
 				}
 				$temp_import_zip = trailingslashit( ADVANCED_IMPORT_TEMP_ZIP ) . 'temp-import.zip';
-				$wp_filesystem->put_contents( $temp_import_zip, $response['body'], 0777 );
+				$file_mode       = defined( 'FS_CHMOD_FILE' ) ? FS_CHMOD_FILE : 0644;
+				$wp_filesystem->put_contents( $temp_import_zip, $response_body, $file_mode );
 
 			} else {
 				/*required to download file failed.*/
@@ -1103,9 +1171,29 @@ class Advanced_Import_Admin {
 		if ( $this->current_template_type == 'array' ) {
 			$type = strtok( $file, '.' );
 			if ( isset( $this->current_template_url[ $type ] ) ) {
-				$request  = wp_remote_get( $this->current_template_url[ $type ] );
+				$template_url = esc_url_raw( $this->current_template_url[ $type ], array( 'http', 'https' ) );
+				if ( empty( $template_url ) || ! wp_http_validate_url( $template_url ) ) {
+					return array();
+				}
+
+				$request = wp_safe_remote_get(
+					$template_url,
+					array(
+						'timeout'            => 30,
+						'redirection'        => 3,
+						'reject_unsafe_urls' => true,
+					)
+				);
+				if ( is_wp_error( $request ) || 200 !== (int) wp_remote_retrieve_response_code( $request ) ) {
+					return array();
+				}
+
 				$response = wp_remote_retrieve_body( $request );
-				$result   = json_decode( $response, true );
+				if ( empty( $response ) ) {
+					return array();
+				}
+
+				$result = json_decode( $response, true );
 				set_transient( $file, $result, 1000 );
 				return $result;
 			}
@@ -2011,7 +2099,7 @@ class Advanced_Import_Admin {
 						}
 
 						if ( ( isset( $post_data['meta']['_elementor_data'] ) && ! empty( $post_data['meta']['_elementor_data'] ) ) ||
-							( isset( $post_data['meta']['_elementor_css'] ) && ! ! empty( $post_data['meta']['_elementor_css'] ) )
+							( isset( $post_data['meta']['_elementor_css'] ) && (bool) empty( $post_data['meta']['_elementor_css'] ) )
 						) {
 							advanced_import_elementor()->elementor_post( $post_id );
 						}
@@ -2223,6 +2311,7 @@ class Advanced_Import_Admin {
 		$file_name  = basename( $url );
 		$local_file = ADVANCED_IMPORT_TEMP_UPLOADS . $file_name;
 		$upload     = false;
+		$headers    = array();
 
 		/*
 		if file is already on local, return file information
@@ -2249,14 +2338,37 @@ class Advanced_Import_Admin {
 
 			$max_size = (int) apply_filters( 'import_attachment_size_limit', 0 );
 
+			$url = esc_url_raw( $url, array( 'http', 'https' ) );
+			if ( empty( $url ) || ! wp_http_validate_url( $url ) ) {
+				wp_delete_file( $upload['file'] );
+				return new WP_Error( 'import_file_error', esc_html__( 'Invalid remote file URL', 'advanced-import' ) );
+			}
+
+			$request_args = array(
+				'timeout'            => 30,
+				'redirection'        => 3,
+				'reject_unsafe_urls' => true,
+			);
+			if ( ! empty( $max_size ) ) {
+				$request_args['limit_response_size'] = $max_size;
+			}
+
 			/*finally fetch the file from remote*/
-			$response = wp_remote_get( $url );
-			if ( is_array( $response ) && ! is_wp_error( $response ) ) {
+			$response = wp_safe_remote_get( $url, $request_args );
+			if ( ! is_wp_error( $response ) ) {
+				$response_code = (int) wp_remote_retrieve_response_code( $response );
+				$response_body = wp_remote_retrieve_body( $response );
+				if ( 200 !== $response_code || empty( $response_body ) ) {
+					wp_delete_file( $upload['file'] );
+					return new WP_Error( 'import_file_error', esc_html__( 'Remote file could not be downloaded', 'advanced-import' ) );
+				}
+
 				require_once ABSPATH . 'wp-admin/includes/file.php';
-				$headers = $response['headers'];
+				$headers = (array) wp_remote_retrieve_headers( $response );
 				WP_Filesystem();
 				global $wp_filesystem;
-				$wp_filesystem->put_contents( $upload['file'], $response['body'] );
+				$file_mode = defined( 'FS_CHMOD_FILE' ) ? FS_CHMOD_FILE : 0644;
+				$wp_filesystem->put_contents( $upload['file'], $response_body, $file_mode );
 			} else {
 				/*required to download file failed.*/
 				wp_delete_file( $upload['file'] );
@@ -2266,7 +2378,7 @@ class Advanced_Import_Admin {
 			$file_size = filesize( $upload['file'] );
 
 			/*check for size*/
-			if ( isset( $headers['content-length'] ) && $file_size != $headers['content-length'] ) {
+			if ( isset( $headers['content-length'] ) && $file_size != (int) $headers['content-length'] ) {
 				wp_delete_file( $upload['file'] );
 				return new WP_Error( 'import_file_error', esc_html__( 'Remote file is incorrect size', 'advanced-import' ) );
 			}
