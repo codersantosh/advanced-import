@@ -176,7 +176,7 @@ if ( ! class_exists( 'Advanced_Import_Elementor' ) ) {
 												} elseif ( is_array( $el_set_data ) && ! empty( $el_set_data ) ) {
 													$new_set_data = array();
 													foreach ( $el_set_data as $el_set_single_data ) {
-														if ( is_numeric( $el_set_data ) ) {
+														if ( is_numeric( $el_set_single_data ) ) {
 															$new_set_data[] = advanced_import_admin()->imported_post_id( $el_set_single_data );
 														}
 													}

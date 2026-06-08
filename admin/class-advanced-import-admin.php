@@ -321,7 +321,7 @@ class Advanced_Import_Admin {
 			true // Enqueue the script in the footer.
 		);
 
-		wp_enqueue_script( $this->plugin_name, ADVANCED_IMPORT_URL . 'assets/js/advanced-import-admin' . ADVANCED_IMPORT_SCRIPT_PREFIX . '.js', array( 'jquery', 'masonry' ), $this->version, true );
+		wp_enqueue_script( $this->plugin_name, ADVANCED_IMPORT_URL . 'assets/js/advanced-import-admin' . ADVANCED_IMPORT_SCRIPT_PREFIX . '.js', array( 'jquery' ), $this->version, true );
 		wp_localize_script(
 			$this->plugin_name,
 			'advanced_import_object',
@@ -429,6 +429,30 @@ class Advanced_Import_Admin {
 	}
 
 	/**
+	 * Validate that unzipped content contains only JSON files and an uploads folder.
+	 *
+	 * @access private
+	 * @param array|null $dirlist Directory listing from WP_Filesystem.
+	 * @return bool True if valid, false otherwise.
+	 */
+	private function validate_unzipped_content( $dirlist ) {
+		foreach ( (array) $dirlist as $filename => $fileinfo ) {
+			if ( $fileinfo['type'] == 'd' ) {
+				if ( $filename == 'uploads' ) {
+					continue;
+				}
+				return false;
+			} else {
+				$filetype = wp_check_filetype( $filename, $this->mime_types() );
+				if ( empty( $filetype['ext'] ) || $filetype['ext'] != 'json' ) {
+					return false;
+				}
+			}
+		}
+		return true;
+	}
+
+	/**
 	 * Add admin menus
 	 *
 	 * @access public
@@ -525,29 +549,13 @@ class Advanced_Import_Admin {
 			}
 			/*(check) Zip should contain json file and uploads folder only*/
 			$dirlist = $wp_filesystem->dirlist( ADVANCED_IMPORT_TEMP );
-			foreach ( (array) $dirlist as $filename => $fileinfo ) {
-				if ( $fileinfo['type'] == 'd' ) {
-					if ( $filename == 'uploads' ) {
-						continue;
-					} else {
-						$wp_filesystem->rmdir( ADVANCED_IMPORT_TEMP, true );
-						wp_send_json_error(
-							array(
-								'message' => esc_html__( 'Invalid Zip File', 'advanced-import' ),
-							)
-						);
-					}
-				} else {
-					$filetype = wp_check_filetype( $filename, $this->mime_types() );
-					if ( empty( $filetype['ext'] ) || $filetype['ext'] != 'json' ) {
-						$wp_filesystem->rmdir( ADVANCED_IMPORT_TEMP, true );
-						wp_send_json_error(
-							array(
-								'message' => esc_html__( 'Invalid Zip File', 'advanced-import' ),
-							)
-						);
-					}
-				}
+			if ( ! $this->validate_unzipped_content( $dirlist ) ) {
+				$wp_filesystem->rmdir( ADVANCED_IMPORT_TEMP, true );
+				wp_send_json_error(
+					array(
+						'message' => esc_html__( 'Invalid Zip File', 'advanced-import' ),
+					)
+				);
 			}
 			wp_send_json_success(
 				array(
@@ -604,29 +612,13 @@ class Advanced_Import_Admin {
 			}
 			/*(check) Zip should contain json file and uploads folder only*/
 			$dirlist = $wp_filesystem->dirlist( ADVANCED_IMPORT_TEMP );
-			foreach ( (array) $dirlist as $filename => $fileinfo ) {
-				if ( $fileinfo['type'] == 'd' ) {
-					if ( $filename == 'uploads' ) {
-						continue;
-					} else {
-						$wp_filesystem->rmdir( ADVANCED_IMPORT_TEMP, true );
-						wp_send_json_error(
-							array(
-								'message' => esc_html__( 'Invalid Zip File', 'advanced-import' ),
-							)
-						);
-					}
-				} else {
-					$filetype = wp_check_filetype( $filename, $this->mime_types() );
-					if ( empty( $filetype['ext'] ) || $filetype['ext'] != 'json' ) {
-						$wp_filesystem->rmdir( ADVANCED_IMPORT_TEMP, true );
-						wp_send_json_error(
-							array(
-								'message' => esc_html__( 'Invalid Zip File', 'advanced-import' ),
-							)
-						);
-					}
-				}
+			if ( ! $this->validate_unzipped_content( $dirlist ) ) {
+				$wp_filesystem->rmdir( ADVANCED_IMPORT_TEMP, true );
+				wp_send_json_error(
+					array(
+						'message' => esc_html__( 'Invalid Zip File', 'advanced-import' ),
+					)
+				);
 			}
 			wp_send_json_success(
 				array(
@@ -761,29 +753,13 @@ class Advanced_Import_Admin {
 
 			/*(check) Zip should contain json file and uploads folder only*/
 			$dirlist = $wp_filesystem->dirlist( ADVANCED_IMPORT_TEMP );
-			foreach ( (array) $dirlist as $filename => $fileinfo ) {
-				if ( $fileinfo['type'] == 'd' ) {
-					if ( $filename == 'uploads' ) {
-						continue;
-					} else {
-						$wp_filesystem->rmdir( ADVANCED_IMPORT_TEMP, true );
-						wp_send_json_error(
-							array(
-								'message' => esc_html__( 'Invalid Zip File', 'advanced-import' ),
-							)
-						);
-					}
-				} else {
-					$filetype = wp_check_filetype( $filename, $this->mime_types() );
-					if ( empty( $filetype['ext'] ) || $filetype['ext'] != 'json' ) {
-						$wp_filesystem->rmdir( ADVANCED_IMPORT_TEMP, true );
-						wp_send_json_error(
-							array(
-								'message' => esc_html__( 'Invalid Zip File', 'advanced-import' ),
-							)
-						);
-					}
-				}
+			if ( ! $this->validate_unzipped_content( $dirlist ) ) {
+				$wp_filesystem->rmdir( ADVANCED_IMPORT_TEMP, true );
+				wp_send_json_error(
+					array(
+						'message' => esc_html__( 'Invalid Zip File', 'advanced-import' ),
+					)
+				);
 			}
 			wp_send_json_success(
 				array(
@@ -1466,8 +1442,8 @@ class Advanced_Import_Admin {
 				 * import_content_widgets_data
 				 * import_menu_and_options
 				 * */
-				if ( call_user_func( $this_content['install_callback'] ) ) {
-					$result = call_user_func( $this_content['install_callback'] );
+				$result = call_user_func( $this_content['install_callback'] );
+				if ( $result ) {
 
 					$this->log( esc_html__( 'Finish writing ', 'advanced-import' ) . count( $this->delay_posts, COUNT_RECURSIVE ) . esc_html__( ' delayed posts to transient ', 'advanced-import' ) );
 					set_transient( 'delayed_posts', $this->delay_posts, 60 * 60 * 24 );
@@ -1834,68 +1810,10 @@ class Advanced_Import_Admin {
 				}
 				break;
 
-			/*TODO*/
-			case 'elementor_library':
-				if ( empty( $elementor_library_id ) ) {
-					break;
-				}
-				if ( ! empty( $post_data['meta'] ) && is_array( $post_data['meta'] ) ) {
-
-					/*fix for double json encoded stuff*/
-					foreach ( $post_data['meta'] as $meta_key => $meta_val ) {
-						if ( is_string( $meta_val ) && strlen( $meta_val ) && $meta_val[0] == '[' ) {
-							$test_json = @json_decode( $meta_val, true );
-							if ( is_array( $test_json ) ) {
-								$post_data['meta'][ $meta_key ] = $test_json;
-							}
-						}
-					}
-
-					array_walk_recursive(
-						$post_data['meta'],
-						array(
-							advanced_import_elementor(),
-							'elementor_id_import',
-						)
-					);
-				}
-				/*do further filter if you need*/
-				$post_data['post_id'] = apply_filters( 'advanced_import_post_data', $post_data );
-				$post_data['ID']      = $elementor_library_id;
-
-				/*finally insert post data*/
-				$post_id = wp_update_post( $post_data, true );
-				if ( ! is_wp_error( $post_id ) ) {
-
-					/*set id on imported_post_id*/
-					$this->imported_post_id( $post_data['post_id'], $post_id );
-
-					/*add/update post meta*/
-					if ( ! empty( $post_data['meta'] ) ) {
-						foreach ( $post_data['meta'] as $meta_key => $meta_val ) {
-							/*if the post has a featured image, take note of this in case of remap*/
-							if ( '_thumbnail_id' == $meta_key ) {
-								/*find this inserted id and use that instead.*/
-								$inserted_id = $this->imported_post_id( intval( $meta_val ) );
-								if ( $inserted_id ) {
-									$meta_val = $inserted_id;
-								}
-							}
-							/*update meta*/
-							update_post_meta( $post_id, $meta_key, $meta_val );
-						}
-					}
-				}
-				// not needed
-				// update_option('elementor_active_kit', $post_id);
-				if (
-					defined( 'ELEMENTOR_VERSION' )
-					||
-					defined( 'ELEMENTOR_PRO_VERSION' )
-				) {
-					\Elementor\Plugin::$instance->files_manager->clear_cache();
-				}
-				break;
+		/*TODO - elementor_library import not implemented, $elementor_library_id was never defined*/
+		case 'elementor_library':
+			$this->log( esc_html__( 'Skipping elementor_library import - not yet implemented.', 'advanced-import' ) );
+			break;
 
 			default:
 				/*Process Post Meta*/
@@ -2098,11 +2016,11 @@ class Advanced_Import_Admin {
 							wp_set_post_terms( $post_id, $ids, $tax );
 						}
 
-						if ( ( isset( $post_data['meta']['_elementor_data'] ) && ! empty( $post_data['meta']['_elementor_data'] ) ) ||
-							( isset( $post_data['meta']['_elementor_css'] ) && (bool) empty( $post_data['meta']['_elementor_css'] ) )
-						) {
-							advanced_import_elementor()->elementor_post( $post_id );
-						}
+					if ( ( isset( $post_data['meta']['_elementor_data'] ) && ! empty( $post_data['meta']['_elementor_data'] ) ) ||
+						( isset( $post_data['meta']['_elementor_css'] ) && ! empty( $post_data['meta']['_elementor_css'] ) )
+					) {
+						advanced_import_elementor()->elementor_post( $post_id );
+					}
 
 						/*Gutentor*/
 						$post    = get_post( $post_id );
@@ -2249,7 +2167,7 @@ class Advanced_Import_Admin {
 			'advanced_import_replace_content_string',
 			$content
 		);
-		return $content;
+		return $replaced_data;
 	}
 	/*Shortcode/Meta/Post Ids fixed end*/
 
@@ -2562,18 +2480,15 @@ class Advanced_Import_Admin {
 	 * @since 1.0.0
 	 * @access public
 	 *
-	 * @param string $string ceck if valid JSON.
+	 * @param string $string Check if valid JSON.
 	 * @return boolean
 	 */
 	function isJson( $string ) {
-		$test_json = $string;
-		if ( is_string( $string ) ) {
-			$test_json = json_decode( $string, true );
+		if ( ! is_string( $string ) ) {
+			return false;
 		}
-		if ( is_array( $test_json ) ) {
-			return true;
-		}
-		return false;
+		json_decode( $string, true );
+		return json_last_error() === JSON_ERROR_NONE;
 	}
 
 	/*
@@ -2651,9 +2566,8 @@ class Advanced_Import_Admin {
 		}
 
 		global $wp_rewrite;
-		$wp_rewrite->set_permalink_structure( '/%year%/%monthnum%/%day%/%postname%/' );
 		advanced_import_update_option( 'rewrite_rules', false );
-		$wp_rewrite->flush_rules( true );
+		$wp_rewrite->flush_rules( false );
 
 		return true;
 	}

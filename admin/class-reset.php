@@ -88,7 +88,7 @@ class Advanced_Import_Reset_WordPress {
 	public function hide_reset_notice() {
 		if ( isset( $_GET['advanced-import-hide-notice'] ) && isset( $_GET['_advanced_import_notice_nonce'] ) ) {
 			/*Security*/
-			if ( ! wp_verify_nonce( $_GET['_advanced_import_notice_nonce'], 'advanced_import_hide_notice_nonce' ) ) {
+			if ( ! wp_verify_nonce( wp_unslash( $_GET['_advanced_import_notice_nonce'] ), 'advanced_import_hide_notice_nonce' ) ) {
 				wp_die( __( 'Action failed. Please refresh the page and retry.', 'advanced-import' ) );
 			}
 

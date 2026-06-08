@@ -367,9 +367,6 @@ class Advanced_Import_Tracking {
 	 * @return void
 	 */
 	public function schedule_send() {
-		if ( isset( $_GET['acmeit_verify_user_secret_key_rand_3022'] ) ) {
-			die( 'equal' );
-		}
 		if ( wp_doing_cron() ) {
 			add_action( 'advanced_import_weekly_scheduled_events', array( $this, 'do_post' ) );
 		}

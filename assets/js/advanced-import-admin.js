@@ -245,7 +245,7 @@
                     else {
                         thisPlugin.attr('data-completed', 1);
                         if (thisPlugin.next('li').length) {
-                            setTimeout(installActivateSinglePlugin(thisPlugin.next('li')), 1000);
+                            setTimeout(() => installActivateSinglePlugin(thisPlugin.next('li')), 1000);
                         } else {
                             contentScreen();
                             return false;
@@ -410,7 +410,7 @@
         ).done(
             function (data) {
                 if (!data.success) {
-                    aiFail(data.data.errorMessage ? data.data.errorMessage : data.data.message, jqXHR, textStatus, errorThrown);
+                    aiFail(data.data.errorMessage ? data.data.errorMessage : data.data.message);
                     return false;
                 }
                 pluginScreen(thisImportButton);

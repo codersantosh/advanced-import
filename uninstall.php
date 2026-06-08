@@ -23,3 +23,23 @@
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
+
+global $wpdb;
+
+delete_option( 'advanced_import_settings_options' );
+delete_option( 'advanced_import_reset_notice' );
+
+$transients = array(
+	'content.json',
+	'widgets.json',
+	'options.json',
+	'delayed_posts',
+	'imported_term_ids',
+	'imported_post_ids',
+	'post_orphans',
+	'adi_elementor_data_posts',
+);
+
+foreach ( $transients as $transient ) {
+	delete_transient( $transient );
+}

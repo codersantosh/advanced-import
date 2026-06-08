@@ -101,7 +101,7 @@ if ( ! class_exists( 'Advanced_Import_Theme_Template_Library_Base' ) ) {
 			if ( $license ) {
 				$args['license-info'][ $current_theme_slug ] = array(
 					'author'      => $this->theme_author,
-					'license'     => $license,
+					'license-hash' => hash( 'sha256', $license ),
 					'url'         => home_url(),
 					'environment' => function_exists( 'wp_get_environment_type' ) ? wp_get_environment_type() : 'production',
 				);

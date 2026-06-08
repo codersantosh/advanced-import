@@ -30,7 +30,8 @@ class Advanced_Import_Deactivator {
 	 * @since    1.0.0
 	 */
 	public static function deactivate() {
-
+		wp_clear_scheduled_hook( 'advanced_import_weekly_scheduled_events' );
+		wp_clear_scheduled_hook( 'advanced_import_daily_scheduled_events' );
 	}
 
 }
