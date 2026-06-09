@@ -316,7 +316,7 @@ class Advanced_Import_Admin {
 			true
 		);
 
-		wp_enqueue_script( $this->plugin_name, ADVANCED_IMPORT_URL . 'build/index.js', array_merge( $asset['dependencies'], array( 'jquery' ) ), $asset['version'], true );
+		wp_enqueue_script( $this->plugin_name, ADVANCED_IMPORT_URL . 'build/index.js', array_merge( $asset['dependencies'], array( 'jquery' ,'masonry') ), $asset['version'], true );
 		wp_localize_script(
 			$this->plugin_name,
 			'advanced_import_object',
@@ -467,11 +467,7 @@ class Advanced_Import_Admin {
 	public function demo_import_screen() {
 		do_action( 'advanced_import_before_demo_import_screen' );
 
-		if ( isset( $_GET['_wpnonce'] ) && wp_verify_nonce( sanitize_key( wp_unslash( $_GET['_wpnonce'] ) ), 'advanced-import' ) && isset( $_GET['step'] ) ) {
-			$this->step = sanitize_key( wp_unslash( $_GET['step'] ) );
-		} else {
-			$this->step = current( array_keys( $this->steps ) );
-		}
+		$this->step = isset( $_GET['step'] ) ? sanitize_key( wp_unslash( $_GET['step'] ) ) : current( array_keys( $this->steps ) );
 
 		echo '<div class="ai-body">';
 
@@ -668,7 +664,7 @@ class Advanced_Import_Admin {
 				}
 			}
 
-			$max_size     = (int) apply_filters( 'advanced_import_attachment_size_limit', 0 );
+			$max_size     = (int) apply_filters( 'advanced_import_attachment_size_limit', (int) apply_filters( 'import_attachment_size_limit', 0 ) );
 			$request_args = array(
 				'timeout'            => 30,
 				'redirection'        => 3,
@@ -1340,6 +1336,7 @@ class Advanced_Import_Admin {
 			);
 		}
 		$content = apply_filters( 'advanced_import_' . $this->theme_name . '_theme_view_setup_step_content', $content );
+		$content = apply_filters( $this->theme_name . '_theme_view_setup_step_content', $content );
 
 		$this->total_request = $total_content;
 		return $content;
@@ -1428,10 +1425,8 @@ class Advanced_Import_Admin {
 	* return JSON
 	*/
 	public function import_content() {
-
-		/*check for security*/
+/*check for security*/
 		check_admin_referer( 'advanced-import' );
-
 		if ( ! current_user_can( 'upload_files' ) ) {
 			wp_send_json_error(
 				array(
@@ -1464,7 +1459,7 @@ class Advanced_Import_Admin {
 		$content = $this->advanced_import_setup_content_steps();
 
 		/*check for security again*/
-		if ( ! check_ajax_referer( 'advanced-import', '_wpnonce' ) || empty( $content_slug ) || ! isset( $content[ $content_slug ] ) ) {
+		if ( ! check_ajax_referer( 'advanced-import', 'wpnonce' ) || empty( $content_slug ) || ! isset( $content[ $content_slug ] ) ) {
 			wp_send_json_error(
 				array(
 					'error'   => 1,
@@ -1568,7 +1563,8 @@ class Advanced_Import_Admin {
 	 * return mix
 	 * */
 	private function import_content_post_type_data() {
-		check_ajax_referer( 'advanced-import', '_wpnonce' );
+    check_admin_referer( 'advanced-import' );
+
 
 		$post_type = ! empty( $_POST['content'] ) ? sanitize_text_field( wp_unslash( $_POST['content'] ) ) : false;
 		$all_data  = $this->get_main_content_json();
@@ -2386,7 +2382,7 @@ class Advanced_Import_Admin {
 				return new WP_Error( 'upload_dir_error', $upload['error'] );
 			}
 
-			$max_size = (int) apply_filters( 'advanced_import_attachment_size_limit', 0 );
+			$max_size = (int) apply_filters( 'advanced_import_attachment_size_limit', (int) apply_filters( 'import_attachment_size_limit', 0 ) );
 
 			$url = esc_url_raw( $url, array( 'http', 'https' ) );
 			if ( empty( $url ) || ! wp_http_validate_url( $url ) ) {
@@ -2732,7 +2728,8 @@ class Advanced_Import_Admin {
 	public function complete_screen() {
 
 		/*check for security*/
-		check_admin_referer( 'advanced-import' );
+    check_admin_referer( 'advanced-import' );
+
 
 		if ( ! current_user_can( 'upload_files' ) ) {
 			wp_send_json_error(

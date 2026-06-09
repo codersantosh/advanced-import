@@ -433,7 +433,8 @@ import './index.scss';
         let completed_content = 0,/*holder number of content process completed*/
             current_content_slug = '',/*holder current processing content slug*/
             current_content_li,/*holder js object current content list*/
-            current_content_hash = '';/*holder current content hash*/
+            current_content_hash = '',/*holder current content hash*/
+            complete;/*holder for complete callback*/
 
         function ajax_callback(response) {
 
