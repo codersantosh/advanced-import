@@ -412,29 +412,22 @@
         border-left: 1px solid rgba(0, 0, 0, .05);
 
         .button {
-            line-height: 32px;
-            height: 35px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            line-height: normal;
+            height: auto;
+            padding: 4px 12px;
 
             .dashicons {
-                &:not(.dashicons-update) {
-                    width: 10px;
-                    height: 10px;
-                    font-size: 14px;
-                    vertical-align: middle;
-                    margin-right: 10px;
-                    margin-top: -5px;
-                }
+                width: auto;
+                height: auto;
+                font-size: 16px;
+                vertical-align: middle;
 
                 &.ai-update {
                     animation: dashicons-spin 1s linear infinite;
-                    margin: 17px 0 0 10px;
-                    width: auto;
-                    height: auto;
                     font-size: 16px;
-                }
-
-                &.dashicons-visibility {
-                    font-size: 12px;
                 }
             }
         }
