@@ -227,6 +227,10 @@ Yes, many themes are using this plugin, for example, you can look on [CosmosWP T
 == Changelog ==
 
 = 2.0.0 =
+* Requires PHP: 7.4
+* Tested up to: WordPress 6.7
+* Bug Fix: Fixed demo import halting silently after content screen renders due to strict mode JavaScript error.
+* Bug Fix: Fixed AJAX nonce validation in import_content and complete_screen handlers.
 * Security: Improved input sanitization across all forms and AJAX handlers.
 * Security: Hardened AJAX request validation with unified nonce checks.
 * Security: Secured remote theme installation requests against SSRF attacks.
