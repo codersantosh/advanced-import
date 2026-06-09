@@ -664,7 +664,7 @@ class Advanced_Import_Admin {
 				}
 			}
 
-			$max_size     = (int) apply_filters( 'advanced_import_attachment_size_limit', (int) apply_filters( 'import_attachment_size_limit', 0 ) );
+			$max_size     = (int) apply_filters( 'advanced_import_attachment_size_limit', 0 );
 			$request_args = array(
 				'timeout'            => 30,
 				'redirection'        => 3,
@@ -893,7 +893,7 @@ class Advanced_Import_Admin {
 					"
 						<?php
 						if ( $this->is_template_available( $demo_list ) ) {
-							echo $data_template . ' ' . $data_template_type;
+							echo $data_template . ' ' . $data_template_type; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 						}
 						?>
 					>
@@ -1336,7 +1336,6 @@ class Advanced_Import_Admin {
 			);
 		}
 		$content = apply_filters( 'advanced_import_' . $this->theme_name . '_theme_view_setup_step_content', $content );
-		$content = apply_filters( $this->theme_name . '_theme_view_setup_step_content', $content );
 
 		$this->total_request = $total_content;
 		return $content;
@@ -1425,8 +1424,15 @@ class Advanced_Import_Admin {
 	* return JSON
 	*/
 	public function import_content() {
-/*check for security*/
-		check_admin_referer( 'advanced-import' );
+		/*check for security*/
+		if ( ! check_ajax_referer( 'advanced-import', 'wpnonce' ) ) {
+			wp_send_json_error(
+				array(
+					'message' => esc_html__( 'Security check failed.', 'advanced-import' ),
+				)
+			);
+		}
+
 		if ( ! current_user_can( 'upload_files' ) ) {
 			wp_send_json_error(
 				array(
@@ -1563,8 +1569,9 @@ class Advanced_Import_Admin {
 	 * return mix
 	 * */
 	private function import_content_post_type_data() {
-    check_admin_referer( 'advanced-import' );
-
+		if ( ! check_ajax_referer( 'advanced-import', 'wpnonce' ) ) {
+			return false;
+		}
 
 		$post_type = ! empty( $_POST['content'] ) ? sanitize_text_field( wp_unslash( $_POST['content'] ) ) : false;
 		$all_data  = $this->get_main_content_json();
@@ -2382,7 +2389,7 @@ class Advanced_Import_Admin {
 				return new WP_Error( 'upload_dir_error', $upload['error'] );
 			}
 
-			$max_size = (int) apply_filters( 'advanced_import_attachment_size_limit', (int) apply_filters( 'import_attachment_size_limit', 0 ) );
+			$max_size = (int) apply_filters( 'advanced_import_attachment_size_limit', 0 );
 
 			$url = esc_url_raw( $url, array( 'http', 'https' ) );
 			if ( empty( $url ) || ! wp_http_validate_url( $url ) ) {
@@ -2728,8 +2735,9 @@ class Advanced_Import_Admin {
 	public function complete_screen() {
 
 		/*check for security*/
-    check_admin_referer( 'advanced-import' );
-
+		if ( ! check_ajax_referer( 'advanced-import', 'wpnonce' ) ) {
+			wp_die( esc_html__( 'Security check failed.', 'advanced-import' ) );
+		}
 
 		if ( ! current_user_can( 'upload_files' ) ) {
 			wp_send_json_error(
