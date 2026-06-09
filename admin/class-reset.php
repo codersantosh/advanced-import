@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Reset WordPress
  *
@@ -55,7 +59,7 @@ class Advanced_Import_Reset_WordPress {
 	private function can_reset() {
 		if ( ! empty( $_GET['ai_reset_wordpress'] ) && ! empty( $_GET['ai_reset_wordpress_nonce'] ) ) {
 			/*Security*/
-			if ( ! wp_verify_nonce( wp_unslash( $_GET['ai_reset_wordpress_nonce'] ), 'ai_reset_wordpress' ) ) { // WPCS: input var ok, sanitization ok.
+			if ( ! wp_verify_nonce( wp_unslash( $_GET['ai_reset_wordpress_nonce'] ), 'ai_reset_wordpress' ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 				return false;
 			}
 			if ( ! current_user_can( 'manage_options' ) ) {
@@ -88,7 +92,7 @@ class Advanced_Import_Reset_WordPress {
 	public function hide_reset_notice() {
 		if ( isset( $_GET['advanced-import-hide-notice'] ) && isset( $_GET['_advanced_import_notice_nonce'] ) ) {
 			/*Security*/
-			if ( ! wp_verify_nonce( wp_unslash( $_GET['_advanced_import_notice_nonce'] ), 'advanced_import_hide_notice_nonce' ) ) {
+			if ( ! wp_verify_nonce( wp_unslash( $_GET['_advanced_import_notice_nonce'] ), 'advanced_import_hide_notice_nonce' ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 				wp_die( esc_html__( 'Action failed. Please refresh the page and retry.', 'advanced-import' ) );
 			}
 
@@ -112,7 +116,7 @@ class Advanced_Import_Reset_WordPress {
 
 		if ( ! empty( $_GET['ai_reset_wordpress'] ) && ! empty( $_GET['ai_reset_wordpress_nonce'] ) && $this->can_reset() ) {
 			/*Security*/
-			if ( ! wp_verify_nonce( wp_unslash( $_GET['ai_reset_wordpress_nonce'] ), 'ai_reset_wordpress' ) ) { // WPCS: input var ok, sanitization ok.
+			if ( ! wp_verify_nonce( wp_unslash( $_GET['ai_reset_wordpress_nonce'] ), 'ai_reset_wordpress' ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 				wp_die( esc_html__( 'Action failed. Please refresh the page and retry.', 'advanced-import' ) );
 			}
 			if ( ! current_user_can( 'manage_options' ) ) {
@@ -137,9 +141,13 @@ class Advanced_Import_Reset_WordPress {
 			}
 
 			// Drop tables.
-			$drop_tables = $wpdb->get_col( sprintf( "SHOW TABLES LIKE '%s%%'", str_replace( '_', '\_', $wpdb->prefix ) ) );
-			foreach ( $drop_tables as $table ) {
-				$wpdb->query( "DROP TABLE IF EXISTS $table" );
+			$drop_tables = $wpdb->get_col( $wpdb->prepare( "SHOW TABLES LIKE %s", $wpdb->esc_like( $wpdb->prefix ) . '%' ) );
+			if ( ! empty( $drop_tables ) ) {
+				foreach ( $drop_tables as $table ) {
+					if ( 0 === stripos( $table, $wpdb->prefix ) ) {
+						$wpdb->query( "DROP TABLE IF EXISTS `$table`" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange
+					}
+				}
 			}
 
 			// Installs the site.
@@ -208,15 +216,18 @@ class Advanced_Import_Reset_WordPress {
 		if ( ! $demo_notice_dismiss ) {
 			?>
 			<div id="message" class="updated ai-import-message">
-				<p><?php _e( '<strong>WordPress Reset</strong> &#8211; If no important data on your site. You can reset the WordPress back to default again!', 'advanced-import' ); ?></p>
+				<p><strong><?php esc_html_e( 'WordPress Reset', 'advanced-import' ); ?></strong> &#8211; <?php esc_html_e( 'If no important data on your site. You can reset the WordPress back to default again!', 'advanced-import' ); ?></p>
 				<p class="submit"><?php wp_nonce_field( 'advanced-import-reset', 'advanced-import-reset' ); ?><a href="<?php echo esc_url( $reset_url ); ?>" class="button button-primary ai-wp-reset"><?php esc_html_e( 'Run the Reset Wizard', 'advanced-import' ); ?></a> <a class="button-secondary skip" href="<?php echo esc_url( wp_nonce_url( add_query_arg( 'advanced-import-hide-notice', 'reset_notice', $current_url ), 'advanced_import_hide_notice_nonce', '_advanced_import_notice_nonce' ) ); ?>"><?php esc_attr_e( 'Hide this notice', 'advanced-import' ); ?></a></p>
 			</div>
 			<?php
-		} elseif ( isset( $_GET['reset'] ) && 'true' === $_GET['reset'] ) {
+		} elseif ( isset( $_GET['reset'] ) && 'true' === sanitize_text_field( wp_unslash( $_GET['reset'] ) ) ) {
 			$user = get_user_by( 'id', 1 );
 			?>
 			<div id="message" class="notice notice-info is-dismissible">
-				<p><?php printf( __( 'WordPress has been reset back to defaults. The user <strong>"%1$s"</strong> was recreated with its previous password.', 'advanced-import' ), $user->user_login ); ?></p>
+				<?php
+				/* translators: %s: username */
+				?>
+				<p><?php echo esc_html( sprintf( __( 'WordPress has been reset back to defaults. The user "%1$s" was recreated with its previous password.', 'advanced-import' ), $user->user_login ) ); ?></p>
 			</div>
 			<?php
 		}

@@ -29,7 +29,7 @@ global $wpdb;
 delete_option( 'advanced_import_settings_options' );
 delete_option( 'advanced_import_reset_notice' );
 
-$transients = array(
+$advanced_import_transients = array(
 	'content.json',
 	'widgets.json',
 	'options.json',
@@ -40,10 +40,10 @@ $transients = array(
 	'adi_elementor_data_posts',
 );
 
-foreach ( $transients as $transient ) {
-	delete_transient( $transient );
+foreach ( $advanced_import_transients as $advanced_import_transient ) {
+	delete_transient( $advanced_import_transient );
 }
 
 // Clean up the single dynamic tracking option row.
-$plugin_slug = defined( 'ADVANCED_IMPORT_PLUGIN_NAME' ) ? ADVANCED_IMPORT_PLUGIN_NAME : 'advanced-import';
-delete_option( $plugin_slug . '-agent-' . md5( 'https://tracking.acmeit.org/' ) );
+$advanced_import_plugin_slug = defined( 'ADVANCED_IMPORT_PLUGIN_NAME' ) ? ADVANCED_IMPORT_PLUGIN_NAME : 'advanced-import';
+delete_option( $advanced_import_plugin_slug . '-agent-' . md5( 'https://tracking.acmeit.org/' ) );

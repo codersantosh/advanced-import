@@ -1,4 +1,9 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 function advanced_import_allowed_html( $input ) {
 	$allowed_html = wp_kses_allowed_html( 'post' );
 	$output       = wp_kses( $input, $allowed_html );
@@ -47,32 +52,34 @@ function advanced_import_add_installed_time() {
 }
 
 function advanced_import_add_log( $entry, $file = 'advanced-import.log', $mode = 'default' ) {
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	WP_Filesystem();
+	global $wp_filesystem;
+
 	// Use WP_CONTENT_DIR instead of uploads directory to avoid public exposure.
 	$log_dir = WP_CONTENT_DIR . '/logs';
-	if ( ! is_dir( $log_dir ) ) {
+	if ( ! $wp_filesystem->is_dir( $log_dir ) ) {
 		wp_mkdir_p( $log_dir );
 	}
 	// If the entry is array, json_encode.
 	if ( is_array( $entry ) ) {
-		$entry = json_encode( $entry );
+		$entry = wp_json_encode( $entry );
 	}
 	// Write the log file.
 	$file_path = $log_dir . '/' . $file;
-	if ( 'default' === $mode ) {
-		if ( file_exists( $file_path ) ) {
-			$mode = 'a';
-		} else {
-			$mode = 'w';
+
+	$existing = '';
+	if ( 'default' === $mode || 'a' === $mode ) {
+		if ( $wp_filesystem->exists( $file_path ) ) {
+			$existing = $wp_filesystem->get_contents( $file_path );
 		}
 	}
 
-	$handle = fopen( $file_path, $mode );
-	if ( ! $handle ) {
+	$new_entry = $existing . $entry . "\n";
+	if ( ! $wp_filesystem->put_contents( $file_path, $new_entry, FS_CHMOD_FILE ) ) {
 		return 0;
 	}
-	$bytes = fwrite( $handle, $entry . "\n" );
-	fclose( $handle );
-	return $bytes;
+	return strlen( $entry ) + 1;
 }
 
 /**
