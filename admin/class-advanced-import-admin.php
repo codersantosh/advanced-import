@@ -467,7 +467,11 @@ class Advanced_Import_Admin {
 	public function demo_import_screen() {
 		do_action( 'advanced_import_before_demo_import_screen' );
 
-		$this->step = isset( $_GET['step'] ) ? sanitize_key( wp_unslash( $_GET['step'] ) ) : current( array_keys( $this->steps ) );
+		if ( isset( $_GET['_wpnonce'] ) && wp_verify_nonce( sanitize_key( wp_unslash( $_GET['_wpnonce'] ) ), 'advanced-import' ) && isset( $_GET['step'] ) ) {
+			$this->step = sanitize_key( wp_unslash( $_GET['step'] ) );
+		} else {
+			$this->step = current( array_keys( $this->steps ) );
+		}
 
 		echo '<div class="ai-body">';
 
@@ -533,7 +537,7 @@ class Advanced_Import_Admin {
 			WP_Filesystem();
 			global  $wp_filesystem;
 			$wp_filesystem->rmdir( ADVANCED_IMPORT_TEMP, true );
-			$upload_zip_archive = $_FILES['ai-upload-zip-archive'];
+			$upload_zip_archive = $_FILES['ai-upload-zip-archive']; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 			$unzipfile          = unzip_file( $upload_zip_archive['tmp_name'], ADVANCED_IMPORT_TEMP );
 			if ( is_wp_error( $unzipfile ) ) {
 				wp_send_json_error(
@@ -1026,7 +1030,8 @@ class Advanced_Import_Admin {
 
 		/*check for security*/
 		check_admin_referer( 'advanced-import' );
-		$theme_info = isset( $_POST['themeInfo'] ) ? wp_unslash( $_POST['themeInfo'] ) : array();
+		$theme_info = isset( $_POST['themeInfo'] ) ? (array) json_decode( wp_unslash( $_POST['themeInfo'] ), true ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$theme_info = array_map( 'sanitize_text_field', $theme_info );
 		if ( ! current_user_can( 'install_themes' ) || ! $theme_info ) {
 			wp_send_json_error(
 				array(
@@ -1041,8 +1046,10 @@ class Advanced_Import_Admin {
 		do_action( 'advanced_import_before_theme_screen' );
 		?>
 		<div class="ai-notification-title">
+			<p><?php
 			/* translators: %s: theme name */
-			<p><?php printf( esc_html__( 'We are installing the %s theme...', 'advanced-import' ), esc_html( $theme_info['title'] ) ); ?></p>
+			printf( esc_html__( 'We are installing the %s theme...', 'advanced-import' ), esc_html( $theme_info['title'] ) );
+			?></p>
 		</div>
 
 		<?php
@@ -1058,7 +1065,8 @@ class Advanced_Import_Admin {
 
 		/*check for security*/
 		check_admin_referer( 'advanced-import' );
-		$theme_info = isset( $_POST['themeInfo'] ) ? wp_unslash( $_POST['themeInfo'] ) : array();
+		$theme_info = isset( $_POST['themeInfo'] ) ? (array) json_decode( wp_unslash( $_POST['themeInfo'] ), true ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$theme_info = array_map( 'sanitize_text_field', $theme_info );
 		if ( ! current_user_can( 'install_themes' ) || ! $theme_info ) {
 			wp_send_json_error(
 				array(
@@ -1106,7 +1114,10 @@ class Advanced_Import_Admin {
 		</div>
 		<ul class="ai-plugins-wrap hidden">
 			<?php
-			$recommended_plugins = isset( $_POST['recommendedPlugins'] ) ? (array) wp_unslash( $_POST['recommendedPlugins'] ) : array();
+			$recommended_plugins = isset( $_POST['recommendedPlugins'] ) ? (array) json_decode( wp_unslash( $_POST['recommendedPlugins'] ), true ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			$recommended_plugins = array_map( function( $plugin ) {
+				return is_array( $plugin ) ? array_map( 'sanitize_text_field', $plugin ) : sanitize_text_field( (string) $plugin );
+			}, $recommended_plugins );
 			if ( count( $recommended_plugins ) ) {
 				foreach ( $recommended_plugins as $index => $recommended_plugin ) {
 					?>
@@ -1298,7 +1309,7 @@ class Advanced_Import_Admin {
 				// dont check if already have content installed.
 			);
 		}
-		$content = apply_filters( $this->theme_name . '_theme_view_setup_step_content', $content );
+		$content = apply_filters( 'advanced_import_' . $this->theme_name . '_theme_view_setup_step_content', $content );
 
 		$this->total_request = $total_content;
 		return $content;
@@ -1321,8 +1332,13 @@ class Advanced_Import_Admin {
 		check_admin_referer( 'advanced-import' );
 
 		if ( isset( $_POST['template_url'] ) ) {
-			$this->current_template_url  = is_array( $_POST['template_url'] ) ? (array) wp_unslash( $_POST['template_url'] ) : sanitize_url( wp_unslash( $_POST['template_url'] ) );
-			$this->current_template_type = sanitize_text_field( wp_unslash( $_POST['template_type'] ) );
+			$template_url = wp_unslash( $_POST['template_url'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			if ( is_array( $template_url ) ) {
+				$this->current_template_url = array_map( 'sanitize_url', $template_url );
+			} else {
+				$this->current_template_url = sanitize_url( $template_url );
+			}
+			$this->current_template_type = isset( $_POST['template_type'] ) ? sanitize_text_field( wp_unslash( $_POST['template_type'] ) ) : '';
 		}
 
 		do_action( 'advanced_import_before_content_screen' );
@@ -1394,8 +1410,13 @@ class Advanced_Import_Admin {
 			);
 		}
 		if ( isset( $_POST['template_url'] ) ) {
-			$this->current_template_url  = is_array( $_POST['template_url'] ) ? (array) wp_unslash( $_POST['template_url'] ) : sanitize_url( wp_unslash( $_POST['template_url'] ) );
-			$this->current_template_type = sanitize_text_field( wp_unslash( $_POST['template_type'] ) );
+			$template_url = wp_unslash( $_POST['template_url'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			if ( is_array( $template_url ) ) {
+				$this->current_template_url = array_map( 'sanitize_url', $template_url );
+			} else {
+				$this->current_template_url = sanitize_url( $template_url );
+			}
+			$this->current_template_type = isset( $_POST['template_type'] ) ? sanitize_text_field( wp_unslash( $_POST['template_type'] ) ) : '';
 		}
 
 		/*Move to Trash default page and post*/
@@ -1517,6 +1538,8 @@ class Advanced_Import_Admin {
 	 * return mix
 	 * */
 	private function import_content_post_type_data() {
+		check_ajax_referer( 'advanced-import', 'wpnonce' );
+
 		$post_type = ! empty( $_POST['content'] ) ? sanitize_text_field( wp_unslash( $_POST['content'] ) ) : false;
 		$all_data  = $this->get_main_content_json();
 		if ( ! $post_type || ! isset( $all_data[ $post_type ] ) ) {
@@ -1700,17 +1723,22 @@ class Advanced_Import_Admin {
 		/*don't use post_exists because it will dupe up on media with same name but different slug*/
 		if ( ! empty( $post_data['post_title'] ) && ! empty( $post_data['post_name'] ) ) {
 			global $wpdb;
-			$pages = $wpdb->get_results(
-				$wpdb->prepare(
-					"SELECT ID, post_name, post_parent, post_type FROM {$wpdb->posts} WHERE post_name = %s AND post_title = %s AND post_type = %s",
-					array(
-						$post_data['post_name'],
-						$post_data['post_title'],
-						$post_type,
-					)
-				),
-				OBJECT_K
-			);
+			$cache_key = 'ai_post_lookup_' . md5( $post_data['post_name'] . '|' . $post_data['post_title'] . '|' . $post_type );
+			$pages     = wp_cache_get( $cache_key, 'advanced_import' );
+			if ( false === $pages ) {
+				$pages = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+					$wpdb->prepare(
+						"SELECT ID, post_name, post_parent, post_type FROM {$wpdb->posts} WHERE post_name = %s AND post_title = %s AND post_type = %s",
+						array(
+							$post_data['post_name'],
+							$post_data['post_title'],
+							$post_type,
+						)
+					),
+					OBJECT_K
+				);
+				wp_cache_set( $cache_key, $pages, 'advanced_import' );
+			}
 
 			foreach ( (array) $pages as $page ) {
 				if ( $page->post_name == $post_data['post_name'] ) {
@@ -1805,7 +1833,8 @@ class Advanced_Import_Admin {
 							if ( ! is_wp_error( $metadata ) ) {
 								wp_update_attachment_metadata( $attach_id, $metadata );
 							}
-						} else {
+						} elseif ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
+							// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_trigger_error
 							trigger_error( esc_html( "Attachment file missing or unreadable: $file_path" ), E_USER_WARNING );
 						}
 

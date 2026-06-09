@@ -141,11 +141,11 @@ class Advanced_Import_Reset_WordPress {
 			}
 
 			// Drop tables.
-			$drop_tables = $wpdb->get_col( $wpdb->prepare( "SHOW TABLES LIKE %s", $wpdb->esc_like( $wpdb->prefix ) . '%' ) );
+			$drop_tables = $wpdb->get_col( $wpdb->prepare( "SHOW TABLES LIKE %s", $wpdb->esc_like( $wpdb->prefix ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 			if ( ! empty( $drop_tables ) ) {
 				foreach ( $drop_tables as $table ) {
 					if ( 0 === stripos( $table, $wpdb->prefix ) ) {
-						$wpdb->query( "DROP TABLE IF EXISTS `$table`" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange
+						$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $table ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange
 					}
 				}
 			}
@@ -154,7 +154,7 @@ class Advanced_Import_Reset_WordPress {
 			$result = wp_install( $blogname, $user->user_login, $user->user_email, $blog_public );
 
 			// Updates the user password with a old one.
-			$wpdb->update(
+			$wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 				$wpdb->users,
 				array(
 					'user_pass'           => $user->user_pass,
@@ -189,7 +189,7 @@ class Advanced_Import_Reset_WordPress {
 			wp_set_auth_cookie( $result['user_id'] );
 
 			// Redirect to demo importer page to display reset success notice.
-			wp_safe_redirect( $current_url . '&reset=true&from=ai-reset-wp' );
+			wp_safe_redirect( $current_url . '&reset=true&from=ai-reset-wp&_wpnonce=' . wp_create_nonce( 'advanced-import' ) );
 			exit();
 		}
 	}
@@ -220,14 +220,14 @@ class Advanced_Import_Reset_WordPress {
 				<p class="submit"><?php wp_nonce_field( 'advanced-import-reset', 'advanced-import-reset' ); ?><a href="<?php echo esc_url( $reset_url ); ?>" class="button button-primary ai-wp-reset"><?php esc_html_e( 'Run the Reset Wizard', 'advanced-import' ); ?></a> <a class="button-secondary skip" href="<?php echo esc_url( wp_nonce_url( add_query_arg( 'advanced-import-hide-notice', 'reset_notice', $current_url ), 'advanced_import_hide_notice_nonce', '_advanced_import_notice_nonce' ) ); ?>"><?php esc_attr_e( 'Hide this notice', 'advanced-import' ); ?></a></p>
 			</div>
 			<?php
-		} elseif ( isset( $_GET['reset'] ) && 'true' === sanitize_text_field( wp_unslash( $_GET['reset'] ) ) ) {
+		} elseif ( isset( $_GET['_wpnonce'] ) && wp_verify_nonce( sanitize_key( wp_unslash( $_GET['_wpnonce'] ) ), 'advanced-import' ) && isset( $_GET['reset'] ) && 'true' === sanitize_text_field( wp_unslash( $_GET['reset'] ) ) ) {
 			$user = get_user_by( 'id', 1 );
 			?>
 			<div id="message" class="notice notice-info is-dismissible">
-				<?php
+				<p><?php
 				/* translators: %s: username */
-				?>
-				<p><?php echo esc_html( sprintf( __( 'WordPress has been reset back to defaults. The user "%1$s" was recreated with its previous password.', 'advanced-import' ), $user->user_login ) ); ?></p>
+				echo esc_html( sprintf( __( 'WordPress has been reset back to defaults. The user "%1$s" was recreated with its previous password.', 'advanced-import' ), $user->user_login ) );
+				?></p>
 			</div>
 			<?php
 		}
