@@ -16,14 +16,22 @@ if ( ! class_exists( 'Advanced_Import_Theme_CosmosWP' ) ) {
 	class Advanced_Import_Theme_CosmosWP extends Advanced_Import_Theme_Template_Library_Base {
 
 		/**
-		 * Theme author
-		 * This class is created for acmethemes theme
-		 * Check for author
-		 *
-		 * @since 1.0.5
-		 * @access   protected
-		 */
-		protected $theme_author = 'cosmoswp';
+	 * Theme author
+	 * This class is created for acmethemes theme
+	 * Check for author
+	 *
+	 * @since 1.0.5
+	 * @access   protected
+	 */
+	protected $theme_author = 'cosmoswp';
+
+	/**
+	 * API endpoint for demo data.
+	 *
+	 * @since 2.0.0
+	 * @access protected
+	 */
+	protected $api_url = 'https://demo.patternswp.com/wp-json/patternswp-demo-setup/v1/demo-data';
 
 		/**
 		 * Gets an instance of this object.
