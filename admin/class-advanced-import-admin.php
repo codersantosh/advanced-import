@@ -897,7 +897,7 @@ class Advanced_Import_Admin {
 					"
 						<?php
 						if ( $this->is_template_available( $demo_list ) ) {
-							echo esc_attr( $data_template ) . ' ' . esc_attr( $data_template_type );
+							echo $data_template . ' ' . $data_template_type;
 						}
 						?>
 					>
@@ -1030,7 +1030,17 @@ class Advanced_Import_Admin {
 
 		/*check for security*/
 		check_admin_referer( 'advanced-import' );
-		$theme_info = isset( $_POST['themeInfo'] ) ? (array) json_decode( wp_unslash( $_POST['themeInfo'] ), true ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$theme_info_raw = isset( $_POST['themeInfo'] ) ? wp_unslash( $_POST['themeInfo'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		if ( is_array( $theme_info_raw ) ) {
+			$theme_info = $theme_info_raw;
+		} elseif ( is_string( $theme_info_raw ) ) {
+			$theme_info = (array) json_decode( $theme_info_raw, true );
+			if ( ! is_array( $theme_info ) ) {
+				$theme_info = array();
+			}
+		} else {
+			$theme_info = array();
+		}
 		$theme_info = array_map( 'sanitize_text_field', $theme_info );
 		if ( ! current_user_can( 'install_themes' ) || ! $theme_info ) {
 			wp_send_json_error(
@@ -1065,7 +1075,17 @@ class Advanced_Import_Admin {
 
 		/*check for security*/
 		check_admin_referer( 'advanced-import' );
-		$theme_info = isset( $_POST['themeInfo'] ) ? (array) json_decode( wp_unslash( $_POST['themeInfo'] ), true ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$theme_info_raw = isset( $_POST['themeInfo'] ) ? wp_unslash( $_POST['themeInfo'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		if ( is_array( $theme_info_raw ) ) {
+			$theme_info = $theme_info_raw;
+		} elseif ( is_string( $theme_info_raw ) ) {
+			$theme_info = (array) json_decode( $theme_info_raw, true );
+			if ( ! is_array( $theme_info ) ) {
+				$theme_info = array();
+			}
+		} else {
+			$theme_info = array();
+		}
 		$theme_info = array_map( 'sanitize_text_field', $theme_info );
 		if ( ! current_user_can( 'install_themes' ) || ! $theme_info ) {
 			wp_send_json_error(
@@ -1114,7 +1134,17 @@ class Advanced_Import_Admin {
 		</div>
 		<ul class="ai-plugins-wrap hidden">
 			<?php
-			$recommended_plugins = isset( $_POST['recommendedPlugins'] ) ? (array) json_decode( wp_unslash( $_POST['recommendedPlugins'] ), true ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			$recommended_plugins_raw = isset( $_POST['recommendedPlugins'] ) ? wp_unslash( $_POST['recommendedPlugins'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			if ( is_array( $recommended_plugins_raw ) ) {
+				$recommended_plugins = $recommended_plugins_raw;
+			} elseif ( is_string( $recommended_plugins_raw ) ) {
+				$recommended_plugins = (array) json_decode( $recommended_plugins_raw, true );
+				if ( ! is_array( $recommended_plugins ) ) {
+					$recommended_plugins = array();
+				}
+			} else {
+				$recommended_plugins = array();
+			}
 			$recommended_plugins = array_map( function( $plugin ) {
 				return is_array( $plugin ) ? array_map( 'sanitize_text_field', $plugin ) : sanitize_text_field( (string) $plugin );
 			}, $recommended_plugins );
