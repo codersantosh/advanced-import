@@ -15,6 +15,7 @@ if ( ! defined( 'WPINC' ) ) {
  * Plugin URI:        https://addonspress.com/item/advanced-import
  * Description:       Easily import demo data for WordPress sites, including posts, pages, media, widgets, customizer settings, and Gutenberg Blocks with ease.
  * Version:           2.0.0
+ * Requires PHP:      7.4
  * Author:            AddonsPress
  * Author URI:        https://addonspress.com/
  * License:           GPL-2.0+
