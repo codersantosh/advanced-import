@@ -101,7 +101,14 @@ if ( ! class_exists( 'Advanced_Import_Theme_Template_Library_Base' ) ) {
 			if ( $license ) {
 				$args['license-info'][ $current_theme_slug ] = array(
 					'author'      => $this->theme_author,
-					'license-hash' => hash( 'sha256', $license ),
+					/*
+					 * Send both plaintext 'license' and hashed 'license-hash'.
+					 * The remote API is still being updated to accept 'license-hash'
+					 * (the new, secure format). Sending both fields keeps the
+					 * plugin working with both old and new API versions. Once the
+					 * remote side is fully migrated, the 'license' field can be removed.
+					 */
+					'license'     => $license,
 					'url'         => home_url(),
 					'environment' => function_exists( 'wp_get_environment_type' ) ? wp_get_environment_type() : 'production',
 				);

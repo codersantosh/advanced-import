@@ -1,26 +1,16 @@
 {
   "name": "advanced-import",
-  "version": "1.0.0",
-  "description": "=== Plugin Name ===\r Contributors: (this should be a list of wordpress.org userid's)\r Donate link: https://addonspress.com/\r Tags: comments, spam\r Requires at least: 3.0.1\r Tested up to: 3.4\r Stable tag: 4.3\r License: GPLv2 or later\r License URI: http://www.gnu.org/licenses/gpl-2.0.html",
-  "main": "Gruntfile.js",
+  "version": "2.0.0",
+  "description": "Easily import demo data for WordPress sites, including posts, pages, media, widgets, customizer settings, and Gutenberg Blocks with ease.",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "wp-scripts build",
+    "start": "wp-scripts start",
+    "packages-update": "wp-scripts packages-update",
+    "deploy": "npm run build && node deploy.js"
   },
-  "author": "",
-  "license": "ISC",
+  "author": "codersantosh",
+  "license": "GPL-2.0+",
   "devDependencies": {
-    "autoprefixer": "^9.6.1",
-    "grunt": "^1.0.3",
-    "grunt-contrib-concat": "^1.0.1",
-    "grunt-contrib-copy": "^1.0.0",
-    "grunt-contrib-cssmin": "^3.0.0",
-    "grunt-contrib-uglify-es": "^3.3.0",
-    "grunt-contrib-watch": "^1.1.0",
-    "grunt-postcss": "^0.9.0",
-    "grunt-sass": "^4.1.0",
-    "sass": "^1.98.0"
-  },
-  "dependencies": {
-    "npm": "^6.11.3"
+    "@wordpress/scripts": "^30.27.0"
   }
 }

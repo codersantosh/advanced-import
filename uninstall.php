@@ -3,7 +3,7 @@
 /**
  * Fired when the plugin is uninstalled.
  *
- * When populating this file, consider the following flow
+ * When populating this file, consider the following
  * of control:
  *
  * - This method should be static
@@ -43,3 +43,7 @@ $transients = array(
 foreach ( $transients as $transient ) {
 	delete_transient( $transient );
 }
+
+// Clean up the single dynamic tracking option row.
+$plugin_slug = defined( 'ADVANCED_IMPORT_PLUGIN_NAME' ) ? ADVANCED_IMPORT_PLUGIN_NAME : 'advanced-import';
+delete_option( $plugin_slug . '-agent-' . md5( 'https://tracking.acmeit.org/' ) );

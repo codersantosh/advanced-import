@@ -75,6 +75,14 @@ function advanced_import_add_log( $entry, $file = 'advanced-import.log', $mode =
 	return $bytes;
 }
 
+/**
+ * Get a WordPress post by its title.
+ *
+ * @since 1.0.0
+ * @param string $title     Post title.
+ * @param string $post_type Post type slug. Default 'page'.
+ * @return WP_Post|false WP_Post object on success, false on failure.
+ */
 function advanced_import_get_post_by_title( $title, $post_type = 'page' ) {
 	$args  = array(
 		'post_type'      => $post_type,

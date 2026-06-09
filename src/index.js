@@ -1,3 +1,5 @@
+import './index.scss';
+
 (function ($) {
     /*.done(), .fail() and .always() instead of success(), error() and complete()*/
     let ai_document = $(document),

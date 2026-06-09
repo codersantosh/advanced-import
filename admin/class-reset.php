@@ -89,14 +89,14 @@ class Advanced_Import_Reset_WordPress {
 		if ( isset( $_GET['advanced-import-hide-notice'] ) && isset( $_GET['_advanced_import_notice_nonce'] ) ) {
 			/*Security*/
 			if ( ! wp_verify_nonce( wp_unslash( $_GET['_advanced_import_notice_nonce'] ), 'advanced_import_hide_notice_nonce' ) ) {
-				wp_die( __( 'Action failed. Please refresh the page and retry.', 'advanced-import' ) );
+				wp_die( esc_html__( 'Action failed. Please refresh the page and retry.', 'advanced-import' ) );
 			}
 
 			if ( ! current_user_can( 'manage_options' ) ) {
-				wp_die( __( 'Cheatin&#8217; huh?', 'advanced-import' ) );
+				wp_die( esc_html__( 'Cheatin&#8217; huh?', 'advanced-import' ) );
 			}
 
-			$hide_notice = sanitize_text_field( $_GET['advanced-import-hide-notice'] );
+			$hide_notice = sanitize_text_field( wp_unslash( $_GET['advanced-import-hide-notice'] ) );
 
 			if ( ! empty( $hide_notice ) && 'reset_notice' == $hide_notice ) {
 				advanced_import_update_option( 'advanced_import_reset_notice', 1 );

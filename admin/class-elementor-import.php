@@ -98,9 +98,14 @@ if ( ! class_exists( 'Advanced_Import_Elementor' ) ) {
 			}
 		}
 
-		/*
-		set and get transient adi_elementor_data_posts
-		return mix*/
+		/**
+		 * Set and get transient adi_elementor_data_posts.
+		 *
+		 * @since 1.0.0
+		 * @param int|string|false $el_post_id Elementor post ID.
+		 * @param array|false      $meta_val   Meta value to store.
+		 * @return array Transient data.
+		 */
 		public function elementor_data_posts( $el_post_id = false, $meta_val = false ) {
 			$el_posts = get_transient( 'adi_elementor_data_posts' );
 			if ( ! is_array( $el_posts ) ) {
@@ -121,19 +126,6 @@ if ( ! class_exists( 'Advanced_Import_Elementor' ) ) {
 		 * @return array
 		 */
 		public function elementor_data( $elementor_data ) {
-
-			/*$upload_dir           = wp_upload_dir();
-			$advanced_export_temp = $upload_dir['basedir'] . '/advanced-export-temp-test/';
-
-			WP_Filesystem();
-			global $wp_filesystem;
-
-			if ( ! file_exists( $advanced_export_temp ) ) {
-				$wp_filesystem->mkdir( $advanced_export_temp );
-			}
-			$file = fopen( $advanced_export_temp . 'content.json', 'a' );//a for append -- could use a+ to create the file if it doesn't exist
-			fwrite( $file, "\n" . print_r( $elementor_data, true ) );
-			fclose( $file );*/
 
 			if ( advanced_import_admin()->isJson( $elementor_data ) && is_string( $elementor_data ) && ! is_null( $elementor_data ) ) {
 				$elementor_data = json_decode( stripslashes( $elementor_data ), true );
