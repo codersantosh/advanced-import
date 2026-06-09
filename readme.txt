@@ -3,7 +3,7 @@
 Contributors: addonspress, codersantosh, acmeit
 Donate link: https://addonspress.com/
 Tags: demo import, theme import, widget import, customizer import, gutenberg import
-Requires at least: 5.5
+Requires at least: 6.2
 Tested up to: 7.0
 Requires PHP: 7.4
 Stable tag: 2.0.0
