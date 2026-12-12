@@ -4,11 +4,11 @@ Contributors: addonspress, codersantosh, acmeit
 Donate link: https://addonspress.com/
 Tags: demo import, theme import, widget import, customizer import, gutenberg import
 Requires at least: 6.2
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Easily import demo data including posts, pages, media, widgets, customizer settings, and Gutenberg Blocks.
 
@@ -225,6 +225,9 @@ Yes, many themes are using this plugin, for example, you can look on [CosmosWP T
 6. The frontend of Opus Blog after Import
 
 == Changelog ==
+
+= 2.0.1 =
+* Updated: Tested up to WordPress 7.2.
 
 = 2.0.0 =
 * Requires PHP: 7.4
