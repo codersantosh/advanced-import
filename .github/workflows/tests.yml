@@ -1,0 +1,50 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  php74-lint:
+    name: PHP 7.4 syntax lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint shipped files under PHP 7.2
+        run: |
+          set -euo pipefail
+          docker run --rm \
+            --volume "${GITHUB_WORKSPACE}:/app" \
+            --workdir /app \
+            php:7.4-cli \
+            sh -c 'php -l advanced-import.php && php -l uninstall.php && find admin includes -name "*.php" -print0 | sort -z | xargs -0 -n1 php -l >/dev/null && echo "PHP 7.4 lint OK"'
+
+  runner:
+    name: Test runner (PHP ${{ matrix.php-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version: ['8.3', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - name: Post-PHP-7.4 function audit
+        run: |
+          set -euo pipefail
+          if grep -rnE '\b(str_contains|str_starts_with|str_ends_with|array_is_list|array_key_first|array_key_last)\b' advanced-import.php uninstall.php admin includes --include='*.php'; then
+            echo "::error::Post-PHP-7.4 functions found in shipped code"
+            exit 1
+          fi
+          echo "Audit clean: no post-7.4 functions (lint proves syntax only)"
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          coverage: none
+      - name: Lint all PHP files
+        run: |
+          php -l advanced-import.php
+          php -l uninstall.php
+          find admin includes tests -name '*.php' -print0 | xargs -0 -n1 php -l >/dev/null
+      - name: Run tests
+        run: php tests/run.php

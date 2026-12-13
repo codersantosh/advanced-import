@@ -127,3 +127,22 @@ Before committing or tagging a release:
 - **SVN trunk** vs **Git `main`:** The `build/` directory is gitignored. Before SVN commit, run `npm run build` to generate fresh assets. The SVN release must include `build/`, while the Git source repo does not.
 - **Stable tag:** Update `readme.txt` `Stable tag:` when tagging a release.
 - **Changelog:** Append new version entries to `readme.txt` under `== Changelog ==`.
+
+
+## Automated release (supersedes the manual SVN steps above)
+
+- Tests: `php tests/run.php` (dependency-free stub runner). CI
+  (`.github/workflows/tests.yml`) lints on PHP 7.4 and 8.6; `npm run build`
+  must complete with zero errors/warnings before tagging.
+- Floors stay as declared (`Requires at least: 6.2`, `Requires PHP: 7.4`).
+  Version bump in: `advanced-import.php` (header +
+  `ADVANCED_IMPORT_VERSION`), `package.json` (+ lockfile roots via
+  `npm version X.Y.Z --no-git-tag-version`), `readme.txt` (`Stable tag:` +
+  top `== Changelog ==` entry), POT `Project-Id-Version`.
+- Release flow: branch `fix/X.Y.Z-hotfix` → PR → merge to `main` first,
+  then tag `vX.Y.Z` on a `main` commit. Deploy is release-triggered:
+  publish a non-prerelease GitHub Release (`wordpress-org` environment +
+  `v*` tag policy; `SVN_USERNAME`/`SVN_PASSWORD` repo secrets). Dry-runs
+  (`workflow_dispatch`, `ref=<tag>`, `dry_run=true`) never commit to SVN.
+  **Attach the built ZIP + `.sha256` to the Release** — the deploy job
+  downloads the asset from the Release.
