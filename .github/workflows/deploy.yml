@@ -150,6 +150,8 @@ jobs:
             --exclude='*.md' \
             --exclude='*.zip' \
             --exclude='deploy/' \
+            --exclude='node_modules/' \
+            --exclude='vendor/' \
             ./ "$staging/"
           test -f "$staging/advanced-import.php"
           test -f "$staging/LICENSE"
@@ -158,6 +160,22 @@ jobs:
           test ! -e "$staging/deploy"
           test ! -e "$staging/.github"
           test ! -e "$staging/tests"
+
+      - name: Verify compiled admin assets in staging
+        run: |
+          set -euo pipefail
+          staging="deploy/package/advanced-import"
+          for f in \
+            build/index.asset.php \
+            build/index.css \
+            build/index.js \
+            build/index-rtl.css; do
+            if [ ! -s "$staging/$f" ]; then
+              echo "::error::Missing required compiled asset: $f"
+              exit 1
+            fi
+          done
+          echo "Compiled admin assets present in staging."
 
       - name: Regenerate translation template into languages/
         env:
@@ -192,6 +210,34 @@ jobs:
           cmp "deploy/advanced-import-${VERSION}.zip" "deploy/advanced-import-${VERSION}-second.zip"
           echo "Within-job ZIP determinism verified (cmp clean)."
           rm "deploy/advanced-import-${VERSION}-second.zip"
+
+      - name: Verify compiled admin assets in release ZIP
+        env:
+          VERSION: ${{ needs.guard.outputs.version }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os
+          import sys
+          import zipfile
+
+          version = os.environ["VERSION"]
+          required = (
+              "build/index.asset.php",
+              "build/index.css",
+              "build/index.js",
+              "build/index-rtl.css",
+          )
+          archive = f"deploy/advanced-import-{version}.zip"
+          with zipfile.ZipFile(archive) as package:
+              names = set(package.namelist())
+              missing = [name for name in required if f"advanced-import/{name}" not in names]
+          if missing:
+              for name in missing:
+                  print(f"::error::Release ZIP is missing required asset: {name}")
+              sys.exit(1)
+          print("Release ZIP contains all compiled admin assets.")
+          PY
 
       - name: Checksum sidecar and manifest
         env:
