@@ -6,7 +6,7 @@ Tags: demo import, theme import, widget import, customizer import, gutenberg imp
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.2
+Stable tag: 2.0.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -225,6 +225,10 @@ Yes, many themes are using this plugin, for example, you can look on [CosmosWP T
 6. The frontend of Opus Blog after Import
 
 == Changelog ==
+
+= 2.0.2.1 =
+* Fixed: Release package no longer ships development-only files (`phpcs.xml.dist`, `package.json`, `package-lock.json`, `src/`, `deploy.js`), clearing the Plugin Check `application_detected` error.
+* Fixed: Removed an unused read-only `$_GET['step']` read and the discouraged `load_plugin_textdomain()` call; WordPress.org now loads translations automatically.
 
 = 2.0.2 =
 * Fix: Restore the compiled admin CSS/JS assets that were missing from the 2.0.1 package.

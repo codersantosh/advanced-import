@@ -467,8 +467,6 @@ class Advanced_Import_Admin {
 	public function demo_import_screen() {
 		do_action( 'advanced_import_before_demo_import_screen' );
 
-		$this->step = isset( $_GET['step'] ) ? sanitize_key( wp_unslash( $_GET['step'] ) ) : current( array_keys( $this->steps ) );
-
 		echo '<div class="ai-body">';
 
 		$this->get_header();

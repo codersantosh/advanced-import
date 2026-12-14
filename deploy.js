@@ -12,7 +12,7 @@ const PRODUCTION_FILES = [
   'advanced-import.php',
   'uninstall.php',
   'index.php',
-  'LICENSE.txt',
+  'LICENSE',
   'readme.txt',
   'example.php',
   'admin',

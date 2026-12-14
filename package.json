@@ -1,6 +1,6 @@
 {
   "name": "advanced-import",
-  "version": "2.0.2",
+  "version": "2.0.2.1",
   "description": "Easily import demo data for WordPress sites, including posts, pages, media, widgets, customizer settings, and Gutenberg Blocks with ease.",
   "scripts": {
     "build": "wp-scripts build",

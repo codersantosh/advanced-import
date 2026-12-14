@@ -67,15 +67,6 @@ class Advanced_Import {
 	public $admin;
 
 	/**
-	 * The language object of the plugin.
-	 *
-	 * @since    1.0.0
-	 * @access   public
-	 * @var      object Advanced_Import_i18n    $plugin_i18n
-	 */
-	public $plugin_i18n;
-
-	/**
 	 * The admin class object of the plugin.
 	 *
 	 * @since    1.4.1
@@ -122,7 +113,6 @@ class Advanced_Import {
 	 *
 	 * @uses Advanced_Import::setup_globals() Setup the globals needed
 	 * @uses Advanced_Import::load_dependencies() Include the required files
-	 * @uses Advanced_Import::set_locale() Setup language
 	 * @uses Advanced_Import::define_admin_hooks() Setup admin hooks and actions
 	 * @uses Advanced_Import::run() run
 	 * @return object
@@ -138,7 +128,6 @@ class Advanced_Import {
 
 			$instance->setup_globals();
 			$instance->load_dependencies();
-			$instance->set_locale();
 			$instance->define_admin_hooks();
 			$instance->run();
 		}
@@ -153,11 +142,9 @@ class Advanced_Import {
 	 * @since    1.0.0
 	 */
 	public function __construct() { }
+
 	/**
-	 * Define the locale for this plugin for internationalization.
-	 *
-	 * Uses the Advanced_Import_i18n class in order to set the domain and to register the hook
-	 * with WordPress.
+	 * Define the plugin globals.
 	 *
 	 * @since    1.0.0
 	 * @access   private
@@ -182,7 +169,6 @@ class Advanced_Import {
 	 * Include the following files that make up the plugin:
 	 *
 	 * - Advanced_Import_Loader. Orchestrates the hooks of the plugin.
-	 * - Advanced_Import_i18n. Defines internationalization functionality.
 	 * - Advanced_Import_Admin. Defines all hooks for the admin area.
 	 * - Advanced_Import_Public. Defines all hooks for the public side of the site.
 	 *
@@ -199,12 +185,6 @@ class Advanced_Import {
 		 * core plugin.
 		 */
 		require_once ADVANCED_IMPORT_PATH . 'includes/class-advanced-import-loader.php';
-
-		/**
-		 * The class responsible for defining internationalization functionality
-		 * of the plugin.
-		 */
-		require_once ADVANCED_IMPORT_PATH . 'includes/class-advanced-import-i18n.php';
 
 		/**
 		 * The class responsible for defining common functions
@@ -238,22 +218,6 @@ class Advanced_Import {
 		require_once ADVANCED_IMPORT_PATH . 'includes/theme-template-library/patternswp.php'; /*patternswp*/
 
 		$this->loader = new Advanced_Import_Loader();
-	}
-
-	/**
-	 * Define the locale for this plugin for internationalization.
-	 *
-	 * Uses the Advanced_Import_i18n class in order to set the domain and to register the hook
-	 * with WordPress.
-	 *
-	 * @since    1.0.0
-	 * @access   private
-	 */
-	private function set_locale() {
-
-		$this->plugin_i18n = new Advanced_Import_i18n();
-
-		$this->loader->add_action( 'plugins_loaded', $this->plugin_i18n, 'load_plugin_textdomain' );
 	}
 
 	/**

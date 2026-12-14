@@ -60,8 +60,8 @@ jobs:
             release_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/releases/tag/${tag}"
           fi
 
-          if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "::error::Release tag must look like vX.Y.Z; received '$tag'."
+          if [[ ! "$tag" =~ ^v[0-9]+(\.[0-9]+)+$ ]]; then
+            echo "::error::Release tag must look like vX.Y.Z[.P]; received '$tag'."
             exit 1
           fi
           if ! git show-ref --verify --quiet "refs/tags/${tag}"; then
@@ -152,6 +152,12 @@ jobs:
             --exclude='deploy/' \
             --exclude='node_modules/' \
             --exclude='vendor/' \
+            --exclude='phpcs.xml.dist' \
+            --exclude='package.json' \
+            --exclude='package-lock.json' \
+            --exclude='src/' \
+            --exclude='deploy.js' \
+            --exclude='.distignore' \
             ./ "$staging/"
           test -f "$staging/advanced-import.php"
           test -f "$staging/LICENSE"
@@ -160,6 +166,11 @@ jobs:
           test ! -e "$staging/deploy"
           test ! -e "$staging/.github"
           test ! -e "$staging/tests"
+          test ! -e "$staging/phpcs.xml.dist"
+          test ! -e "$staging/package.json"
+          test ! -e "$staging/package-lock.json"
+          test ! -e "$staging/src"
+          test ! -e "$staging/deploy.js"
 
       - name: Verify compiled admin assets in staging
         run: |

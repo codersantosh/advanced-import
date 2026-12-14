@@ -46,10 +46,10 @@ $stable = '';
 if ( preg_match( '/^Stable tag:\h*([0-9][0-9.]*)/m', $readme, $m ) ) {
 	$stable = $m[1];
 }
-check( '2.0.2' === $header, "metadata: header 2.0.2 (got $header)" );
-check( '2.0.2' === $constant, 'metadata: ADVANCED_IMPORT_VERSION matches header' );
-check( '2.0.2' === $stable, 'metadata: Stable tag matches header' );
-check( '2.0.2' === ( $package['version'] ?? '' ), 'metadata: package.json version matches' );
+check( '2.0.2.1' === $header, "metadata: header 2.0.2.1 (got $header)" );
+check( '2.0.2.1' === $constant, 'metadata: ADVANCED_IMPORT_VERSION matches header' );
+check( '2.0.2.1' === $stable, 'metadata: Stable tag matches header' );
+check( '2.0.2.1' === ( $package['version'] ?? '' ), 'metadata: package.json version matches' );
 check( (bool) preg_match( '/^Tested up to:\h*7\.2$/m', $readme ), 'metadata: Tested up to 7.2' );
 
 // Release files.
